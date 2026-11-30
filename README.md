@@ -20,7 +20,7 @@ Both builds can:
 
 ## How it works
 
-The unit never talks to the printer. It reads slot data and writes assignments, weights and tag IDs through Bambuddy, and it reads spool records from Spoolman and writes a spool's empty weight there. A scanned tag is matched by its UID against the `tag` extra field of each Spoolman spool.
+The unit never talks to the printer. It reads slot data and writes assignments, weights and tag IDs through Bambuddy, and it reads spool records from Spoolman and writes a spool's empty weight, and optionally its brand's default empty weight, there. A scanned tag is matched by its UID against the `tag` extra field of each Spoolman spool.
 
 ```mermaid
 flowchart LR
@@ -28,7 +28,7 @@ flowchart LR
   R --> E[ESP32-S3 display board<br/>ESPHome + LVGL]
   W[HX711 scale and SHT31<br/>VerticalBuddy only] --> E
   E -- "GET printer status, spool data, brand weights<br/>POST slot assignment<br/>PATCH weight and tag ID" --> B[Bambuddy]
-  E -- "GET spool list (match tag UID)<br/>PATCH empty spool weight" --> S[Spoolman]
+  E -- "GET spool list (match tag UID)<br/>PATCH empty spool weight<br/>and brand default" --> S[Spoolman]
   B --- S
   E -. "optional tag_scanned event" .-> H[Home Assistant]
 ```
@@ -47,7 +47,7 @@ flowchart LR
 
 - The unit shows one AMS unit (four slots). Multiple units or an AMS HT need more tiles and a different unit index.
 - Every scan downloads Spoolman's whole spool list, and the Link screen reuses that reply. That is fine for a typical collection but grows with the number of spools.
-- The unit supports plain HTTP on a trusted local network only.
+- The unit talks to Bambuddy and Spoolman over plain HTTP, so it belongs on a trusted local network only (see [SECURITY.md](SECURITY.md)).
 
 ## License
 

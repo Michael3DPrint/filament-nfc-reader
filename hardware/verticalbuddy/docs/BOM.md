@@ -1,6 +1,6 @@
 # Bill of materials: VerticalBuddy
 
-Status column: **Have** is part of the existing filament reader build, **Ordered** was ordered by the owner, **Buy** is not owned yet, **TBD** cannot be specified until something is tried. Sizes marked "assumed" come from the model and were not checked against a real part. The previous BOM (arm design) is in `docs/archive/BOM-arm-v1.md`.
+Status column: **Have** is part of the existing filament reader build, **Ordered** was ordered by the owner, and **Buy** is not owned yet. Sizes marked "assumed" come from the model and were not checked against a real part. The previous BOM (arm design) is in `docs/archive/BOM-arm-v1.md`.
 
 ## Electronics
 
@@ -28,7 +28,7 @@ Status column: **Have** is part of the existing filament reader build, **Ordered
 |---|---|---|---|
 | 8 | M3 x 12 socket head screws | Buy or Have | Plate screws, 4 per plate. |
 | 2 | M3 x 22 socket head screws | Buy | Free-end cell bolts into the sensing plate (6.3 mm engagement; M3 x 20 gives 4.3 mm). |
-| 2 | M3 bolts, length not determined | TBD | Fixed-end cell bolts, from above into the pedestal inserts, each with a washer (next row). |
+| 2 | M3 x 20 socket head screws | Buy | Fixed-end cell bolts, from above into the pedestal inserts, each with a washer (next row). The length is computed in the model with a 0.8 mm washer (M3 x 22 would bottom out) and not checked on the real cell. |
 | 2 | M3 washers, about 9 mm across | Buy or Have | Under the fixed-end bolt heads (step 9). |
 | 12 | M3 heat-set inserts | Buy | 4.2 mm holes, 7 mm deep, about 5.7 mm long assumed: 2 pedestal, 4 base posts, 4 in the caps, 2 in the sensing plate. |
 | 0 | Display screws | n/a | The four M3 x 8 screws are replaced by printed pegs. |

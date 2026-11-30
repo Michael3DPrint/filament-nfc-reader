@@ -5,8 +5,8 @@ This is a personal project, and only the latest `main` is supported. Report a vu
 ## Design limits
 
 - The unit talks to Bambuddy and Spoolman over plain HTTP on a trusted local network. This is a design limit and not a bug to report. Do not expose either service to the internet for this project.
-- The Bambuddy API key, if you use one, is stored in `esphome/secrets.yaml` on your computer and compiled into the firmware on the unit. Someone with physical access to the unit can probably extract it, because the firmware is not set up with flash encryption, so give the key only the read and inventory permissions. This has not been tested.
-- The Wi-Fi password and ESPHome API encryption key are stored the same way.
+- The Bambuddy API key, if you use one, is stored in `esphome/secrets.yaml` on your computer and compiled into the firmware on the unit. Someone with physical access to the unit can probably extract it, because the firmware is not set up with flash encryption, so give the key only the read and inventory permissions. Extracting a key has not been tried.
+- The WiFi password and ESPHome API encryption key are stored the same way.
 
 ## What has been checked
 

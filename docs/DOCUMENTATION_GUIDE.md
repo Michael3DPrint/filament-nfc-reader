@@ -75,7 +75,7 @@ Generated files go to their folder (STLs to `cad/stl/`, the project to `cad/3mf/
 
 - Open each section and each paragraph with the point the reader needs, and put supporting detail after it.
 - Write full sentences that each carry one complete thought. Avoid runs of very short sentences, and use fragments only in table cells and list items.
-- Do not repeat a fact in two files. Link to it.
+- Do not repeat a fact in two files; give it one home and link to that.
 - Use US spelling, and use one word for one thing (for example "I2C socket" and "Result screen").
 - Name YAML keys, never line numbers. Do not put test counts or commit hashes in any document except the ledger.
 - Say how a claim was established ("measured from the mesh", "read from the source", "the owner said") and what was not checked. Do not use first person in repository documents.

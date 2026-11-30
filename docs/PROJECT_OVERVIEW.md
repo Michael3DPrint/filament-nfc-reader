@@ -8,7 +8,7 @@ This project is a small ESP32-S3 touchscreen unit that shows what is loaded in a
 4. `docs/OPEN_ITEMS.md`
 
 ## Document map
-The table lists every document. `scripts/check.sh` fails if a file under `docs/design` is missing from it.
+The table lists every document, and `scripts/check.sh` fails if a file under `docs/design` is missing from it.
 
 | Document | What it covers |
 |---|---|

@@ -1,15 +1,15 @@
 {
- "3mf": "ab2cd352fce168068afeea078fb5d96f50e290b67809795df6daa2947d97210c",
+ "3mf": "f14cd789132b9890dbfcafaa1e2271869ab2f2189661d1fba5a9806881e04732",
  "attach": {
-  "Assembly.pdf": "bcf55d25f3db6c00e9533fd78d5e0d013aba164223e55001f6fd5a14b94ce3de",
-  "BOM.pdf": "c1ba682d638790b014b21ac5947297484d848b283e85324ea505e2ac7ef74227",
-  "Wiring.pdf": "efdfb59371608aec281af162dab9ac5b812bb062239db8010b543daa94e99779"
+  "Assembly.pdf": "18ae925d5ba86dd8df65985916edcbaf798409bde9ed8258e116d78d8f841a6e",
+  "BOM.pdf": "33cec059a35b212b803800abf95a78b7dcb8bc456cde3a815060f0f753ad84c7",
+  "Wiring.pdf": "5770805e7424c295f7dc06429e8a8a75f336944c4abccd7d43061358a3e48ee6"
  },
  "docs": {
   "../../docs/wiring-diagram-verticalbuddy.svg": "392f2c934fedec6300037168c479ca542b5d094ca8c492085fe51d8b002f5dc4",
-  "docs/BOM.md": "c236350dd53265dc1b33186a969b333a0cb37c6142a5b0c75ee8ab87015e798e",
-  "docs/DISPLAY_BOARD.md": "a8935c2e90ad0bf7c26f49bacb6199a8e92533e02c57ee7f24d8f6a60fe4ed14",
-  "docs/build-instructions.md": "4a43739de6c64a789ba05ad8d34446e022084816bc0faadb57020674f76bc690"
+  "docs/BOM.md": "58b27b567a9dfb1c250e073d28287e58eb3ada3db4a2858692b85622d81981f8",
+  "docs/DISPLAY_BOARD.md": "c7ee0c30150ca3b2c1b6ba64b315f5a8f3b28778f5b3af8f6db83a3b8fc1e9d7",
+  "docs/build-instructions.md": "e2d8087ddab0fc6e5e0ef8e81613661ddc115a0590668d891c8c296c6829e06e"
  },
  "stl": {
   "Base.stl": "93d516a945506d3f25fcab49dfbde285258b19fa5ca3ecfe5571c1d2c2a3bf14",
