@@ -7,33 +7,52 @@ cd "$(dirname "$0")/.."
 echo "== standards (docs, ledger, line limit, secrets)"
 python3 -I scripts/check_standards.py
 
-echo "== README names keys, not line numbers"
-if grep -nEi '\blines? [0-9]' README.md hardware/case/README.md docs/*.md; then
+echo "== guides name keys, not line numbers"
+if grep -nEi '\blines? [0-9]' README.md hardware/case/README.md hardware/verticalbuddy/README.md docs/*.md; then
   echo "FAIL: cite a key or a search string instead of a line number (line numbers go stale)"; exit 1
 fi
 
 echo "== every API path in the firmware is in docs/API.md"
 missing=0
-for path in $(grep -o '/api/v1/[A-Za-z0-9_/-]*' esphome/filament-selector.yaml | sed 's:/*$::' | sort -u); do
+for path in $(cat esphome/*.yaml esphome/common/*.yaml | grep -o '/api/v1/[A-Za-z0-9_/-]*' | sed 's:/*$::' | sort -u); do
   if ! grep -qF -- "$path" docs/API.md; then echo "FAIL: $path is used by the firmware but not in docs/API.md"; missing=1; fi
 done
 [ "$missing" = 0 ] || exit 1
 
-echo "== every result message and CHANGE ME key in the firmware is in the README"
+echo "== station logic host tests (g++)"
+CXX="${CXX:-$(command -v g++ || command -v c++ || true)}"
+if [ -z "$CXX" ]; then
+  echo "FAIL: no C++ compiler found (install g++, or set CXX). Not run is not clean."; exit 1
+fi
+testbin=$(mktemp)
+"$CXX" -std=c++20 -Wall -Wextra -Werror -o "$testbin" tests/station_core_test.cpp
+"$testbin"
+rm -f "$testbin"
+
+echo "== every result message is in docs/USING.md and every CHANGE ME key in a guide"
 python3 -I - <<'PY'
 import re, sys
-yaml = open("esphome/filament-selector.yaml").read()
-readme = open("README.md").read()
+units = open("esphome/filament-selector.yaml").read() + open("esphome/verticalbuddy.yaml").read()
+yaml = units
+code = units + open("esphome/common/station.yaml").read() + open("esphome/common/scale-sht31.yaml").read() + open("esphome/station_core.h").read()
+readme = open("docs/USING.md").read()
+guides = open("docs/SETUP.md").read() + open("hardware/verticalbuddy/README.md").read()
 problems = []
-for m in sorted(set(re.findall(r'"((?:Lookup failed|Assign failed|Assigned to|Unknown tag)[^"]*)"', yaml))):
+starts = ("Lookup failed", "Assign failed", "Assigned to", "Unknown tag", "Weight saved", "Save failed",
+          "Empty weight not saved", "Empty weight saved; brand default not saved", "Tag data not loaded",
+          "This tag's ID cannot be linked", "Tag written and linked to", "Tag written, but linking failed",
+          "Written", "First write failed", "Write failed twice", "A different tag was written",
+          "Calibrate the scale first", "No empty spool weight", "Lighter than the")
+pattern = r'"((?:' + "|".join(re.escape(s) for s in starts) + r')[^"]*)"'
+for m in sorted(set(re.findall(pattern, code))):
     msg = m.split("\\n")[0].rstrip(" :")
     if msg and msg not in readme:
-        problems.append(f"message '{msg}' is shown by the firmware but missing from the README message table")
+        problems.append(f"message '{msg}' is shown by the firmware but missing from the message table in docs/USING.md")
 for line in yaml.splitlines():
     if "CHANGE ME" in line:
         key = re.match(r"\s*([A-Za-z_]+):", line)
-        if key and f"`{key.group(1)}`" not in readme:
-            problems.append(f"CHANGE ME key '{key.group(1)}' is missing from the README")
+        if key and f"`{key.group(1)}`" not in guides:
+            problems.append(f"CHANGE ME key '{key.group(1)}' is missing from docs/SETUP.md and the VerticalBuddy guide")
 if problems:
     print("\n".join("FAIL: " + p for p in problems)); sys.exit(1)
 PY
@@ -43,6 +62,9 @@ if git ls-files --error-unmatch esphome/secrets.yaml >/dev/null 2>&1; then
   echo "FAIL: esphome/secrets.yaml is tracked"; exit 1
 fi
 
+echo "== VerticalBuddy CAD, attachments and 3MF in step (scripts/vb_sync_check.py)"
+python3 scripts/vb_sync_check.py
+
 echo "== esphome config (offline validation, dummy secrets)"
 ESPHOME_CMD="${ESPHOME_BIN:-$(command -v esphome || true)}"
 if [ -z "$ESPHOME_CMD" ]; then
@@ -50,7 +72,8 @@ if [ -z "$ESPHOME_CMD" ]; then
 fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-cp esphome/filament-selector.yaml "$tmp/"
+cp esphome/filament-selector.yaml esphome/verticalbuddy.yaml esphome/station_core.h esphome/station.h "$tmp/"
+mkdir "$tmp/common" && cp esphome/common/*.yaml "$tmp/common/"
 cat > "$tmp/secrets.yaml" <<SEC
 wifi_ssid: "dummy-network"
 wifi_password: "dummy-password-123"
@@ -58,5 +81,8 @@ api_encryption_key: "$(python3 -I -c 'import base64;print(base64.b64encode(bytes
 ap_password: "dummy-fallback-123"
 bambuddy_api_key: "dummy-key"
 SEC
-(cd "$tmp" && "$ESPHOME_CMD" config filament-selector.yaml > /dev/null)
+for unit in filament-selector verticalbuddy; do
+  echo "-- $unit"
+  (cd "$tmp" && "$ESPHOME_CMD" config "$unit.yaml" > /dev/null)
+done
 echo "All checks passed."
