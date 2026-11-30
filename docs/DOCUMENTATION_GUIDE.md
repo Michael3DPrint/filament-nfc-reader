@@ -7,12 +7,13 @@ Each fact belongs in one place, in the form that suits it, and every place that 
 | Content | Form | Example here |
 |---|---|---|
 | A flow with branches, or a physical layout | Diagram (Mermaid for flows, SVG for wiring) | Screen flow, wiring diagram |
+| What a screen looks like | One picture per screen, placed next to the text about that screen, at `width="360"` | `docs/images/screens/` |
 | Facts a reader looks up: values, parts, calls, messages, symptoms | Table | BOM, API calls, troubleshooting |
 | Short parallel facts, or steps in a fixed order | Bullet list, or numbered list for steps | Setup steps, "behavior you will notice" |
 | Reasoning: why, trade-offs, caveats | Narrative paragraph, with the point first | "How it works" introduction, design documents |
 | Open work and finished work | The open-items list and the ledger, nowhere else | `docs/OPEN_ITEMS.md`, `docs/TASK_LEDGER.md` |
 
-A diagram, a table and a list that describe the same thing must agree. The screen-flow diagram and the result-message table are one example.
+Keep each diagram and picture to one subject: one flow per diagram, one screen per picture, one build per wiring diagram. Split a diagram when its labels overlap at GitHub's page width. A diagram, a table and a list that describe the same thing must agree. The screen-flow diagram and the result-message table are one example.
 
 ## Where each kind of content lives
 
@@ -40,7 +41,7 @@ Other files link to the home instead of repeating the fact.
 |---|---|
 | A key or default in the firmware that a user may edit | The "What to change and where" tables in `docs/SETUP.md` (or the VerticalBuddy guide for its own keys) and the `CHANGE ME` comment in the YAML |
 | An outside call (path, header, body, timing) | `docs/API.md`, and the architecture diagram in `README.md` if the flow changes |
-| A screen or a message the unit shows | The screen-flow diagram, the result-message table and the behavior bullets in `docs/USING.md`, or the "On the screen" section of the build's guide if only one build shows it |
+| A screen or a message the unit shows (and its mock picture in `docs/images/screens/`, one file per screen) | The screen-flow diagram, the result-message table and the behavior bullets in `docs/USING.md`, or the "On the screen" section of the build's guide if only one build shows it |
 | Wiring, a pin or a socket | The SVG, the build's pin table, the BOM if parts change, and the troubleshooting rows |
 | A part or a quantity | `docs/BOM.md`, and `hardware/case/README.md` if it is a printed part or a fastener |
 | A printed file or a print setting | The tables in `hardware/case/README.md`, and the BOM if fastener sizes change |

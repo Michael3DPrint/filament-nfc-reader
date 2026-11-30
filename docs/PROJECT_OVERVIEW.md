@@ -24,7 +24,7 @@ The table lists every document. `scripts/check.sh` fails if a file under `docs/d
 | `docs/API.md` | every outside call the firmware and setup make, with behavior notes |
 | `docs/wiring-diagram.svg` | PN532 to display board wiring (reader) |
 | `docs/wiring-diagram-verticalbuddy.svg` | VerticalBuddy wiring: PN532, HX711 and SHT31 |
-| `docs/images/reader-ui-mocks.png` | mock screens of the reader build (design 06) |
+| `docs/images/screens/` | one mock picture per screen (sample data): `reader-*` for the reader (design 06), `vb-*` for VerticalBuddy and the shared screens (design 05) |
 | `hardware/case/README.md` | the reader's printable case and print settings |
 | `docs/ENGINEERING_STANDARDS.md` | the rules and the definition of done |
 | `docs/DOCUMENTATION_GUIDE.md` | where each kind of content goes, what to update on a change, writing rules |

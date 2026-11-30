@@ -57,7 +57,7 @@ The plain reader (display board, PN532, printed case in `hardware/case`) gets ev
 - Q4: answered 2026-11-29: the owner has the GY-SHT31-D; its BOM status becomes Have.
 
 ## 2. Wireframes
-Rendered in `docs/images/reader-ui-mocks.png` (four screens that differ). Every other screen is design 05's.
+Rendered one screen per file as `docs/images/screens/reader-01` to `reader-04` (the four screens that differ). Every other screen is design 05's.
 
 ```
 Main (reader)

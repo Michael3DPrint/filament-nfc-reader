@@ -24,6 +24,12 @@ flowchart TD
 
 A failed lookup, or an unknown tag after a tapped slot, goes straight to the Result screen. OK on the Result screen returns to Main.
 
+The Main screen of each build is shown in its guide. These screens look the same on both builds. The pictures are design mocks with invented sample data, drawn to the screen's size and colors; they are not photos of the device.
+
+<img src="images/screens/vb-04-link.png" width="360" alt="Link screen: spools without a tag, newest first"> <img src="images/screens/vb-05-link-confirm.png" width="360" alt="Link confirmation: write and link the tag">
+
+<img src="images/screens/vb-08-result.png" width="360" alt="Result screen with OK">
+
 ### The Spool screen
 
 The Spool screen shows one spool and offers four actions:
@@ -41,9 +47,17 @@ flowchart LR
   WR --> R
 ```
 
+The Spool, Empty weight and Load screens differ between the builds and are shown in each build's guide. Pick slot is the same on both:
+
+<img src="images/screens/vb-07-pick-slot.png" width="360" alt="Pick slot screen">
+
 ## Writing a tag
 
 The unit writes the spool's data to the tag in the OpenTag3D format, the same bytes the mybambuddy app writes. ESPHome reports a write as finished even when it failed, so the unit then reads the tag back where it sits and compares the data and the tag ID. If they do not match, it shows `First write failed, rewriting` and tries once more. For a new tag, only a confirmed write is followed by the request that stores the tag's ID on the spool. Rewriting a tag that is already linked asks twice, because the tag is erased before it is written and can be left blank if the write fails.
+
+<img src="images/screens/vb-13-rewrite-confirm-1.png" width="360" alt="First confirmation: what is on the tag and what will be written"> <img src="images/screens/vb-14-rewrite-confirm-2.png" width="360" alt="Second confirmation: Rewrite on the other side">
+
+<img src="images/screens/vb-11-writing.png" width="360" alt="Writing, then Checking: the tag stays in the holder">
 
 ## Result messages
 
