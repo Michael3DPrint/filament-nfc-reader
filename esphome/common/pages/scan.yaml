@@ -1,0 +1,77 @@
+# Waiting for a tag after a slot was tapped.
+id: scan_page
+widgets:
+  - obj:
+      align: CENTER
+      y: -35
+      width: 180
+      height: 180
+      radius: 90
+      bg_opa: TRANSP
+      border_width: 3
+      border_color: 0x1B3F73
+      clickable: false
+      scrollable: false
+  - obj:
+      align: CENTER
+      y: -35
+      width: 124
+      height: 124
+      radius: 62
+      bg_opa: TRANSP
+      border_width: 3
+      border_color: 0x2563B0
+      clickable: false
+      scrollable: false
+  - obj:
+      align: CENTER
+      y: -35
+      width: 68
+      height: 68
+      radius: 34
+      bg_opa: TRANSP
+      border_width: 3
+      border_color: 0x2F81F7
+      clickable: false
+      scrollable: false
+  - obj:
+      align: CENTER
+      y: -35
+      width: 20
+      height: 20
+      radius: 10
+      bg_color: 0x2F81F7
+      border_width: 0
+      clickable: false
+      scrollable: false
+  - label:
+      id: scan_text
+      text: "Assigning to Slot"
+      text_font: montserrat_20
+      text_color: 0xE6EDF3
+      align: CENTER
+      y: 78
+  - label:
+      text: "Hold a spool tag on the reader"
+      text_font: montserrat_14
+      text_color: 0x8B949E
+      align: CENTER
+      y: 104
+  - button:
+      x: 170
+      y: 268
+      width: 140
+      height: 44
+      radius: 14
+      bg_color: 0x30363D
+      border_width: 0
+      shadow_width: 0
+      on_short_click:
+        - lambda: 'id(selected_slot) = 0;'
+        - lvgl.page.show: main_page
+      widgets:
+        - label:
+            text: "Cancel"
+            text_font: montserrat_20
+            text_color: 0xFFFFFF
+            align: CENTER

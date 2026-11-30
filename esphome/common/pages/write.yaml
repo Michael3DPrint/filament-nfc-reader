@@ -1,0 +1,69 @@
+# Write and check: the tag stays in the holder (decision 10).
+id: write_page
+widgets:
+  - obj:
+      align: CENTER
+      y: -40
+      width: 150
+      height: 150
+      radius: 75
+      bg_opa: TRANSP
+      border_width: 3
+      border_color: 0x1B3F73
+      clickable: false
+      scrollable: false
+  - obj:
+      align: CENTER
+      y: -40
+      width: 96
+      height: 96
+      radius: 48
+      bg_opa: TRANSP
+      border_width: 3
+      border_color: 0x2563B0
+      clickable: false
+      scrollable: false
+  - obj:
+      align: CENTER
+      y: -40
+      width: 20
+      height: 20
+      radius: 10
+      bg_color: 0x2F81F7
+      border_width: 0
+      clickable: false
+      scrollable: false
+  - label:
+      id: w_text
+      text: "Writing..."
+      text_font: montserrat_20
+      text_color: 0xE6EDF3
+      align: CENTER
+      y: 56
+  - label:
+      id: w_sub
+      text: ""
+      text_font: montserrat_14
+      text_color: 0x8B949E
+      align: CENTER
+      y: 82
+  - button:
+      x: 170
+      y: 262
+      width: 140
+      height: 48
+      radius: 14
+      bg_color: 0x30363D
+      border_width: 0
+      shadow_width: 0
+      on_short_click:
+        - lambda: |-
+            station::st().wjob.cancel();
+            id(pn532_r)->read_mode();
+        - script.execute: go_main
+      widgets:
+        - label:
+            text: "Cancel"
+            text_font: montserrat_20
+            text_color: 0xFFFFFF
+            align: CENTER

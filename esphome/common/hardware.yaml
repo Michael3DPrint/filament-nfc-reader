@@ -1,0 +1,52 @@
+# Display, touch, backlight and the I2C bus.
+i2c:
+  sda: GPIO16
+  scl: GPIO15
+  scan: true
+  frequency: 80kHz
+
+spi:
+  clk_pin: GPIO12
+  mosi_pin: GPIO11
+  miso_pin: GPIO13
+
+output:
+  - platform: ledc
+    pin:
+      number: GPIO45
+      ignore_strapping_warning: true
+    id: backlight_pwm
+
+light:
+  - platform: monochromatic
+    output: backlight_pwm
+    name: "Display Backlight"
+    id: backlight
+    restore_mode: ALWAYS_ON
+
+display:
+  - platform: mipi_spi
+    model: ST7796
+    id: tft
+    cs_pin: GPIO10
+    dc_pin:
+      number: GPIO46
+      ignore_strapping_warning: true
+    data_rate: 40MHz
+    invert_colors: true   # this IPS panel draws colors inverted without it
+    auto_clear_enabled: false
+    update_interval: never
+
+touchscreen:
+  - platform: ft63x6
+    id: touch
+    address: 0x38
+    interrupt_pin: GPIO17
+    # If taps land in the wrong place, uncomment to log raw coordinates and/or add a transform:
+    # on_touch:
+    #   - logger.log:
+    #       format: "touch x=%d y=%d"
+    #       args: ['touch.x', 'touch.y']
+    # transform:
+    #   swap_xy: true
+    #   mirror_x: true

@@ -1,0 +1,108 @@
+# Moving between screens and filling them in.
+# Part of the shared body; listed in common/station.yaml.
+script:
+  - id: show_result
+    parameters:
+      msg: string
+    then:
+      - lambda: 'lv_label_set_text(id(result_text), msg.c_str());'
+      - lvgl.page.show: result_page
+  - id: show_confirm
+    parameters:
+      msg: string
+    then:
+      - lambda: 'lv_label_set_text(id(confirm_text), msg.c_str());'
+      - lvgl.page.show: confirm_page
+  - id: go_main
+    then:
+      - lambda: 'id(selected_slot) = 0;'
+      - lvgl.page.show: main_page
+  # Two-button question. The buttons swap sides between steps, so a double tap cannot pass two steps.
+  - id: ask
+    parameters:
+      action: int
+      title: string
+      body: string
+      left: string
+      left_color: int
+      right: string
+      right_color: int
+    then:
+      - lambda: |-
+          id(ask_action) = action;
+          lv_label_set_text(id(ask_title), title.c_str());
+          lv_label_set_text(id(ask_body), body.c_str());
+          lv_label_set_text(id(ask_note), "");
+          lv_label_set_text(id(ask_l), left.c_str());
+          lv_label_set_text(id(ask_r), right.c_str());
+          lv_obj_set_style_bg_color(id(ask_lbtn), lv_color_hex(left_color), 0);
+          lv_obj_set_style_bg_color(id(ask_rbtn), lv_color_hex(right_color), 0);
+      - lvgl.page.show: ask_page
+  # ----- Spool screen -----
+  - id: show_spool
+    then:
+      - lambda: |-
+          using namespace station;
+          const Spool &s = station::st().cur;
+          char t[96];
+          snprintf(t, sizeof(t), "Spool #%d   %s", s.id, s.vendor.c_str());
+          lv_label_set_text(id(sp_hdr), t);
+          lv_label_set_text(id(sp_name), s.name.empty() ? "(no name)" : s.name.c_str());
+          lv_label_set_text(id(sp_mat), s.material.c_str());
+          lv_obj_set_style_bg_color(id(sp_swatch), lv_color_hex(rgb_of(s.color_hex)), 0);
+          bool cal = calibrated(id(cal_raw_empty), id(cal_raw_known));
+          float g = id(sc_gross);
+          bool st = id(scale_stable);
+          const char *src = "";
+          float e = empty_weight(s, &src);
+          std::string gross = "Gross  " + (cal ? grams(g) : std::string("--"));
+          if (cal && !std::isnan(g)) gross += st ? "   stable" : "   settling";
+          lv_label_set_text(id(sp_gross), gross.c_str());
+          std::string el = std::isnan(e) ? "Empty spool  unknown" : "Empty spool  " + grams(e) + " (" + src + ")";
+          lv_label_set_text(id(sp_empty_lbl), el.c_str());
+          std::string net = (cal && !std::isnan(e) && !std::isnan(g)) ? "Net " + grams(g - e) : "Net --";
+          lv_label_set_text(id(sp_net), net.c_str());
+          std::string now = "Spoolman now " + grams(s.remaining);
+          lv_label_set_text(id(sp_now), now.c_str());
+          std::string why = save_block_reason(cal, st, g, e);
+          lv_label_set_text(id(sp_block), why.c_str());
+          if (!${has_scale}) {
+            // Reader (design 06, US-15): what Spoolman says is left, no gross or net.
+            std::string left = grams(s.remaining) + " left";
+            lv_label_set_text(id(sp_net), left.c_str());
+            std::string of = "of " + grams((float) label_default(s)) + ", from Spoolman";
+            lv_label_set_text(id(sp_now), of.c_str());
+          }
+          set_hidden(id(sp_setempty), !((cal || !${has_scale}) && std::isnan(e)));
+          set_enabled(id(sp_save), why.empty(), 0x238636);
+          set_hidden(id(sp_write), s.tag.empty());
+  - id: open_spool
+    then:
+      - script.execute: show_spool
+      - lvgl.page.show: spool_page
+  - id: ask_load
+    then:
+      - lambda: |-
+          std::string n = std::to_string(id(selected_slot));
+          std::string t = "Spool #" + std::to_string(station::st().cur.id) + "  ->  AMS slot " + n;
+          std::string b = ${has_scale}
+              ? station::st().cur.name + "\n\nTake the spool off the scale, load it into slot " + n + ",\nthen tap Loaded."
+              : station::st().cur.name + "\n\nLoad the spool into slot " + n + ",\nthen tap Loaded.";
+          id(ask).execute(4, t, b, "Cancel", 0x30363D, "Loaded", 0x238636);
+  # ----- Scale screen -----
+  - id: show_scale
+    then:
+      - lambda: |-
+          using namespace station;
+          bool cal = calibrated(id(cal_raw_empty), id(cal_raw_known));
+          float g = id(sc_gross);
+          std::string big = cal ? grams(g) + (id(scale_stable) ? "   stable" : "   settling") : "Not calibrated";
+          lv_label_set_text(id(sc_big), big.c_str());
+          char info[64];
+          float raw = id(sc_raw);
+          snprintf(info, sizeof(info), "Raw %.0f", raw);
+          lv_label_set_text(id(sc_info), info);
+          if (id(cal_step) == 1)
+            lv_label_set_text(id(sc_hint), "Now put the ${scale_known_g} g weight on and tap Known.");
+          set_enabled(id(sc_known), id(cal_step) == 1, 0x2F81F7);
+          set_enabled(id(sc_zero), cal, 0x30363D);

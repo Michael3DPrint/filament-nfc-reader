@@ -1,0 +1,38 @@
+# Status poll and the once-a-second screen refresh.
+# ---------- Timers ----------
+interval:
+  - interval: 5s
+    then:
+      - script.execute: poll_status
+  - interval: 1s
+    then:
+      - lambda: |-
+          using namespace station;
+          // AMS values older than 30 s turn grey; the last values stay on screen.
+          if (id(ams_ok_ms) != 0 && millis() - id(ams_ok_ms) > 30000)
+            lv_obj_set_style_text_color(id(hdr_info), lv_color_hex(0x56606B), 0);
+          // Shelf climate from the SHT31, "--" until it has a reading.
+          char sh[40];
+          if (!std::isnan(id(shelf_t)) && !std::isnan(id(shelf_h)))
+            snprintf(sh, sizeof(sh), "Shelf  %.0f C  %.0f%%", id(shelf_t), id(shelf_h));
+          else
+            snprintf(sh, sizeof(sh), "Shelf  --");
+          lv_label_set_text(id(hdr_shelf), sh);
+          // Scale bar.
+          std::string sc;
+          float g = id(sc_gross);
+          if (!calibrated(id(cal_raw_empty), id(cal_raw_known))) sc = "Scale not calibrated";
+          else if (std::isnan(g)) sc = "Scale --";
+          else sc = "Scale  " + grams(g) + (id(scale_stable) ? "   stable" : "   settling");
+          lv_label_set_text(id(scale_lbl), sc.c_str());
+          // Live values on the open screen.
+          if (id(spool_page)->is_showing()) id(show_spool).execute();
+          if (id(empty_page)->is_showing()) id(ew_refresh).execute();
+          if (id(scale_page)->is_showing()) id(show_scale).execute();
+          if (${has_scale} && id(ask_page)->is_showing() && id(ask_action) == 4) {
+            std::string n = "Scale  " + grams(g);
+            lv_label_set_text(id(ask_note), n.c_str());
+          }
+          // Write job timeouts.
+          Act a = station::st().wjob.tick(millis());
+          if (a != Act::NONE) id(job_do).execute((int) a);

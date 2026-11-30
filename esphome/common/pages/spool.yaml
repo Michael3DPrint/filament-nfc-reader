@@ -1,0 +1,215 @@
+# Spool: after an idle scan of a known tag (US-5 to US-7, US-9, US-14).
+id: spool_page
+widgets:
+  - button:
+      x: 0
+      y: 0
+      width: 480
+      height: 40
+      radius: 0
+      bg_color: 0x161B22
+      border_width: 0
+      shadow_width: 0
+      on_short_click:
+        - script.execute: go_main
+      widgets:
+        - label:
+            text: "<"
+            text_font: montserrat_16
+            text_color: 0xE6EDF3
+            x: 6
+            y: 2
+        - label:
+            id: sp_hdr
+            text: ""
+            text_font: montserrat_16
+            text_color: 0xE6EDF3
+            x: 30
+            y: 2
+  - obj:
+      id: sp_swatch
+      x: 16
+      y: 54
+      width: 96
+      height: 96
+      radius: 48
+      bg_color: 0x30363D
+      border_width: 3
+      border_color: 0x8B949E
+      clickable: false
+      scrollable: false
+  - label:
+      id: sp_mat
+      text: ""
+      text_font: montserrat_14
+      text_color: 0x8B949E
+      x: 16
+      y: 158
+      width: 96
+      text_align: CENTER
+  - label:
+      id: sp_name
+      text: ""
+      text_font: montserrat_20
+      text_color: 0xE6EDF3
+      x: 130
+      y: 50
+      width: 340
+      long_mode: DOT
+  - label:
+      id: sp_gross
+      text: ""
+      text_font: montserrat_16
+      text_color: 0xE6EDF3
+      x: 130
+      y: 82
+  # Tapping the empty spool line opens the editor (US-12).
+  - button:
+      x: 124
+      y: 104
+      width: 348
+      height: 30
+      radius: 6
+      bg_opa: TRANSP
+      border_width: 0
+      shadow_width: 0
+      pad_all: 0
+      on_short_click:
+        - script.execute: open_editor
+      widgets:
+        - label:
+            id: sp_empty_lbl
+            text: ""
+            text_font: montserrat_16
+            text_color: 0xE6EDF3
+            x: 6
+            y: 5
+  - label:
+      id: sp_net
+      text: ""
+      text_font: montserrat_24
+      text_color: 0xE6EDF3
+      x: 130
+      y: 138
+  - label:
+      id: sp_now
+      text: ""
+      text_font: montserrat_14
+      text_color: 0x8B949E
+      x: 130
+      y: 172
+  - label:
+      id: sp_block
+      text: ""
+      text_font: montserrat_14
+      text_color: 0xF0B429
+      x: 130
+      y: 196
+      width: 170
+  - button:
+      id: sp_setempty
+      x: 300
+      y: 194
+      width: 172
+      height: 44
+      radius: 12
+      bg_color: 0x9E6A03
+      border_width: 0
+      shadow_width: 0
+      on_short_click:
+        - script.execute: open_editor
+      widgets:
+        - label:
+            text: "Set empty weight"
+            text_font: montserrat_16
+            text_color: 0xFFFFFF
+            align: CENTER
+  - button:
+      id: sp_zero
+      x: 8
+      y: 256
+      width: 104
+      height: 52
+      radius: 14
+      bg_color: 0x30363D
+      border_width: 0
+      shadow_width: 0
+      on_short_click:
+        - lambda: |-
+            if (!std::isnan(id(sc_raw))) id(zero_raw) = id(sc_raw);
+      widgets:
+        - label:
+            text: "Zero"
+            text_font: montserrat_20
+            text_color: 0xFFFFFF
+            align: CENTER
+  - button:
+      id: sp_save
+      x: 120
+      y: 256
+      width: 124
+      height: 52
+      radius: 14
+      bg_color: 0x30363D
+      border_width: 0
+      shadow_width: 0
+      on_short_click:
+        - lambda: 'id(cached_weight) = id(sc_gross);'
+        - script.execute: save_weight
+      widgets:
+        - label:
+            text: "Save weight"
+            text_font: montserrat_16
+            text_color: 0xFFFFFF
+            align: CENTER
+  - button:
+      id: sp_write
+      x: 252
+      y: 256
+      width: 104
+      height: 52
+      radius: 14
+      bg_color: 0x30363D
+      border_width: 0
+      shadow_width: 0
+      on_short_click:
+        - lambda: 'id(tagdata_mode) = 2;'
+        - script.execute: fetch_tagdata
+      widgets:
+        - label:
+            text: "Write tag"
+            text_font: montserrat_16
+            text_color: 0xFFFFFF
+            align: CENTER
+  - button:
+      id: sp_assign
+      x: 364
+      y: 256
+      width: 108
+      height: 52
+      radius: 14
+      bg_color: 0x2F81F7
+      border_width: 0
+      shadow_width: 0
+      on_short_click:
+        - lambda: |-
+            // Weigh now, while the spool is still on the scale.
+            if (!std::isnan(id(sc_gross))) {
+              id(cached_weight) = id(sc_gross);
+              id(cached_weight_spool) = station::st().cur.id;
+            }
+            lv_obj_t *src[4] = {id(slot1_lbl), id(slot2_lbl), id(slot3_lbl), id(slot4_lbl)};
+            lv_obj_t *dst[4] = {id(pk1), id(pk2), id(pk3), id(pk4)};
+            for (int i = 0; i < 4; i++) {
+              std::string t = "Slot " + std::to_string(i + 1) + "\n" + lv_label_get_text(src[i]);
+              lv_label_set_text(dst[i], t.c_str());
+            }
+            std::string h = "Assign spool #" + std::to_string(station::st().cur.id) + " to which slot?";
+            lv_label_set_text(id(pk_hdr), h.c_str());
+        - lvgl.page.show: pick_page
+      widgets:
+        - label:
+            text: "Assign"
+            text_font: montserrat_20
+            text_color: 0xFFFFFF
+            align: CENTER

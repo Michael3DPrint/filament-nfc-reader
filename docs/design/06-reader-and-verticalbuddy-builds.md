@@ -131,7 +131,7 @@ station.yaml lambdas -> read the globals only; scale-only branches under if (${h
 | ESPHome packages merge lists in a way that drops or duplicates an entry | Each package owns whole blocks (`sensor:` only in the scale package; `lvgl:` only in the shared body). Checked with `esphome config` output for both top files. |
 | A shared lambda still names a scale sensor | The reader build fails to compile it; the host syntax compile of the reader's generated code catches it. |
 | The split changes VerticalBuddy's behavior | Compare `esphome config` output before and after for the VerticalBuddy build; only ids and file positions should differ. |
-| Line limit | `common/station.yaml` takes the allowlist entry the current file has. |
+| Line limit | `common/station.yaml` took the allowlist entry at first. On 2026-11-29 the owner asked for the body to be split; it is now a `packages:` list of files under `esphome/common/`, each under the limit, and the allowlist is empty (see the note at the end). |
 | Device name collision | Different names (decision 4); Q1 settles the board question. |
 | Personal data in the VerticalBuddy 3MF files reaches a public repository | Checked and blanked before the copy (decision 5), as OI-23 did for the reader case. |
 | VerticalBuddy's CAD scripts break after the move | They use paths relative to their own folder; run its install tests and `sync_check.py` in the new place before the commit. |
@@ -152,3 +152,10 @@ Tests: `scripts/check.sh`, `esphome config` on both files, the host syntax compi
 | VerticalBuddy files safe to publish | Both 3MFs carry an empty `DesignerUserId`; the only name in them is the designer handle "Michael3DPrint". No file brought in contains a home path, a LAN address or an email address. `cad/archive` and `cad/logs` were left out (Q2). | Text scan of the unpacked 3MFs and of every file copied, 2026-11-29 |
 | VerticalBuddy sync after the move | `scripts/vb_sync_check.py` passes all nine checks after the BOM edit, the attachment rebuild and the 3MF rebuild. The rebuilt 3MF differs from the old one only in the project description, the three attachment PDFs and the two model pictures (re-encoded). | `scripts/check.sh`, and a member-by-member comparison of the old and new 3MF, 2026-11-29 |
 | Not established | A full ESP32 compile (blocked here, as for design 05); behavior on either device; whether the rebuilt 3MF opens and slices in Bambu Studio (VB-09) | Owner compiles, flashes and opens the 3MF |
+
+## Note: the shared body split into files (2026-11-29)
+
+The owner asked for the shared body to be split, which reverses the earlier one-file decision. This changes layout only, not behavior, so it needed no new design. `esphome/common/station.yaml` now holds the header, the substitution defaults and a `packages:` list: `core.yaml` (board, boot, logger, API, OTA, WiFi, HTTP), `hardware.yaml` (I2C, SPI, backlight, display, touch), `globals.yaml`, five script files by concern (`scripts-screens.yaml`, `scripts-requests.yaml`, `scripts-saves.yaml`, `scripts-empty-weight.yaml`, `scripts-tag-write.yaml`), `timers.yaml`, `nfc.yaml` and `screens.yaml`, which includes one file per screen from `pages/` in the original order.
+
+How the no-change claim was established: `esphome config` output for both builds, parsed and compared with the version before the split, is identical except for the order of the script list. The host compile of both builds generated the same C++ as before apart from automatic id numbering and line markers. Not checked: an ESP32 compile and a run on the device (OI-28).
+

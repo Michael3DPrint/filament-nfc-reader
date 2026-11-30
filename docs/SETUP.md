@@ -29,7 +29,7 @@ The unit talks to Bambuddy and Spoolman over plain HTTP, so keep all of them on 
 
 ## What to change and where
 
-Names in this section are keys in your build's unit file, `esphome/filament-selector.yaml` or `esphome/verticalbuddy.yaml`, unless a row says otherwise. Search the file for a key, or for "CHANGE ME". A key that is not in the unit file (for example `rotation`, `sda` or the status parser) is in the shared body, `esphome/common/station.yaml`, and a change there applies to both builds.
+Names in this section are keys in your build's unit file, `esphome/filament-selector.yaml` or `esphome/verticalbuddy.yaml`, unless a row says otherwise. Search the file for a key, or for "CHANGE ME". A key that is not in the unit file (for example `rotation`, `sda` or the status parser) is in the shared body under `esphome/common/` (for example `rotation` in `screens.yaml`, `sda` in `hardware.yaml`), and a change there applies to both builds.
 
 ### Required
 

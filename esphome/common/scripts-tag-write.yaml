@@ -1,0 +1,56 @@
+# Writing a tag, reading it back and retrying once (design 05).
+# Part of the shared body; listed in common/station.yaml.
+script:
+  - id: start_write
+    then:
+      - lambda: |-
+          bool link = id(tagdata_mode) == 1;
+          int sid = link ? station::st().link_spools[id(link_index)].id : station::st().cur.id;
+          std::string uid = link ? id(scan_uid) : station::st().cur.tag;
+          station::st().wjob.start(sid, uid, id(pending_payload), link, millis());
+          lv_label_set_text(id(w_sub), "Leave the tag in the holder");
+          id(job_do).execute((int) station::Act::ARM);
+      - lvgl.page.show: write_page
+  # Carries out what the write job asks for.
+  - id: job_do
+    parameters:
+      act: int
+    then:
+      - lambda: |-
+          using namespace station;
+          auto *r = id(pn532_r);
+          switch ((Act) act) {
+            case Act::RETRY:
+              lv_label_set_text(id(w_text), "First write failed, rewriting");
+              r->write_mode(ot3d_message(station::st().wjob.payload()));
+              forget_last_tag(r);
+              break;
+            case Act::ARM:
+              lv_label_set_text(id(w_text), "Writing...");
+              r->write_mode(ot3d_message(station::st().wjob.payload()));
+              forget_last_tag(r);
+              break;
+            case Act::READ_FORGET:
+              r->read_mode();
+              forget_last_tag(r);
+              lv_label_set_text(id(w_text), "Checking the tag...");
+              break;
+            case Act::FORGET:
+              forget_last_tag(r);
+              lv_label_set_text(id(w_text), "Checking the tag...");
+              break;
+            case Act::LINK:
+              lv_label_set_text(id(w_text), "Written");
+              lv_label_set_text(id(w_sub), "Linking in Bambuddy...");
+              id(link_tag).execute();
+              break;
+            case Act::DONE:
+              id(show_result).execute("Written\nTag on spool #" + std::to_string(station::st().wjob.spool_id()) + " rewritten");
+              break;
+            case Act::FAIL:
+              r->read_mode();
+              id(show_result).execute(station::st().wjob.message());
+              break;
+            default:
+              break;
+          }

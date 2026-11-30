@@ -1,0 +1,32 @@
+# LVGL setup and the list of screens, one file per screen in common/pages/.
+lvgl:
+  rotation: 90          # landscape 480x320. Use 270 if the screen is upside down.
+  buffer_size: 25%
+  displays:
+    - tft
+  touchscreens:
+    - touch
+  bg_color: 0x0D1117
+  pages:
+    # Main: AMS and shelf climate, the four AMS slot cards, the scale. Tap a card to assign by scanning.
+    - !include pages/main.yaml
+    # Waiting for a tag after a slot was tapped.
+    - !include pages/scan.yaml
+    # Confirm the assignment (Main screen flow, unchanged).
+    - !include pages/confirm.yaml
+    # Result: one message; OK returns to Main.
+    - !include pages/result.yaml
+    # Scale: zero and two-point calibration, stored in flash (US-4).
+    - !include pages/scale.yaml
+    # Spool: after an idle scan of a known tag (US-5 to US-7, US-9, US-14).
+    - !include pages/spool.yaml
+    # Pick slot: Assign from the Spool screen. Nothing is sent until Loaded (US-9, decision 11).
+    - !include pages/pick.yaml
+    # One question with two buttons: link, rewrite (twice), load.
+    - !include pages/ask.yaml
+    # Write and check: the tag stays in the holder (decision 10).
+    - !include pages/write.yaml
+    # Link: an unknown tag; pick the spool to write it for (US-8).
+    - !include pages/link.yaml
+    # Empty spool weight editor: New spool works it out, or Type it (US-12, US-13).
+    - !include pages/empty.yaml

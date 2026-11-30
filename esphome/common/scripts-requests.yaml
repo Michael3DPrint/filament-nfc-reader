@@ -1,0 +1,286 @@
+# Bambuddy and Spoolman calls for status, lookup, assign and tag linking (see docs/API.md).
+# Part of the shared body; listed in common/station.yaml.
+script:
+  - id: poll_status
+    then:
+      - if:
+          condition:
+            lambda: 'return id(selected_slot) == 0;'
+          then:
+            - http_request.get:
+                url: ${bambuddy_url}/api/v1/printers/${printer_id}/status
+                request_headers:
+                  X-API-Key: !secret bambuddy_api_key
+                capture_response: true
+                max_response_buffer_size: 65536
+                on_response:
+                  then:
+                    - lambda: |-
+                        if (response->status_code != 200) {
+                          ESP_LOGW("ams", "status HTTP %d", response->status_code);
+                          return;
+                        }
+                        lv_obj_t *sw[4] = {id(slot1_swatch), id(slot2_swatch), id(slot3_swatch), id(slot4_swatch)};
+                        lv_obj_t *lb[4] = {id(slot1_lbl), id(slot2_lbl), id(slot3_lbl), id(slot4_lbl)};
+                        lv_obj_t *pc[4] = {id(slot1_pct), id(slot2_pct), id(slot3_pct), id(slot4_pct)};
+                        lv_obj_t *fl[4] = {id(slot1_fill), id(slot2_fill), id(slot3_fill), id(slot4_fill)};
+                        json::parse_json(body, [&](JsonObject root) -> bool {
+                          JsonArray ams = root["ams"];
+                          if (ams.isNull() || ams.size() == 0) {
+                            ESP_LOGW("ams", "no ams array in status");
+                            return false;
+                          }
+                          int hum = ams[0]["humidity"] | -1;
+                          float temp = ams[0]["temp"] | -1.0f;
+                          char info[48];
+                          snprintf(info, sizeof(info), "AMS  %.0f C  %d%%", temp, hum);
+                          lv_label_set_text(id(hdr_info), info);
+                          lv_obj_set_style_text_color(id(hdr_info), lv_color_hex(0xE6EDF3), 0);
+                          id(ams_ok_ms) = millis();
+                          JsonArray trays = ams[0]["tray"];
+                          for (JsonObject t : trays) {
+                            int i = t["id"] | -1;
+                            if (i < 0 || i > 3) continue;
+                            bool exists = t["exists"] | false;
+                            std::string type = t["tray_type"] | "";
+                            std::string sub = t["tray_sub_brands"] | "";
+                            std::string color = t["tray_color"] | "";
+                            int remain = t["remain"] | -1;
+                            std::string text = "Empty";
+                            std::string pct = "";
+                            if (exists) {
+                              text = sub.empty() ? type : sub;
+                              if (text.empty()) text = "Unknown";
+                              if (remain >= 0) pct = std::to_string(remain) + "%";
+                            }
+                            uint32_t rgb = 0x30363D;
+                            if (exists && color.size() >= 6) rgb = strtol(color.substr(0, 6).c_str(), nullptr, 16);
+                            int w = 0;
+                            if (exists && remain > 0) {
+                              w = 202 * remain / 100;
+                              if (w < 4) w = 4;
+                            }
+                            lv_label_set_text(lb[i], text.c_str());
+                            lv_label_set_text(pc[i], pct.c_str());
+                            lv_obj_set_style_bg_color(sw[i], lv_color_hex(rgb), 0);
+                            lv_obj_set_style_bg_color(fl[i], lv_color_hex(rgb), 0);
+                            lv_obj_set_width(fl[i], w);
+                          }
+                          return true;
+                        });
+                on_error:
+                  then:
+                    - logger.log: "AMS status request failed"
+  # ----- Spoolman lookup of a scanned tag -----
+  - id: lookup
+    then:
+      - http_request.get:
+          url: ${spoolman_url}/api/v1/spool
+          capture_response: true
+          max_response_buffer_size: 65536
+          on_response:
+            then:
+              - lambda: |-
+                  using namespace station;
+                  int code = response->status_code;
+                  if (code != 200) {
+                    id(selected_slot) = 0;
+                    id(show_result).execute(("Lookup failed: HTTP " + std::to_string(code)).c_str());
+                    return;
+                  }
+                  // The reply is a JSON array, so wrap it in an object for the parser.
+                  std::string wrapped = "{\"a\":" + body + "}";
+                  Spool found;
+                  std::vector<Spool> free_spools;
+                  bool ok = json::parse_json(wrapped, [&](JsonObject root) -> bool {
+                    JsonArray arr = root["a"];
+                    found = find_by_tag(arr, id(scan_uid));
+                    if (found.id == 0) free_spools = untagged(arr, 20);
+                    return true;
+                  });
+                  if (!ok) {
+                    id(selected_slot) = 0;
+                    id(show_result).execute("Lookup failed: bad reply");
+                    return;
+                  }
+                  if (id(selected_slot) > 0) {
+                    // Main screen flow: a slot was tapped first (unchanged).
+                    if (found.id == 0) {
+                      id(selected_slot) = 0;
+                      id(show_result).execute(("Unknown tag\n" + id(scan_uid)).c_str());
+                      return;
+                    }
+                    id(found_spool_id) = found.id;
+                    std::string msg = "Assign spool #" + std::to_string(found.id);
+                    if (!found.material.empty()) msg += " (" + found.material + ")";
+                    msg += "\nto slot " + std::to_string(id(selected_slot)) + "?";
+                    // Weigh the spool (smoothed value, read after the lookup so the NFC read delay is not in it).
+                    if (!std::isnan(id(sc_gross))) {
+                      float w = id(sc_gross);
+                      id(cached_weight) = w;
+                      id(cached_weight_spool) = found.id;
+                      msg += "\nWeight: " + std::to_string((int) roundf(w)) + " g";
+                    }
+                    lv_obj_set_style_bg_color(id(confirm_swatch), lv_color_hex(rgb_of(found.color_hex)), 0);
+                    id(show_confirm).execute(msg);
+                    return;
+                  }
+                  if (found.id > 0) {
+                    station::st().cur = found;
+                    id(open_spool).execute();
+                    return;
+                  }
+                  // Unknown tag: offer the newest untagged spools (decision 7).
+                  station::st().link_spools = free_spools;
+                  lv_obj_clean(id(link_list));
+                  for (size_t i = 0; i < free_spools.size(); i++) {
+                    const Spool &s = free_spools[i];
+                    std::string row = "#" + std::to_string(s.id) + "  " + s.vendor + "  " + s.name;
+                    lv_obj_t *b = add_button(id(link_list), row, 0, (int) i * 54, 448, 48, 0x161B22,
+                                             &lv_font_montserrat_16, G_LINK, (int) i);
+                    lv_obj_set_style_border_width(b, 1, 0);
+                    lv_obj_set_style_border_color(b, lv_color_hex(0x30363D), 0);
+                  }
+                  std::string head = "Unknown tag  " + id(scan_uid);
+                  lv_label_set_text(id(link_hdr), head.c_str());
+                  Ot3d d;
+                  std::string hint;
+                  if (free_spools.empty()) hint = "No untagged spools in Spoolman. Add the spool there first.";
+                  else if (ot3d_decode(id(scan_record), d)) hint = "Tag says: " + ot3d_summary(d);
+                  else hint = "Tag is blank. Tap the spool to write it for";
+                  lv_label_set_text(id(link_hint), hint.c_str());
+                  id(link_go).execute();
+          on_error:
+            then:
+              - lambda: 'id(selected_slot) = 0;'
+              - script.execute:
+                  id: show_result
+                  msg: "Lookup failed: no connection to Spoolman"
+  - id: link_go
+    then:
+      - lvgl.page.show: link_page
+  # ----- Assign (Main screen Confirm, and Loaded on the Load screen) -----
+  - id: assign
+    then:
+      - http_request.post:
+          url: ${bambuddy_url}${assign_path}
+          request_headers:
+            X-API-Key: !secret bambuddy_api_key
+            Content-Type: application/json
+          json: !lambda |-
+            root["${assign_id_field}"] = id(found_spool_id);
+            root["printer_id"] = ${printer_id};
+            root["ams_id"] = 0;
+            root["tray_id"] = id(selected_slot) - 1;
+            root["move"] = true;
+          capture_response: true
+          max_response_buffer_size: 4096
+          on_response:
+            then:
+              - lambda: |-
+                  int code = response->status_code;
+                  std::string msg;
+                  if (code >= 200 && code < 300) {
+                    msg = "Assigned to slot " + std::to_string(id(selected_slot));
+                  } else {
+                    msg = "Assign failed: HTTP " + std::to_string(code);
+                    ESP_LOGW("assign", "HTTP %d: %s", code, body.c_str());
+                  }
+                  id(selected_slot) = 0;
+                  id(show_result).execute(msg.c_str());
+          on_error:
+            then:
+              - lambda: 'id(selected_slot) = 0;'
+              - script.execute:
+                  id: show_result
+                  msg: "Assign failed: no connection to Bambuddy"
+  # ----- Write and link a tag (decision 10) -----
+  # Bambuddy's spool record gives the tag fields, the same source mybambuddy uses.
+  - id: fetch_tagdata
+    then:
+      - http_request.get:
+          url: !lambda |-
+            int sid = id(tagdata_mode) == 1 ? station::st().link_spools[id(link_index)].id : station::st().cur.id;
+            return "${bambuddy_url}/api/v1/spoolman/inventory/spools/" + std::to_string(sid);
+          request_headers:
+            X-API-Key: !secret bambuddy_api_key
+          capture_response: true
+          max_response_buffer_size: 32768
+          on_response:
+            then:
+              - lambda: |-
+                  using namespace station;
+                  int code = response->status_code;
+                  if (code != 200) {
+                    id(show_result).execute(("Tag data not loaded: HTTP " + std::to_string(code)).c_str());
+                    return;
+                  }
+                  Ot3d d;
+                  bool ok = json::parse_json(body, [&](JsonObject sp) -> bool {
+                    d = ot3d_from_bambuddy(sp);
+                    return true;
+                  });
+                  if (!ok) {
+                    id(show_result).execute("Tag data not loaded: bad reply");
+                    return;
+                  }
+                  id(pending_payload) = ot3d_encode(d);
+                  id(pending_summary) = ot3d_summary(d);
+                  if (id(tagdata_mode) == 1) {
+                    const Spool &s = station::st().link_spools[id(link_index)];
+                    if (!valid_tag_uid(id(scan_uid))) {
+                      id(show_result).execute(("This tag's ID cannot be linked\n" + id(scan_uid)).c_str());
+                      return;
+                    }
+                    std::string b = "Write OpenTag3D to tag " + id(scan_uid) + "\nand link it to #" + std::to_string(s.id) +
+                                    " " + s.name + "?\n\n" + id(pending_summary);
+                    id(ask).execute(1, "Write and link this tag?", b, "Write", 0x238636, "Cancel", 0x30363D);
+                  } else {
+                    Ot3d now;
+                    std::string was = ot3d_decode(id(scan_record), now) ? ot3d_summary(now) : "No OpenTag3D data";
+                    std::string b = "On the tag now\n" + was + "\n\nWill be written\n" + id(pending_summary);
+                    id(ask).execute(2, "Rewrite the tag on spool #" + std::to_string(station::st().cur.id) + "?", b,
+                                    "Cancel", 0x30363D, "Continue", 0x2F81F7);
+                  }
+          on_error:
+            then:
+              - script.execute:
+                  id: show_result
+                  msg: "Tag data not loaded: no connection to Bambuddy"
+  - id: link_tag
+    then:
+      - http_request.send:
+          method: PATCH
+          url: !lambda 'return "${bambuddy_url}/api/v1/spoolman/inventory/spools/" + std::to_string(station::st().wjob.spool_id()) + "/tag";'
+          request_headers:
+            X-API-Key: !secret bambuddy_api_key
+            Content-Type: application/json
+          body: !lambda 'return station::body_tag(station::st().wjob.uid());'
+          capture_response: true
+          max_response_buffer_size: 16384
+          on_response:
+            then:
+              - lambda: |-
+                  int code = response->status_code;
+                  const station::Spool &s = station::st().link_spools[id(link_index)];
+                  if (code >= 200 && code < 300) {
+                    id(show_result).execute("Tag written and linked to\n#" + std::to_string(s.id) + " " + s.name);
+                    return;
+                  }
+                  ESP_LOGW("link", "HTTP %d: %s", code, body.c_str());
+                  std::string why = "HTTP " + std::to_string(code);
+                  if (code == 409) {
+                    json::parse_json(body, [&](JsonObject root) -> bool {
+                      std::string c = root["detail"]["code"] | "";
+                      int holder = root["detail"]["spool_id"] | 0;
+                      if (c == "tag_already_linked" && holder > 0) why = "tag already on spool #" + std::to_string(holder);
+                      else if (c == "tag_linked_elsewhere") why = "tag is on a filament or location in Spoolman";
+                      return true;
+                    });
+                  }
+                  id(show_result).execute("Tag written, but linking failed:\n" + why);
+          on_error:
+            then:
+              - script.execute:
+                  id: show_result
+                  msg: "Tag written, but linking failed:\nno connection to Bambuddy"
