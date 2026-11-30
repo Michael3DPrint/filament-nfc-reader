@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 572" width="900" height="572" font-family="Helvetica, Arial, sans-serif">
   <rect width="900" height="572" fill="#ffffff"/>
-  <text x="450" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2328">Filament Selector wiring (I2C)</text>
+  <text x="450" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2328">Reader wiring (I2C)</text>
   <text x="450" y="58" text-anchor="middle" font-size="13" fill="#57606a">Four wires from the display board's I2C socket (P4) to the PN532</text>
 
   <!-- Display board -->

@@ -18,10 +18,14 @@ A diagram, a table and a list that describe the same thing must agree. The scree
 
 | Content | Home |
 |---|---|
-| What the unit is, setup, configuration, troubleshooting | `README.md` |
-| Parts and quantities | `docs/BOM.md` |
+| What the unit is, the two builds, links to the guides (kept short) | `README.md` |
+| Building the reader: parts, wiring, case, reader-only screens | `docs/READER.md` |
+| Building VerticalBuddy: parts, wiring, scale configuration, its screens and troubleshooting | `hardware/verticalbuddy/README.md` |
+| Services, configuration, tagging, flashing, shared troubleshooting | `docs/SETUP.md` |
+| Screens, result messages, shared behavior | `docs/USING.md` |
+| Parts and quantities | `docs/BOM.md` (reader), `hardware/verticalbuddy/docs/BOM.md` (VerticalBuddy) |
 | Every outside call and its behavior | `docs/API.md` |
-| Wiring | `docs/wiring-diagram.svg`, with the pin table in `README.md` |
+| Wiring | `docs/wiring-diagram.svg` (reader) and `docs/wiring-diagram-verticalbuddy.svg`, with the pin tables in `docs/READER.md` and VerticalBuddy's `docs/build-instructions.md` |
 | Case files, print settings, fastening | `hardware/case/README.md` |
 | Rules for working here | `CLAUDE.md`, `docs/ENGINEERING_STANDARDS.md` |
 | A plan for a change, written before the code | `docs/design/NN-name.md` |
@@ -34,16 +38,37 @@ Other files link to the home instead of repeating the fact.
 
 | Change | Update |
 |---|---|
-| A key or default in the firmware that a user may edit | The README "What to change and where" tables and the `CHANGE ME` comment in the YAML |
-| An outside call (path, header, body, timing) | `docs/API.md`, and the README architecture diagram if the flow changes |
-| A screen or a message the unit shows | The screen-flow diagram, the result-message table and the "behavior" bullets in the README |
-| Wiring, a pin or a socket | The SVG, the README pin table, the BOM if parts change, and the troubleshooting rows |
+| A key or default in the firmware that a user may edit | The "What to change and where" tables in `docs/SETUP.md` (or the VerticalBuddy guide for its own keys) and the `CHANGE ME` comment in the YAML |
+| An outside call (path, header, body, timing) | `docs/API.md`, and the architecture diagram in `README.md` if the flow changes |
+| A screen or a message the unit shows | The screen-flow diagram, the result-message table and the behavior bullets in `docs/USING.md`, or the "On the screen" section of the build's guide if only one build shows it |
+| Wiring, a pin or a socket | The SVG, the build's pin table, the BOM if parts change, and the troubleshooting rows |
 | A part or a quantity | `docs/BOM.md`, and `hardware/case/README.md` if it is a printed part or a fastener |
 | A printed file or a print setting | The tables in `hardware/case/README.md`, and the BOM if fastener sizes change |
-| A minimum or tested software version | The README software table and tested-versions sentence, and the header of `docs/API.md` |
+| A minimum or tested software version | The software table and tested-versions sentence in `docs/SETUP.md`, and the header of `docs/API.md` |
 | A new feature or a changed behavior | A design document first, listed in the overview's document map |
 | Anything finished | A ledger row, and remove it from the open-items list |
 | A fact that could not be verified | Say so next to the claim, and add an open-items row if the owner can settle it |
+
+## VerticalBuddy: CAD, attachments and the 3MF
+
+VerticalBuddy (`hardware/verticalbuddy/`) builds its printed parts and its Bambu Studio project from scripts, so its facts have homes in code as well as in documents. Change the home first, then each dependent, then run `python3 scripts/vb_sync_check.py`.
+
+| Fact | Home | Must also agree |
+|---|---|---|
+| Part list, dimensions | `cad/build_model.py` and `cad/stl/` | `cad/3mf/`, `docs/BOM.md`, `docs/build-instructions.md`, the images in `docs/images/` |
+| Parts, quantities, screws | `docs/BOM.md` | `docs/build-instructions.md`, `cad/attach/BOM.pdf`, the 3MF |
+| Steps | `docs/build-instructions.md` | `cad/attach/Assembly.pdf`, the 3MF, `docs/images/` |
+| Project tab of the 3MF (title, description, pictures) | `cad/make3mf.py` and `cad/attach/description.html` | the documents it is built from |
+| Wiring, pins | the repository's `docs/wiring-diagram-verticalbuddy.svg`, `docs/DISPLAY_BOARD.md`, `esphome/common/scale-sht31.yaml` | `docs/build-instructions.md` Part A, `cad/attach/Wiring.pdf`, the 3MF |
+| Print settings | `cad/make3mf.py` | the print settings table in `docs/build-instructions.md` |
+
+Paths in the first two columns are inside `hardware/verticalbuddy/` unless they say otherwise. After a change:
+1. A CAD change: re-run the install tests, regenerate the STLs, then the images, then the 3MF.
+2. A document change: rebuild the attachments with `python3 hardware/verticalbuddy/cad/build_attachments.py` (needs pandoc and wkhtmltopdf), then the 3MF with `python3 hardware/verticalbuddy/cad/make3mf.py` (needs trimesh and numpy).
+3. A render change: `cad/export_scene.py`, `cad/make_screen_ui.py`, then `cad/render_scene.py` (needs bpy), and copy `assembled.png` to `docs/images/s7_assembled.png`.
+4. Record the rebuild with `python3 scripts/vb_sync_check.py write`, then run it without `write` and read every line. A SKIP is not a pass; fix the failure, not the checker.
+
+Generated files go to their folder (STLs to `cad/stl/`, the project to `cad/3mf/`), never next to the source, and scripts use paths relative to their own folder. Nothing in VerticalBuddy has been printed, so a CAD claim says it was computed. The owner has no calipers: never ask for a caliper measurement.
 
 ## Writing rules
 
@@ -63,8 +88,9 @@ Other files link to the home instead of repeating the fact.
 - a live document carries a stale fact, or a source file passes the line limit;
 - a document cites a line number;
 - a `/api/v1/` path in the firmware is missing from `docs/API.md`;
-- a result message in the firmware is missing from the README message table;
-- a `CHANGE ME` key in the firmware is missing from the README;
-- `esphome/secrets.yaml` is tracked, or the firmware fails `esphome config`.
+- a result message in the firmware is missing from the message table in `docs/USING.md`;
+- a `CHANGE ME` key in the firmware is missing from `docs/SETUP.md` and the VerticalBuddy guide;
+- `esphome/secrets.yaml` is tracked, or either unit fails `esphome config`;
+- `scripts/vb_sync_check.py` finds VerticalBuddy's STLs, attachments or 3MF out of step with their sources.
 
 Everything else in this guide is checked in review.

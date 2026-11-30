@@ -16,10 +16,10 @@ Then code. Tiny fixes (a few lines, no new behavior) are exempt. A change to som
 - Lambdas: keep decisions (tag-UID normalisation, response parsing) in small, separately readable blocks. Pure logic that can move out of the YAML into a testable header should. **[review]**
 
 ## 2. Architecture
-One device, three outside services (Bambuddy, Spoolman, optional Home Assistant). The device only reads from Spoolman and Bambuddy, and makes exactly one write: the slot assignment, after the user taps Confirm.
+One device, three outside services (Bambuddy, Spoolman, optional Home Assistant). The device makes five writes to them, each sent once after a button press on a screen that shows what will change: the slot assignment (Confirm or Loaded), the spool weight and the tag link (Bambuddy), and the spool's empty weight and the brand's default empty weight (Spoolman). Writing an NFC tag is a sixth, local write, made only after a confirmation (two for a tag that is already linked) and checked by reading the tag back. Design 05 records why each was added; the owner asked for them on 2026-11-29.
 
 ## 3. Resilience and operations
-- Timeouts on every network call. Retry only idempotent reads, bounded, with backoff. **Never retry the slot-assignment write.**
+- Timeouts on every network call. Retry only idempotent reads, bounded, with backoff. **Never retry a write to Bambuddy or Spoolman.** The tag write is the one exception: it is retried once, because the read-back proves whether the first attempt worked and a second write to the same tag repeats the same bytes.
 - On failure keep the last good screen data and show what failed and what to do.
 - The slot assignment shows spool and color for confirmation first, is a single attempt, and refuses with a reason (unknown tag, no slot selected).
 - Log failures with a tag and a reason, never secrets.
