@@ -26,6 +26,17 @@ Calibrate on the device: tap Scale on the Main screen, tap Empty with nothing on
 - New spool on the Empty weight screen also sets the spool's starting weight to the label weight and marks it unused, because a new spool is full.
 - After a tapped slot, the Confirm screen adds a `Weight: <n> g` line below the slot question when the scale has a reading. It is not a result message.
 
+
+The pictures are design mocks with invented sample data, drawn to the screen's size and colors; they are not photos of the device.
+
+<img src="../../docs/images/screens/vb-01-main.png" width="360" alt="Main screen with shelf climate and scale weight"> <img src="../../docs/images/screens/vb-02-spool.png" width="360" alt="Spool screen with gross, empty and net weight">
+
+<img src="../../docs/images/screens/vb-03-spool-save-blocked.png" width="360" alt="Spool screen with Save blocked: no empty spool weight"> <img src="../../docs/images/screens/vb-06-scale.png" width="360" alt="Scale screen: zero and two-point calibration">
+
+<img src="../../docs/images/screens/vb-09-empty-weight-new-spool.png" width="360" alt="Empty weight screen, New spool"> <img src="../../docs/images/screens/vb-10-empty-weight-type-it.png" width="360" alt="Empty weight screen, Type it">
+
+<img src="../../docs/images/screens/vb-12-load.png" width="360" alt="Load screen: take the spool off the scale, load it, tap Loaded">
+
 ## Troubleshooting
 
 | Symptom | Likely cause and fix |
