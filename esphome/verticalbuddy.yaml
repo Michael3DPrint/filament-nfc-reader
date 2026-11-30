@@ -1,0 +1,33 @@
+# VerticalBuddy: the filament reader with the spool scale and shelf sensor (design 05, design 06).
+# ESP32-S3 touchscreen + PN532 NFC reader + HX711 scale + SHT31: shows the AMS and shelf climate and
+# slots, weighs a scanned spool and saves its remaining filament, writes and links new tags (OpenTag3D,
+# as the mybambuddy app does) and assigns spools to AMS slots.
+# The screens and logic are shared with the reader (common/station.yaml); the scale and SHT31 are in
+# common/scale-sht31.yaml. See ../hardware/verticalbuddy/README.md for wiring and ../docs/SETUP.md for services and setup.
+# Search this file for "CHANGE ME" to find the values you must edit.
+
+substitutions:
+  bambuddy_url: http://YOUR-BAMBUDDY-HOST:8000   # CHANGE ME: address of your Bambuddy server
+  spoolman_url: http://YOUR-SPOOLMAN-HOST:7912   # CHANGE ME: address of your Spoolman server
+  printer_id: "1"                                # CHANGE ME: your printer's id in Bambuddy
+  # Spool scale. Calibrate it on the Scale screen; the result is kept in flash.
+  scale_known_g: "1000"                          # CHANGE ME: grams of the known weight you calibrate with
+  # First-boot calibration only. Equal values mean "not calibrated". Copy readings here to survive a flash erase.
+  scale_raw_empty: "0"
+  scale_raw_known: "0"
+  # Spools live in Spoolman (via Bambuddy's Spoolman integration), so assign through its slot endpoint.
+  # To use Bambuddy's built-in inventory instead, switch to:
+  #   assign_path: /api/v1/inventory/assignments
+  #   assign_id_field: spool_id
+  assign_path: /api/v1/spoolman/inventory/slot-assignments
+  assign_id_field: spoolman_spool_id
+  has_scale: "true"                              # this unit has the scale and the shelf sensor
+  ap_ssid: "VerticalBuddy Fallback"
+
+esphome:
+  name: verticalbuddy
+  friendly_name: VerticalBuddy
+
+packages:
+  station: !include common/station.yaml
+  scale: !include common/scale-sht31.yaml
