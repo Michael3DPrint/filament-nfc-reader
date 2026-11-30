@@ -1,15 +1,17 @@
 # Filament NFC Reader: read this first
 
-ESP32-S3 touchscreen with a PN532 NFC reader: shows the Bambu AMS slots and assigns a scanned spool to a slot through Bambuddy and Spoolman. Firmware is one ESPHome YAML file.
+ESP32-S3 touchscreen with a PN532 NFC reader: shows the Bambu AMS slots and assigns a scanned spool to a slot through Bambuddy and Spoolman. Two builds share one firmware body: the reader (`esphome/filament-selector.yaml`, no scale) and VerticalBuddy (`esphome/verticalbuddy.yaml`, with the spool scale and the SHT31), both including `esphome/common/` (design 06).
 
 ## Where things are
 - `docs/PROJECT_OVERVIEW.md`: the whole picture and reading order. `docs/OPEN_ITEMS.md`: **live status** of everything open. `docs/TASK_LEDGER.md`: **history** of finished work.
 - `docs/ENGINEERING_STANDARDS.md`: the rules and the definition of done. `docs/design/`: one design per feature, written before the code.
-- `esphome/filament-selector.yaml`: firmware. `esphome/secrets.yaml.example`: secrets template. `hardware/case/`: printable case. `docs/BOM.md`, `docs/API.md`, `docs/wiring-diagram.svg`.
+- `esphome/filament-selector.yaml` (reader) and `esphome/verticalbuddy.yaml`: the two unit files; `esphome/common/station.yaml` is the shared body and `common/scale-sht31.yaml` the scale and SHT31 sensors. `esphome/secrets.yaml.example`: secrets template.
+- `hardware/case/`: the reader's printable case. `hardware/verticalbuddy/`: VerticalBuddy's CAD, STLs, 3MF, BOM and build instructions. `docs/BOM.md`, `docs/API.md`, `docs/wiring-diagram.svg`, `docs/wiring-diagram-verticalbuddy.svg`.
 - `docs/DOCUMENTATION_GUIDE.md`: which form (diagram, table, list, narrative) and which file each kind of content goes in, what to update when something changes, and the writing rules. **Read it before editing any document.**
 
 ## Hard rules (the owner's, in priority order)
-1. **No unrequested action on the owner's hardware, accounts or servers.** Reads are fine; writes are never sent "as a test". Specifically: never flash the device, never call the owner's Bambuddy or Spoolman with a write (POST/PATCH/DELETE), never touch the printer. Verify with `esphome config`, fakes or a local mock server, then ask the owner to try it.
+1. **No unrequested action on the owner's hardware, accounts or servers.** Reads are fine; writes are never sent "as a test". Specifically: never flash the device, never call the owner's Bambuddy or Spoolman with a write (POST/PATCH/DELETE), never touch the printer, and nothing is printed or fitted until the owner says so. Verify with `esphome config`, fakes or a local mock server, then ask the owner to try it.
+   The owner has no calipers: never ask for a caliper measurement.
 2. **Design before code** for any new feature or behavior change, in `docs/design/NN-name.md` (NN = highest number + 1).
 3. **Secrets never in code, logs, URLs or docs.** WiFi and API keys live only in `esphome/secrets.yaml`, which is git-ignored; the repo carries `secrets.yaml.example` with placeholders. Server addresses in the YAML stay as `YOUR-...-HOST` placeholders.
 4. **Do not claim more than you checked.** "Every X" needs a scan of every X. Prefer a build check over prose.
@@ -28,5 +30,6 @@ ESP32-S3 touchscreen with a PN532 NFC reader: shows the Bambu AMS slots and assi
 
 ## Pitfalls seen here
 - `esphome config` validates syntax and components only. It does not prove the firmware works on the device: display, touch, NFC and the HTTP calls to Bambuddy and Spoolman are **untested by the check** and need the owner to flash and try.
-- The firmware YAML is longer than the 400-line limit and is allowlisted in `standards.json`.
-- `docs/API.md` must list every `/api/v1/` path the YAML uses, and the README must carry every result message and `CHANGE ME` key. `scripts/check.sh` fails when one is missing.
+- The shared firmware body `esphome/common/station.yaml` is longer than the 400-line limit and is allowlisted in `standards.json`. Lambdas in it never name a scale or SHT31 sensor (the reader has none); they read the bridge globals `sc_gross`, `sc_raw`, `shelf_t`, `shelf_h`.
+- VerticalBuddy's CAD, attachments and 3MF are built by scripts; after any change follow the VerticalBuddy section of `docs/DOCUMENTATION_GUIDE.md`, or `scripts/vb_sync_check.py` (run by `scripts/check.sh`) fails. The 3MF and attachments need trimesh, numpy, pandoc and wkhtmltopdf. Check any 3MF for a Bambu account id before adding it: the repository is public.
+- `docs/API.md` must list every `/api/v1/` path the YAML uses, `docs/USING.md` must carry every result message, and `docs/SETUP.md` (or, for VerticalBuddy-only keys, `hardware/verticalbuddy/README.md`) every `CHANGE ME` key. The README is a short overview that links to those guides; detail goes in them, not in it. `scripts/check.sh` fails when one is missing.

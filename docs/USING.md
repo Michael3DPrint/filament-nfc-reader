@@ -1,0 +1,100 @@
+# Using the unit
+
+This page covers the screens, the result messages and the behavior both builds share. What only one build does is in [READER.md](READER.md) and in the [VerticalBuddy guide](../hardware/verticalbuddy/README.md). Every call the unit makes, with its address, authentication and body, is in [API.md](API.md).
+
+## Screens
+
+The unit sends a change only when you tap a button, and each change is one request. Nothing is retried, except a tag write, which is checked and tried once more (see [Writing a tag](#writing-a-tag)). To go back, tap the header bar at the top of the Scale, Spool and Pick slot screens, or the Cancel button on the Scan, Confirm and tag-writing screens.
+
+### From the Main screen
+
+Main shows the four AMS slots. What happens next depends on whether you tapped a slot first and whether the tag is known:
+
+```mermaid
+flowchart TD
+  M["Main<br/>four slots, refreshed every 5 s"]
+  M -- "tap a slot,<br/>then hold a tag" --> C["Confirm<br/>spool, color, slot"]
+  C -- "Confirm" --> R["Result"]
+  M -- "hold a known tag,<br/>no slot tapped" --> SP["Spool screen<br/>(next diagram)"]
+  M -- "hold an unknown tag,<br/>no slot tapped" --> LK["Link<br/>spools without a tag"]
+  LK -- "pick a spool, confirm" --> WR["Write the tag"]
+  WR --> R
+  M -- "Scale<br/>(VerticalBuddy)" --> SC["Scale<br/>zero and calibrate"]
+```
+
+A failed lookup, or an unknown tag after a tapped slot, goes straight to the Result screen. OK on the Result screen returns to Main.
+
+### The Spool screen
+
+The Spool screen shows one spool and offers four actions:
+
+```mermaid
+flowchart LR
+  SP["Spool"]
+  SP -- "Save weight<br/>(VerticalBuddy)" --> R["Result"]
+  SP -- "Set empty weight" --> EW["Empty weight<br/>type it, or New spool<br/>on VerticalBuddy"]
+  EW -. "Save, back to Spool" .-> SP
+  SP -- "Assign" --> PS["Pick slot"]
+  PS --> LD["Load<br/>load the spool, tap Loaded"]
+  LD -- "Loaded" --> R
+  SP -- "Write tag<br/>(asks twice)" --> WR["Write the tag"]
+  WR --> R
+```
+
+## Writing a tag
+
+The unit writes the spool's data to the tag in the OpenTag3D format, the same bytes the mybambuddy app writes. ESPHome reports a write as finished even when it failed, so the unit then reads the tag back where it sits and compares the data and the tag ID. If they do not match, it shows `First write failed, rewriting` and tries once more. For a new tag, only a confirmed write is followed by the request that stores the tag's ID on the spool. Rewriting a tag that is already linked asks twice, because the tag is erased before it is written and can be left blank if the write fails.
+
+## Result messages
+
+The Result screen shows one of these messages:
+
+| Message | Meaning |
+|---|---|
+| `Lookup failed: no connection to Spoolman` | Spoolman did not answer. |
+| `Lookup failed: HTTP <code>` | Spoolman answered with an error. |
+| `Lookup failed: bad reply` | The reply could not be read as a list of spools. |
+| `Unknown tag` and the UID | No active spool has this tag (shown after a slot was tapped; with no slot selected an unknown tag opens the Link screen). |
+| `Assigned to slot <n>` | Bambuddy accepted the assignment. |
+| `Assign failed: HTTP <code>` | Bambuddy refused it. |
+| `Assign failed: no connection to Bambuddy` | Bambuddy did not answer. |
+| `Weight saved` and the new remaining weight | Bambuddy stored the weight and passed it to Spoolman. |
+| `Save failed: HTTP <code>` | Bambuddy refused the weight. |
+| `Save failed: no connection to Bambuddy` | Bambuddy did not answer. |
+| `Empty weight not saved: HTTP <code>` | Spoolman refused the empty spool weight. |
+| `Empty weight not saved: no connection to Spoolman` | Spoolman did not answer. |
+| `Empty weight saved; brand default not saved: HTTP <code>` | The spool's empty weight was stored, but Spoolman refused the brand default. |
+| `Empty weight saved; brand default not saved: no connection to Spoolman` | The spool's empty weight was stored, but Spoolman did not answer the brand default request. |
+| `Tag data not loaded: HTTP <code>` | Bambuddy refused the request for the spool's tag data. Nothing was written. A 401 or 403 means the API key lacks the inventory read permission. |
+| `Tag data not loaded: bad reply` | Bambuddy's reply could not be read. Nothing was written. |
+| `Tag data not loaded: no connection to Bambuddy` | Bambuddy did not answer. Nothing was written. |
+| `This tag's ID cannot be linked` and the UID | Bambuddy accepts 8 to 30 hex digits that are not all zeros, and this ID is not one. Nothing was written. |
+| `Written` | The read-back matched after a rewrite of a linked tag. |
+| `Tag written and linked to` and the spool | The read-back matched and Bambuddy stored the tag ID on the spool. |
+| `Tag written, but linking failed:` and the reason | The tag holds the spool's data, but the ID was not stored: an HTTP code, no connection, or the tag already on another spool. Hold the tag again with no slot selected to retry. |
+| `Write failed twice; nothing linked` | Two writes did not read back. The likely causes are a tag too small for the record (about 144 bytes; an NTAG213 holds exactly that, see the BOM) or a locked tag. |
+| `A different tag was written (<UID>); nothing linked` | Another tag came near the reader during the write. |
+
+The Writing screen shows `First write failed, rewriting` between the two attempts. It is not a result message.
+
+## Notes under buttons
+
+A button that cannot be used yet says why, in the line below it. These notes come with the weighing buttons, so only VerticalBuddy shows them.
+
+| Note | Where | Meaning |
+|---|---|---|
+| `Calibrate the scale first` | Spool screen, Empty weight screen | The scale has no calibration, or no reading yet. |
+| `No empty spool weight` | Spool screen | Neither the spool, its filament nor its brand has an empty spool weight. Tap Set empty weight. |
+| `Settling` | Spool screen, Empty weight screen | The last five readings differ by more than 2 g. |
+| `Lighter than the empty spool: zero the scale with nothing on it` | Spool screen | The gross weight is below the empty spool weight, which usually means the scale was zeroed with something on it. |
+| `Lighter than the label: not a full spool, or calibrate the scale` | Empty weight screen, New spool | The gross weight is below the label weight you chose. |
+| `Empty spool weight would be over 1,000 g` | Empty weight screen, New spool | The difference is out of range; check the label weight. |
+
+## Behavior you will notice
+
+- The empty spool weight is taken from the spool, then its filament, then its brand, and the Spool screen names which one it used. Setting it on the device writes it to the spool only, unless you tick Also save as the brand default, which Spoolman then gives to new spools of that brand.
+- Assign from the Spool screen sends nothing until you tap Loaded, so you can load the spool first (on VerticalBuddy, after taking it off the scale). Assign from a tapped slot still sends on Confirm.
+- Writing a tag needs the tag to stay on the reader until the result appears.
+- Confirming changes Bambuddy only. Nothing is sent to the printer, and Spoolman's location field stays as it was.
+- Assigning a spool to a slot removes it from any other slot it was in.
+- Archived spools are ignored, and when two spools share a tag the first one in Spoolman's list wins.
