@@ -1,5 +1,5 @@
 # 06: One repository, two units: the reader and VerticalBuddy (OI-29)
-Status: BUILT 2026-11-29 (steps 1 to 5 in the working tree, not committed), not compiled for the ESP32 or flashed (see section 7 and OI-29). Designed the same day, Q1 to Q4 answered, from the owner's request that the original NFC reader get the same features as VerticalBuddy, without the scale or the shelf temperature and humidity, that the BOMs be checked, and that VerticalBuddy merge into this repository as the option with the scale (owner, 2026-11-29). Builds on design 05 (station UI), which is built but not yet compiled for the ESP32 or flashed.
+Status: BUILT 2026-11-29 (steps 1 to 5, pushed on the `ui-redesign` branch), not compiled for the ESP32 or flashed (see section 7 and OI-29). Designed the same day, Q1 to Q4 answered, from the owner's request that the original NFC reader get the same features as VerticalBuddy, without the scale or the shelf temperature and humidity, that the BOMs be checked, and that VerticalBuddy merge into this repository as the option with the scale (owner, 2026-11-29). Builds on design 05 (station UI), which is built but not yet compiled for the ESP32 or flashed.
 
 ## 1. Write-up
 
