@@ -1,0 +1,63 @@
+# VerticalBuddy scale and shelf sensor (design 06). Included only by ../verticalbuddy.yaml.
+# Every reading is also copied into a global that the shared body (station.yaml) owns.
+
+# ---------- Sensors ----------
+# HX711 scale: DT on GPIO14, SCK on GPIO21 (Expand socket), powered from 3V3. The raw reading is turned
+# into grams with the calibration in flash. SHT31: shares the I2C bus with the PN532 (0x44 against 0x24).
+sensor:
+  - platform: hx711
+    id: scale_raw
+    internal: true
+    dout_pin: GPIO14
+    clk_pin: GPIO21
+    gain: 128
+    update_interval: 500ms
+    filters:
+      - sliding_window_moving_average:
+          window_size: 6
+          send_every: 2
+    on_value:
+      - lambda: |-
+          float g = station::grams_from_raw(x, id(zero_raw), id(cal_raw_empty), id(cal_raw_known), ${scale_known_g});
+          id(sc_raw) = x;
+          id(sc_gross) = g;
+          id(scale_g).publish_state(g);
+          // Stable = the last 5 smoothed readings (one per second) span 2 g or less.
+          static float win[5];
+          static int n = 0;
+          if (std::isnan(g)) { n = 0; id(scale_stable) = false; return; }
+          win[n % 5] = g;
+          n++;
+          if (n < 5) { id(scale_stable) = false; return; }
+          float lo = win[0], hi = win[0];
+          for (float v : win) { lo = std::min(lo, v); hi = std::max(hi, v); }
+          id(scale_stable) = (hi - lo) <= 2.0f;
+  - platform: template
+    name: "Spool Scale"
+    id: scale_g
+    unit_of_measurement: g
+    accuracy_decimals: 0
+    update_interval: never
+  - platform: template
+    name: "Last Spool Weight"
+    id: last_weight
+    unit_of_measurement: g
+    accuracy_decimals: 0
+    # The weight cached at the last lookup, Assign or Save; sent when it changes.
+    lambda: 'return id(cached_weight_spool) > 0 ? id(cached_weight) : NAN;'
+    update_interval: 2s
+    filters:
+      - delta: 0.5
+  - platform: sht3xd
+    address: 0x44
+    temperature:
+      name: "Case Temperature"
+      id: shelf_temp
+      on_value:
+        - lambda: 'id(shelf_t) = x;'
+    humidity:
+      name: "Case Humidity"
+      id: shelf_hum
+      on_value:
+        - lambda: 'id(shelf_h) = x;'
+    update_interval: 60s
