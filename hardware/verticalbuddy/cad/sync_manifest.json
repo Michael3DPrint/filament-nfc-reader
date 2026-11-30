@@ -1,0 +1,26 @@
+{
+ "3mf": "ab2cd352fce168068afeea078fb5d96f50e290b67809795df6daa2947d97210c",
+ "attach": {
+  "Assembly.pdf": "bcf55d25f3db6c00e9533fd78d5e0d013aba164223e55001f6fd5a14b94ce3de",
+  "BOM.pdf": "c1ba682d638790b014b21ac5947297484d848b283e85324ea505e2ac7ef74227",
+  "Wiring.pdf": "efdfb59371608aec281af162dab9ac5b812bb062239db8010b543daa94e99779"
+ },
+ "docs": {
+  "../../docs/wiring-diagram-verticalbuddy.svg": "392f2c934fedec6300037168c479ca542b5d094ca8c492085fe51d8b002f5dc4",
+  "docs/BOM.md": "c236350dd53265dc1b33186a969b333a0cb37c6142a5b0c75ee8ab87015e798e",
+  "docs/DISPLAY_BOARD.md": "a8935c2e90ad0bf7c26f49bacb6199a8e92533e02c57ee7f24d8f6a60fe4ed14",
+  "docs/build-instructions.md": "4a43739de6c64a789ba05ad8d34446e022084816bc0faadb57020674f76bc690"
+ },
+ "stl": {
+  "Base.stl": "93d516a945506d3f25fcab49dfbde285258b19fa5ca3ecfe5571c1d2c2a3bf14",
+  "Body_Merged.stl": "d86ce7d70002e6b543d66c243745eba7fdddf80caac34177497452e0ee0e8c47",
+  "Cap_Front.stl": "254859b1b26ca75c5e42fce49bd401e4ab1697d6262a55c691b6c880e2556f7e",
+  "Cap_Rear.stl": "19e2c75da8b47bf6a71aae0b5e3d594e00268fdab2a0419c50fde969b3c46d57",
+  "Faceplate.stl": "c7b9bad375241bda99ecb033105095e94e42797034b9db0b1e5afbbc0147ed08",
+  "Plate_Cover.stl": "640066fe2571e0d7b836614e6e2ffbfd8b89e6b45a52cd07781d5ec277a37890",
+  "Sensing_Plate.stl": "32aafc90d4d681606b66221f51de9bb431ca8e45e26e97ed6a378798c5510619",
+  "Side_Plate_L.stl": "cc49cc7d4ec60c78ec3adb9d4fa06d4a569e854cba287f559ff0eaf294c2f84b",
+  "Side_Plate_R.stl": "ab87d7bec057b303bf876569dc56c76578d574241d1ecf9579d1a73cd43a842e",
+  "Spacer_Ring.stl": "8b9ff94c7b1305a4d0765e3c2a52d55b4ff01a2ce3a5ff56d098c072c3da845e"
+ }
+}

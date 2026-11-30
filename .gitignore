@@ -2,3 +2,8 @@ secrets.yaml
 .esphome/
 *.bin
 .DS_Store
+__pycache__/
+*.pyc
+hardware/verticalbuddy/cad/out/
+hardware/verticalbuddy/cad/logs/
+hardware/verticalbuddy/cad/archive/
