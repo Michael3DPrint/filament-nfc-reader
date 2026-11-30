@@ -7,7 +7,7 @@ For any new feature or behavior change, write `docs/design/NN-name.md` FIRST and
 2. **Flowchart** of the flow, including error and empty paths.
 3. **Data-flow diagram**: which part calls which, and what flows back.
 4. **Write-up**: goal, decisions and why, alternatives rejected, risks, open questions, test plan.
-Then code. Tiny fixes (a few lines, no new behavior) are exempt. A change to something just reviewed gets an amendment section.
+Code comes after the write-up. Tiny fixes (a few lines, no new behavior) are exempt. A change to something just reviewed gets an amendment section.
 
 ## 1. Language and style (ESPHome YAML with C++ lambdas)
 - The firmware passes `esphome config` with no errors or warnings. **[build]**
@@ -19,7 +19,7 @@ Then code. Tiny fixes (a few lines, no new behavior) are exempt. A change to som
 One device, three outside services (Bambuddy, Spoolman, optional Home Assistant). The device makes five writes to them, each sent once after a button press on a screen that shows what will change: the slot assignment (Confirm or Loaded), the spool weight and the tag link (Bambuddy), and the spool's empty weight and the brand's default empty weight (Spoolman). Writing an NFC tag is a sixth, local write, made only after a confirmation (two for a tag that is already linked) and checked by reading the tag back. Design 05 records why each was added; the owner asked for them on 2026-11-29.
 
 ## 3. Resilience and operations
-- Timeouts on every network call. Retry only idempotent reads, bounded, with backoff. **Never retry a write to Bambuddy or Spoolman.** The tag write is the one exception: it is retried once, because the read-back proves whether the first attempt worked and a second write to the same tag repeats the same bytes.
+- Every network call has a timeout. Retry only idempotent reads, bounded, with backoff. **Never retry a write to Bambuddy or Spoolman.** The tag write is the one exception: it is retried once, because the read-back proves whether the first attempt worked and a second write to the same tag repeats the same bytes.
 - On failure keep the last good screen data and show what failed and what to do.
 - The slot assignment shows spool and color for confirmation first, is a single attempt, and refuses with a reason (unknown tag, no slot selected).
 - Log failures with a tag and a reason, never secrets.
@@ -43,4 +43,4 @@ One device, three outside services (Bambuddy, Spoolman, optional Home Assistant)
 - Use recorded, redacted fixtures for contracts with outside services if a mock server is ever added.
 
 ## 7. Definition of done
-`scripts/check.sh` is green; the open-items row is updated; a ledger row is added when an item is finished; the design doc matches what was built. Say what was not verified.
+`scripts/check.sh` is green; the open-items row is updated; a ledger row is added when an item is finished; the design doc matches what was built; and the report says what was not verified.

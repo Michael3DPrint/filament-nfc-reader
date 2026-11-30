@@ -4,19 +4,19 @@ VerticalBuddy is the option with the spool scale and the shelf temperature and h
 
 ## Parts, build and wiring
 
-Parts are in [docs/BOM.md](docs/BOM.md) and the build in [docs/build-instructions.md](docs/build-instructions.md), whose Part A is the wiring. The diagram is [wiring-diagram-verticalbuddy.svg](../../docs/wiring-diagram-verticalbuddy.svg): the PN532 on the I2C socket as on the reader, the SHT31 on the same bus (address 0x44), and the HX711 on the Expand socket.
+Parts are in [docs/BOM.md](docs/BOM.md) and the build in [docs/build-instructions.md](docs/build-instructions.md), whose Part A is the wiring. The diagram is [wiring-diagram-verticalbuddy.svg](../../docs/wiring-diagram-verticalbuddy.svg): the PN532 on the I2C socket as on the reader, the SHT31 on the same bus (address 0x44), and the HX711 on the Expand socket (DT on GPIO14, SCK on GPIO21, powered from 3V3).
 
 ![VerticalBuddy wiring](../../docs/wiring-diagram-verticalbuddy.svg)
 
 ## Configuration
 
-The keys every build needs (server addresses, printer, API key) are in [SETUP.md](../../docs/SETUP.md#what-to-change-and-where). The key below is only in `esphome/verticalbuddy.yaml`. The VerticalBuddy firmware reads an HX711 load-cell board (DT on GPIO14, SCK on GPIO21, powered from 3V3) and an SHT31 sensor on the I2C bus (address 0x44). Both publish to Home Assistant.
+The keys every build needs (server addresses, printer, API key) are in [SETUP.md](../../docs/SETUP.md#what-to-change-and-where). VerticalBuddy adds one key in `esphome/verticalbuddy.yaml`:
 
 | Where | What to change |
 |---|---|
 | `scale_known_g` | The weight in grams of the known object you calibrate with. |
 
-Calibrate on the device: tap Scale on the Main screen, tap Empty with nothing on the scale, put the known weight on, then tap Known. The two readings are kept in flash and survive a reflash. `scale_raw_empty` and `scale_raw_known` are only first-boot defaults; leave them at `"0"`. Tap Zero to zero the scale with nothing on it.
+Calibrate on the device: tap Scale on the Main screen, tap Empty with nothing on the scale, put the known weight on, then tap Known. The two readings are kept in flash and survive a reflash. `scale_raw_empty` and `scale_raw_known` are only first-boot defaults; leave them at `"0"`. Tap Zero to zero the scale with nothing on it. The weight, temperature and humidity are also published to Home Assistant as sensors.
 
 ## On the screen
 
@@ -24,10 +24,9 @@ Calibrate on the device: tap Scale on the Main screen, tap Empty with nothing on
 - The bar under the slot cards shows the scale weight once a second, marked `stable` when the last five readings are within 2 g, or `Scale not calibrated` until the Scale screen has been used.
 - Save weight sends the gross weight on the scale. Bambuddy subtracts the spool's empty weight and passes the remaining filament to Spoolman.
 - New spool on the Empty weight screen also sets the spool's starting weight to the label weight and marks it unused, because a new spool is full.
-- After a tapped slot, the Confirm screen adds a `Weight: <n> g` line below the slot question when the scale has a reading. It is not a result message.
+- After a tapped slot, the Confirm screen adds a `Weight: <n> g` line below the slot question when the scale has a reading.
 
-
-The pictures are design mocks with invented sample data, drawn to the screen's size and colors; they are not photos of the device.
+These pictures are design mocks with sample data, like every screen picture in these guides.
 
 <img src="../../docs/images/screens/vb-01-main.png" width="360" alt="Main screen with shelf climate and scale weight"> <img src="../../docs/images/screens/vb-02-spool.png" width="360" alt="Spool screen with gross, empty and net weight">
 
@@ -42,7 +41,7 @@ The pictures are design mocks with invented sample data, drawn to the screen's s
 | Symptom | Likely cause and fix |
 |---|---|
 | The SHT31 is not found, or the PN532 stops answering after the SHT31 is added | Check that the SHT31 SDA and SCL are on the same two bus wires as the PN532. If the scan finds the PN532 but not the SHT31, swap the SHT31's SDA and SCL at its pads (the case notes record an unexplained crossing on one board). Not verified on the device. |
-| The weight is wrong or does not change | Check the HX711 wiring (DT GPIO14, SCK GPIO21) and calibrate again on the Scale screen (Empty, then Known). |
+| The weight is wrong or does not change | Check the HX711 wiring against the diagram and calibrate again on the Scale screen (Empty, then Known). |
 
 ## Folders
 

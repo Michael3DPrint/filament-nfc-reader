@@ -24,7 +24,7 @@ flowchart TD
 
 A failed lookup, or an unknown tag after a tapped slot, goes straight to the Result screen. OK on the Result screen returns to Main.
 
-The Main screen of each build is shown in its guide. These screens look the same on both builds. The pictures are design mocks with invented sample data, drawn to the screen's size and colors; they are not photos of the device.
+Each build's Main screen is pictured in its own guide, while the Link and Result screens below look the same on both. Every screen picture in these guides is a design mock with invented sample data, drawn to the screen's size and colors, not a photo of the device.
 
 <img src="images/screens/vb-04-link.png" width="360" alt="Link screen: spools without a tag, newest first"> <img src="images/screens/vb-05-link-confirm.png" width="360" alt="Link confirmation: write and link the tag">
 
@@ -53,7 +53,7 @@ The Spool, Empty weight and Load screens differ between the builds and are shown
 
 ## Writing a tag
 
-The unit writes the spool's data to the tag in the OpenTag3D format, the same bytes the mybambuddy app writes. ESPHome reports a write as finished even when it failed, so the unit then reads the tag back where it sits and compares the data and the tag ID. If they do not match, it shows `First write failed, rewriting` and tries once more. For a new tag, only a confirmed write is followed by the request that stores the tag's ID on the spool. Rewriting a tag that is already linked asks twice, because the tag is erased before it is written and can be left blank if the write fails.
+The unit writes the spool's data to the tag in the OpenTag3D format, the same bytes the mybambuddy app writes. ESPHome reports a write as finished even when it failed, so the unit then reads the tag back where it sits and compares the data and the tag ID. If they do not match, it shows `First write failed, rewriting` and tries once more, so the tag must stay on the reader until the result appears. For a new tag, only a confirmed write is followed by the request that stores the tag's ID on the spool. Rewriting a tag that is already linked asks twice, because the tag is erased before it is written and can be left blank if the write fails.
 
 <img src="images/screens/vb-13-rewrite-confirm-1.png" width="360" alt="First confirmation: what is on the tag and what will be written"> <img src="images/screens/vb-14-rewrite-confirm-2.png" width="360" alt="Second confirmation: Rewrite on the other side">
 
@@ -86,7 +86,7 @@ The Result screen shows one of these messages:
 | `Written` | The read-back matched after a rewrite of a linked tag. |
 | `Tag written and linked to` and the spool | The read-back matched and Bambuddy stored the tag ID on the spool. |
 | `Tag written, but linking failed:` and the reason | The tag holds the spool's data, but the ID was not stored: an HTTP code, no connection, or the tag already on another spool. Hold the tag again with no slot selected to retry. |
-| `Write failed twice; nothing linked` | Two writes did not read back. The likely causes are a tag too small for the record (about 144 bytes; an NTAG213 holds exactly that, see the BOM) or a locked tag. |
+| `Write failed twice; nothing linked` | Two writes did not read back. The likely causes are a tag too small for the record (the tag row of the [BOM](BOM.md) gives the size) or a locked tag. |
 | `A different tag was written (<UID>); nothing linked` | Another tag came near the reader during the write. |
 
 The Writing screen shows `First write failed, rewriting` between the two attempts. It is not a result message.
@@ -108,7 +108,6 @@ A button that cannot be used yet says why, in the line below it. These notes com
 
 - The empty spool weight is taken from the spool, then its filament, then its brand, and the Spool screen names which one it used. Setting it on the device writes it to the spool only, unless you tick Also save as the brand default, which Spoolman then gives to new spools of that brand.
 - Assign from the Spool screen sends nothing until you tap Loaded, so you can load the spool first (on VerticalBuddy, after taking it off the scale). Assign from a tapped slot still sends on Confirm.
-- Writing a tag needs the tag to stay on the reader until the result appears.
-- Confirming changes Bambuddy only. Nothing is sent to the printer, and Spoolman's location field stays as it was.
+- Confirming an assignment changes Bambuddy only: nothing is sent to the printer, and Spoolman's location field stays as it was.
 - Assigning a spool to a slot removes it from any other slot it was in.
 - Archived spools are ignored, and when two spools share a tag the first one in Spoolman's list wins.

@@ -1,6 +1,6 @@
 # API reference
 
-This page lists every outside call the firmware makes, plus the two calls you make by hand once during setup. All of them use plain HTTP on your local network, and `<bambuddy>` and `<spoolman>` stand for the addresses you set in `esphome/filament-selector.yaml`.
+This page lists every outside call the firmware makes, plus the two calls you make by hand once during setup. All of them use plain HTTP on your local network, and `<bambuddy>` and `<spoolman>` stand for the addresses you set in your build's unit file.
 
 The calls were checked against the public source of [Bambuddy](https://github.com/maziggy/bambuddy) (releases 1.3.0 and 1.3.1), the source of [Spoolman](https://github.com/Donkie/Spoolman) (0.27.1) and the firmware in this repository. They were read from source and not sent to a live server.
 
@@ -12,7 +12,7 @@ Every write is sent once after a button press and never retried (design 05, stan
 |---|---|---|---|---|
 | 1 | Every 5 s while on the main screen | `GET <bambuddy>/api/v1/printers/{printer_id}/status` | `X-API-Key` header (the firmware always sends it; Bambuddy only checks it when its authentication is on). Needs the printers-read permission. | 200: reads `ams[0]` (humidity, temp) and each `tray` (id, exists, tray_type, tray_sub_brands, tray_color, remain). Anything else is logged and the screen keeps its last data. |
 | 2 | After any tag is read, except while a tag is being written | `GET <spoolman>/api/v1/spool` | None sent. | 200 with a JSON array: skips archived spools and takes the first whose `extra.tag` matches. With a slot selected it opens Confirm; otherwise a match opens the Spool screen and no match opens the Link screen, listing up to 20 unarchived spools with no tag, highest id first, taken from the same reply. Other replies show "Lookup failed" messages. |
-| 3 | When you tap Confirm, or Loaded | `POST <bambuddy>/api/v1/spoolman/inventory/slot-assignments` | `X-API-Key` header. Needs the inventory-update permission. | 2xx: "Assigned to slot N". Anything else: "Assign failed: HTTP code". |
+| 3 | When you tap Confirm, or Loaded | `POST <bambuddy>/api/v1/spoolman/inventory/slot-assignments` | `X-API-Key` header. Needs the inventory-update permission. | 2xx: "Assigned to slot N". Anything else: "Assign failed: HTTP code". Bambuddy's documentation string says the assignment is stored in its own database and Spoolman's `location` field is not touched. Bambuddy refuses an archived spool with HTTP 400, though the lookup never offers one. |
 | 4 | When you tap Save weight | `PATCH <bambuddy>/api/v1/spoolman/inventory/spools/{spool_id}/weight` with `{"weight_grams": gross}` | `X-API-Key` header, inventory-update permission. | 2xx: "Weight saved", with gross minus the empty spool weight shown. Anything else: "Save failed: HTTP code". Bambuddy stores `remaining_weight = gross - empty spool weight` in Spoolman. |
 | 5 | When you tap Save in the empty weight editor | `PATCH <spoolman>/api/v1/spool/{spool_id}`: New spool sends `{"spool_weight": empty, "initial_weight": label, "used_weight": 0}`, Type it sends `{"spool_weight": grams}` | None sent. | 2xx: back to the Spool screen with the new value. Anything else: "Empty weight not saved: HTTP code". Spoolman changes only the fields sent, so the tag in `extra` is untouched. |
 | 6 | After call 5, only when "Also save as the brand default" is ticked | `PATCH <spoolman>/api/v1/vendor/{vendor_id}` with `{"empty_spool_weight": grams}` | None sent. | 2xx: back to the Spool screen. Anything else: "Empty weight saved; brand default not saved: HTTP code". New filaments and spools of that brand then start with this value. |
@@ -30,11 +30,13 @@ Body of call 3 (JSON):
 | `tray_id` | selected slot minus 1 (0 to 3) | Slot in that unit |
 | `move` | `true` | The spool leaves any other slot it was in. Needs Bambuddy 1.3.0 or newer. |
 
+For spools kept in Bambuddy's own inventory, the unit file carries a commented alternative for call 3, `/api/v1/inventory/assignments` with the field `spool_id`; [SETUP.md](SETUP.md#only-if-your-setup-differs) explains what else that setup needs.
+
 The firmware allows each request 10 s and accepts up to 65536 bytes in the status and spool-list replies, 32768 in call 8, 16384 in calls 4, 5, 7 and 9, and 4096 in calls 3 and 6. It polls the NFC reader every second.
 
 The bodies of calls 4, 5, 6 and 9 come from functions in `esphome/station_core.h`. Their exact output was validated against Bambuddy's `SpoolWeightUpdate` and `SpoolTagLinkRequest` and Spoolman's `SpoolUpdateParameters` and `VendorUpdateParameters` models, taken from source, on 2026-11-29. None was sent to a live server.
 
-## What the reader writes on a tag
+## What the unit writes on a tag
 
 One NDEF record, MIME type `application/opentag3d`, with the 102-byte OpenTag3D v1 payload (version 1000), byte for byte what the mybambuddy app and Bambuddy's SpoolBuddy write. Text fields are cut to their length and padded with spaces; diameter is 1.75 mm and the print temperature 0, as in the app.
 
@@ -50,16 +52,14 @@ One NDEF record, MIME type `application/opentag3d`, with the 102-byte OpenTag3D 
 | 0x5E | 2 | weight in grams | `label_weight`, else 1000 |
 | 0x60 | 1 | print temperature / 5, 0 | |
 
-The record needs 144 bytes on an NTAG (NTAG213 holds exactly that). The reader blanks an NTAG before writing, so a failed write leaves it blank. A tag is linked only after it reads back with the same UID and record; one failed check is retried once.
-
-If your spools live in Bambuddy's own inventory instead of Spoolman, the YAML has a commented alternative: `/api/v1/inventory/assignments` with the field `spool_id`. Call 2 still reads Spoolman, so that setup needs the lookup changed as well.
+With the NDEF framing the record needs 144 bytes on an NTAG, which an NTAG213 holds exactly. How the write is checked and retried is in [USING.md](USING.md#writing-a-tag).
 
 ## Calls you make once, by hand
 
 | Purpose | Request | Notes |
 |---|---|---|
 | Find your printer id | `GET <bambuddy>/api/v1/printers/` | Lists your printers with their ids. With one printer the id is normally `1`. Add `-H "X-API-Key: <key>"` if Bambuddy authentication is on. |
-| Store a tag on a spool without the reader | `PATCH <bambuddy>/api/v1/spoolman/inventory/spools/{spool_id}/tag` with JSON `{"tag_uid": "04A1B2C3D4E5F6"}` | The same request as call 9; the Link screen now does this for you. `{spool_id}` is Spoolman's spool id. The UID is 8 to 30 hex characters and not all zeros. Bambuddy writes it into the spool's `tag` extra field and returns 409 if another spool already holds it. With Spoolman 0.27 or newer it also stores a native tag. |
+| Store a tag on a spool without the reader | `PATCH <bambuddy>/api/v1/spoolman/inventory/spools/{spool_id}/tag` with JSON `{"tag_uid": "04A1B2C3D4E5F6"}` | The same request as call 9, which the Link screen sends for you. `{spool_id}` is Spoolman's spool id. The UID is 8 to 30 hex characters and not all zeros. Bambuddy writes it into the spool's `tag` extra field and returns 409 if another spool already holds it. With Spoolman 0.27 or newer it also stores a native tag. |
 | Set a brand's empty spool weight | `PATCH <spoolman>/api/v1/vendor/{vendor_id}` with JSON `{"empty_spool_weight": 220}` | The same request as call 6. Do it once for each brand you buy (design 05, decision 9). |
 
 Example request that stores a tag:
@@ -72,12 +72,10 @@ curl -X PATCH "http://<bambuddy>/api/v1/spoolman/inventory/spools/12/tag" \
 
 Add `-H "X-API-Key: <key>"` if authentication is on. The request writes to your Spoolman data, so run it only for spools you mean to tag.
 
-## Behavior you will notice
+## Reply edge cases
 
-- Confirm records the assignment in Bambuddy only. Bambuddy's own documentation string says the assignment is stored in its database and that Spoolman's `location` field is not touched, and nothing is sent to the printer.
-- Because `move` is true, assigning a spool to a new slot removes it from its old slot.
-- An archived spool never matches: the lookup skips it, and Bambuddy would refuse it with HTTP 400 anyway. With a slot selected the screen shows "Unknown tag"; otherwise the Link screen opens.
-- If two spools carry the same tag, the first one in Spoolman's list wins.
+The behavior these calls cause on the screen is listed in [USING.md](USING.md#behavior-you-will-notice). Two edge cases come only from reading the code:
+
 - The status reply can contain an AMS tray whose `exists` value is unknown (null). The firmware treats that as not present and shows "Empty". This comes from reading the code and has not been seen on hardware.
 - A spool list larger than the 65536-byte buffer is most likely cut off, which would show "Lookup failed: bad reply". This is inferred from the buffer size and has not been reproduced.
 

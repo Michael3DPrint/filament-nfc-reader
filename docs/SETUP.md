@@ -4,7 +4,7 @@ This page covers what both builds need: the services, the configuration, tagging
 
 ## Software and services
 
-Bambuddy and Spoolman must be running, ESPHome must be installed on the machine you flash from, and the unit must be able to reach Bambuddy and Spoolman on your network. Power the unit from a 5 V USB-C supply.
+Bambuddy and Spoolman must be running, ESPHome must be installed on the machine you flash from, and the unit must be able to reach Bambuddy and Spoolman on your network.
 
 | What | Why | Notes |
 |---|---|---|
@@ -19,17 +19,17 @@ The unit talks to Bambuddy and Spoolman over plain HTTP, so keep all of them on 
 
 ## Setup
 
-1. **Build and wire it** from the guide for your build: [READER.md](READER.md) or the [VerticalBuddy guide](../hardware/verticalbuddy/README.md).
+1. **Build and wire it** from the guide for your build, [READER.md](READER.md) or the [VerticalBuddy guide](../hardware/verticalbuddy/README.md), and power it from a 5 V USB-C supply.
 2. **Create `esphome/secrets.yaml`** from [`secrets.yaml.example`](../esphome/secrets.yaml.example) and fill it in.
 3. **Edit the config values** listed in [What to change and where](#what-to-change-and-where).
-4. **Flash** the file for your build, `esphome/filament-selector.yaml` (reader) or `esphome/verticalbuddy.yaml`, with ESPHome. See [Flashing](#flashing).
+4. **Flash** the file for your build, `esphome/filament-selector.yaml` (reader) or `esphome/verticalbuddy.yaml`, as described in [Flashing](#flashing).
 5. **Check the log.** The I2C scan should list `0x24` (PN532) and `0x38` (touch), and on VerticalBuddy also `0x44` (SHT31).
-6. **Tag your spools.** Each spool needs its tag's UID stored in its Spoolman record. The unit can do this for you: hold a new tag on the reader with no slot tapped and pick the spool. See [Tagging a spool](#tagging-a-spool) for that and for doing it by hand.
+6. **Tag your spools.** Each spool needs its tag's UID stored in its Spoolman record, and the unit can store it for you, as [Tagging a spool](#tagging-a-spool) explains.
 7. **Use it.** Tap a slot, scan a tagged spool, check the Confirm screen and tap Confirm. Then open Bambuddy to see the spool in the slot.
 
 ## What to change and where
 
-Names in this section are keys in your build's unit file, `esphome/filament-selector.yaml` or `esphome/verticalbuddy.yaml`, unless a row says otherwise. Search the file for a key, or for "CHANGE ME". A key that is not in the unit file (for example `rotation`, `sda` or the status parser) is in the shared body under `esphome/common/` (for example `rotation` in `screens.yaml`, `sda` in `hardware.yaml`), and a change there applies to both builds.
+The first two tables name values in `esphome/secrets.yaml` or in your build's unit file, `esphome/filament-selector.yaml` or `esphome/verticalbuddy.yaml`, where searching for "CHANGE ME" finds them. The third table names the file for each key. Most of those are in the shared body under `esphome/common/`, so a change there applies to both builds.
 
 ### Required
 
@@ -48,24 +48,23 @@ Names in this section are keys in your build's unit file, `esphome/filament-sele
 
 ### Only if your setup differs
 
-| Where | What to change |
-|---|---|
-| `assign_path` and `assign_id_field` | The defaults assign a Spoolman spool. If your spools live in Bambuddy's own inventory, use `/api/v1/inventory/assignments` and `spool_id`, and change the tag lookup too, because it searches Spoolman. |
-| `ams[0]` in the status parser | The parser reads the first AMS unit. Change the index to read a different unit. |
-| `root["ams_id"] = 0` in the assignment request | Must match the unit chosen in the `ams[0]` row. Slots are `tray_id` 0 to 3. |
-| `rotation: 90` | Use `270` if the screen is upside down. |
-| `invert_colors: true` | Remove it if black and white are swapped on your panel. |
-| `max_response_buffer_size` (two places: status and spool lookup) | 65536 bytes fits roughly 80 spools by the author's estimate. Raise it if you have more. |
-| `sda` and `scl` | The I2C pins. The display board fixes them, so leave them unless you rewire. |
-| `name` | The device name in Home Assistant and ESPHome. |
-| `touchscreen:` | If taps land in the wrong place, uncomment the `on_touch` and `transform` hints in the file. |
-| `homeassistant.tag_scanned` | Delete this line if you do not use Home Assistant. |
+| Key | File | What to change |
+|---|---|---|
+| `assign_path` and `assign_id_field` | unit file | The defaults assign a Spoolman spool. If your spools live in Bambuddy's own inventory, use `/api/v1/inventory/assignments` and `spool_id`, and change the tag lookup too, because it searches Spoolman. |
+| `ams[0]` in the status parser | `common/scripts-requests.yaml` | The parser reads the first AMS unit. Change the index to read a different unit. |
+| `root["ams_id"] = 0` in the assignment request | `common/scripts-requests.yaml` | Must match the unit chosen in the `ams[0]` row. Slots are `tray_id` 0 to 3. |
+| `rotation: 90` | `common/screens.yaml` | Use `270` if the screen is upside down. |
+| `invert_colors: true` | `common/hardware.yaml` | Remove it if black and white are swapped on your panel. |
+| `max_response_buffer_size` (status and spool lookup) | `common/scripts-requests.yaml` | 65536 bytes fits roughly 80 spools by the author's estimate. Raise it if you have more. |
+| `sda` and `scl` | `common/hardware.yaml` | The I2C pins. The display board fixes them, so leave them unless you rewire. |
+| `name` | unit file | The device name in Home Assistant and ESPHome. |
+| `touchscreen:` | `common/hardware.yaml` | If taps land in the wrong place, uncomment the `on_touch` and `transform` hints in the file. |
 
 ## Tagging a spool
 
 The firmware finds a spool by matching the scanned tag's UID, as uppercase hex without separators, against the `tag` extra field on each Spoolman spool. Each spool therefore needs its tag's UID stored there.
 
-The easy way is on the device: with no slot selected, hold the new tag on the reader. The Link screen lists up to 20 spools that have no tag, newest first. Tap the spool and confirm. The unit writes the spool's data to the tag, checks it, and stores the UID on the spool through Bambuddy, which refuses a tag that another active spool already carries. The tag data comes from Bambuddy, so the API key must be allowed to read the inventory; whether a key made with Read and Inventory allows this has not been checked (see [API.md](API.md)).
+The easy way is on the device: with no slot selected, hold the new tag on the reader, and the Link screen lists up to 20 spools that have no tag, newest first. Tap the spool, then confirm. The unit writes the spool's data to the tag, checks it, and stores the UID on the spool through Bambuddy, which refuses a tag that another active spool already carries. The tag data comes from Bambuddy, so the API key must be allowed to read the inventory; whether a key made with Read and Inventory allows this has not been checked (see [API.md](API.md)).
 
 By hand:
 
@@ -81,7 +80,7 @@ Bambu Lab spools with their own RFID store a long UUID in the same field. A PN53
 
 The first flash must go over USB. After that, updates work over WiFi.
 
-1. Install ESPHome (see [esphome.io](https://esphome.io)). ESPHome 2026.10.2 installed with Python 3.12 but failed to build on Python 3.15, so use a Python version your ESPHome release supports.
+1. Install ESPHome as [esphome.io](https://esphome.io) describes. ESPHome 2026.10.2 installed with Python 3.12 but failed to build on Python 3.15, so use a Python version your ESPHome release supports.
 2. Make sure `esphome/secrets.yaml` exists and the CHANGE ME values are filled in.
 3. Check the file with `esphome config esphome/filament-selector.yaml` (or `esphome/verticalbuddy.yaml`). It should end with "Configuration is valid".
 4. Put the board in download mode, using the vendor's procedure: hold the BOOT key while connecting the USB-C cable, then release it. Alternatively, hold BOOT, press and release RESET, then release BOOT.
@@ -91,9 +90,11 @@ If you run ESPHome in Docker on macOS, USB cannot be passed into the container. 
 
 ## Without Home Assistant
 
-The assign flow does not need Home Assistant. Delete the `homeassistant.tag_scanned` line, and either keep the `api:` block or remove it if you do not use ESPHome's native API.
+The assign flow does not need Home Assistant. Delete the `homeassistant.tag_scanned` line in `esphome/common/nfc.yaml`, and either keep the `api:` block in `esphome/common/core.yaml` or remove it if you do not use ESPHome's native API.
 
 ## Troubleshooting
+
+This table covers both builds. Problems with VerticalBuddy's scale and shelf sensor are in the [VerticalBuddy guide](../hardware/verticalbuddy/README.md#troubleshooting).
 
 | Symptom | Likely cause and fix |
 |---|---|
@@ -129,5 +130,3 @@ rmdir /s /q "%LOCALAPPDATA%\BambuStudio\WebView2Cache"
 ```
 
 This comes from a [third-party blog post](https://robig.net/blog/posts/connect-to-bambulab-x2d-on-lan-only-mode/) written for a Bambu Lab X2D, and its author reports no connection problems since. The repository owner tried it and found the connection more stable. It affects only Bambu Studio's own connection. The NFC unit talks to Bambuddy, which does not use this file.
-
-VerticalBuddy's scale and SHT31 rows are in the [VerticalBuddy guide](../hardware/verticalbuddy/README.md#troubleshooting).

@@ -28,9 +28,9 @@ The printed case has five rigid parts, described in [hardware/case](../hardware/
 
 | Qty | Part | Notes |
 |---|---|---|
-| 4 | M3 x 8 mm screws, low-profile heads | Hold the display board to the standoffs. They go straight into the printed holes. See [How the parts hold together](../hardware/case/README.md#how-the-parts-hold-together). |
+| 4 | M3 x 8 mm screws, low-profile heads | Hold the display board to the standoffs, as [How the parts hold together](../hardware/case/README.md#how-the-parts-hold-together) describes. |
 | 1 | M3 x 6 mm screw, low-profile head | Stops the NFC arm sliding back off the case body. |
-| 1, optional | Superglue (cyanoacrylate) | Can replace the arm-to-body screw, which leaves the 4 board screws to buy. See [How the parts hold together](../hardware/case/README.md#how-the-parts-hold-together) for when to keep the screws. This is a suggestion that has not been tested. |
+| 1, optional | Superglue (cyanoacrylate) | An untested alternative to the arm-to-body screw, discussed in [How the parts hold together](../hardware/case/README.md#how-the-parts-hold-together). |
 | 4, optional | Stick-on feet, up to 9 mm across and 1.2 mm thick | They fit the recesses described in [Feet recesses](../hardware/case/README.md#feet-recesses). No foot size has been test-fitted. |
 
 ## Prototyping only

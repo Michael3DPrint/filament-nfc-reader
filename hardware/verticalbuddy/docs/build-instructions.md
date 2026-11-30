@@ -61,24 +61,25 @@ Twist each bundle loosely (about one twist per 15 mm). A bundle of four 28 AWG s
 
 1. HX711 header (VCC, DT, SCK, GND): red, green, white, black from the HX711 bundle.
 2. Cell end: solder the cell's wires to E+, E-, A-, A+.
-3. Board end: DT to GPIO14 and SCK to GPIO21 on the Expand socket, power from the I2C socket's 3V3 and GND (splice onto pins 1 and 2 of its pigtail). The Expand pin order is not in the vendor wiki, so check the vendor schematic first. How the bare ends meet the sockets (crimped plugs or soldered pigtails) is not decided in the repo; a bare 28 AWG end cannot grip a socket.
+3. Board end: DT to GPIO14 and SCK to GPIO21 on the Expand socket, power from the I2C socket's 3V3 and GND (splice onto pins 1 and 2 of its pigtail). The Expand pin order is not in the vendor wiki, so check the vendor schematic first.
+4. A bare 28 AWG end cannot grip a 1.25 mm socket, so solder each bundle's board end to the matching wires of an MX1.25 4-pin pigtail (BOM) and heat-shrink the joints.
 
 ### A8. Bench test before anything goes in
 
 1. Connect the card, the HX711, the cell and the SHT31 to the display board and power it.
-2. Flash the firmware yourself. The I2C scan should find the PN532 (0x24) and the SHT31 (0x44). Flash `esphome/verticalbuddy.yaml` from the repository root (design 06). Tap a tag to confirm a read.
-3. Read the HX711 raw value and press the free end of the cell: it should change and return. The scale reads `Scale not calibrated` until you calibrate it on the Scale screen (Empty, then Known, with the weight set in `scale_known_g`; see the VerticalBuddy guide, `README.md` in this folder).
+2. Flash `esphome/verticalbuddy.yaml` from the repository root yourself (design 06). The I2C scan in the log should find the PN532 (0x24) and the SHT31 (0x44), and holding a tag on the card should show a read.
+3. Read the HX711 raw value and press the free end of the cell: it should change and return. The scale reads `Scale not calibrated` until it is calibrated in Part D.
 4. Wiggle every joint during the test. A power LED can stay on with a broken data line.
-5. Only after this passes: heat shrink the joints, dress the bundles, label each end.
+5. Only after this passes, heat-shrink the joints, dress the bundles and label each end.
 
 ## Part B. Print and prepare the parts
 
 1. Print from `cad/stl/` (or the four-plate `cad/3mf/VerticalBuddy.3mf`, which is not opened in Bambu Studio):
-   - `Body_Merged`: the display body from the repo's `build_case.py`, trimmed at y = 68.0 and fused with the base, with the four screen pegs and the snap grooves. One print, floor down. The owner mesh `Case_Body_assembled.stl` has no snap grooves and is not used (see `docs/DISPLAY_BOARD.md`).
+   - `Body_Merged`: the display body from the repo's `build_case.py`, trimmed at y = 68.0 and fused with the base, with the four screen pegs and the snap grooves. It prints as one part, floor down. `Base.stl` is already inside it, so do not print that separately. The owner mesh `Case_Body_assembled.stl` has no snap grooves and is not used (see `docs/DISPLAY_BOARD.md`).
    - `Cap_Front` and `Cap_Rear`, each on its side (the x axis up).
    - `Side_Plate_R` and `Side_Plate_L`, outer face down.
    - `Sensing_Plate`, flat underside down, curved top up (0.12 mm layers with ironing advised for the curved top).
-   - `Spacer_Ring`, two, flat.
+   - `Spacer_Ring`: print two, flat.
    - `Faceplate`, front face down, clamp posts and fingers up.
    - The spine cover is the existing printed part, reused as is (its fit against the new base was not checked; the base starts at y = 68.0).
 2. Heat-set inserts (M3, 4.2 mm holes, 7 mm deep, about 5.7 mm long assumed, **verify** with a test insert): 2 in the pedestal top (from above), 4 in the base posts (from the sides, at y 115.5 and 198), 2 in each cap (from the ends), 2 in the underside of the sensing plate. 12 in all.
@@ -89,7 +90,7 @@ Twist each bundle loosely (about one twist per 15 mm). A bundle of four 28 AWG s
 
 | Step | Action |
 |---|---|
-| 1 | Before anything else, connect the PN532 harness to P4 and the HX711 harness to the Expand socket and the I2C socket's 3V3 and GND. The display must not be on its pegs yet. The bare bundle ends cannot plug into the 1.25 mm sockets: solder each to the matching wires of an MX1.25 4-pin pigtail (BOM) and heat-shrink the joint. The pillar cable route was computed in `cad/harness.py`. |
+| 1 | Before anything else, plug the PN532 harness pigtail into P4 and the HX711 harness pigtail into the Expand socket, with its power on the I2C socket's 3V3 and GND (A7). The display must not be on its pegs yet. The pillar cable route was computed in `cad/harness.py`. |
 | 2 | Put the heat-set inserts in (B2). |
 | 3 | Set `Body_Merged` on the bench. Put the right plate (card pocket) and the left plate against the sides. Fit the base screws (M3 x 12, y 115.5 z 18 and y 198 z 14, one per side per position). The cap screws come later. |
 | 4 | Lower the HX711 into the left trough from above (x -35.5 to -14.9, y 76.6 to 110.6), pin header toward the front. Press its two corner holes onto the two printed pins until the slit heads snap through; the board then lies on the floor held by the pins. The holes are about 3.0 mm, read from a blurry photo and not measured, so **verify** the pin fit on the real board. |
@@ -105,7 +106,7 @@ Twist each bundle loosely (about one twist per 15 mm). A bundle of four 28 AWG s
 
 ## Illustrated steps
 
-Rendered from the CAD meshes by `cad/steps.sh` (center position). These are six stages, not the 13 steps of Part C: the plates are fitted at step 3 and the caps at step 10, and the images show the caps first only so the interior stays visible. The renders predate the pegs, Top_Cap and display, and there is none for steps 12 and 13. The sensing plate, spacers, cell, boards and wires are simplified stand-ins, not final geometry.
+Rendered from the CAD meshes by `cad/steps.sh` (center position). These are six stages, not the 13 steps of Part C: the plates are fitted at step 3 and the caps at step 10, and the images show the caps first only so the interior stays visible. The renders predate the screen pegs, the faceplate, the display and the designed sensing plate (open item VB-16), and there is none for steps 12 and 13. The sensing plate, spacers, cell, boards and wires are simplified stand-ins, not final geometry.
 
 ![Stage 1: Body_Merged on the bench, open top.](images/s1_base.png)
 
@@ -131,28 +132,21 @@ Rendered from the CAD meshes by `cad/steps.sh` (center position). These are six 
 
 *Stage 6: sensing plate on spacers (the plate is a placeholder shape, not a designed part).*
 
-Stages 1 to 6 were rendered before the screen pegs, the faceplate, the display and the designed sensing plate existed, so they do not show those parts (open item VB-16).
-
 ![Finished build: computed render with the display, faceplate, spool and all printed parts.](images/s7_assembled.png)
 
-*Finished build. A computed render of the CAD in Blender, not a photo. The picture on the screen is a sample drawing, not the firmware screen, and the colors and materials are illustrative.*
-
-Print file: `cad/3mf/VerticalBuddy.3mf` (4 plates: Body_Merged; both caps on their sides; both side plates outer face down; the sensing plate, two rings, the Faceplate and the Plate_Cover). Built on the saved project settings template. Not opened in Bambu Studio and not sliced, so the plate fit is checked only by extents (largest part 125.8 x 215.0 mm).
+*The finished build, as a computed render of the CAD in Blender rather than a photo. The picture on the screen is a sample drawing, not the firmware screen, and the colors and materials are illustrative.*
 
 ## Part D. First power-up
 
 1. Confirm the PN532 still reads a tag, the SHT31 answers at 0x44 and the HX711 value changes when the free end of the cell is pressed, before the spool goes on.
-2. With nothing on the scale, note the raw value. Put a known weight on and note it again. Put both into `calibrate_linear` in the YAML and flash.
+2. Calibrate the scale on the device, as the VerticalBuddy guide (`README.md` in this folder) describes under Configuration.
 3. Expect the SHT31 to read warm and low on humidity if the case warms. Compare against a reference after a week and apply one offset.
 4. Watch the first print of anything with a bridge or overhang. Nothing here was tested on a real print.
 
 ## Not verified
 
 - Screen flushness: the faceplate face and the glass front are both at w = -0.2, 0.2 mm below the pocket rim (design 12, `LENS_W`), so the faceplate is flush with the glass and 0.2 mm recessed from the rim. The printed owner body differs from the generator by about 0.1 mm at the top, and no printed part was measured.
-
-- `Base.stl` is inside `Body_Merged` already: do not print it separately.
 - The cell's M3 holes: design 09 section 15 says an M3 bolt slides in loosely, and the real thread may be larger. At the free end a 5.5 mm head with no washer may pull into the hole.
-
 - Wire lengths, the run inside the pillar, and the cell pigtail slack.
 - The splice position and the real SHT31 board (size, hole, pad edge, pad order).
 - Pin fit and snap force, the card lips, the cap side gap on a real print, and the screw and insert depths.
@@ -164,7 +158,7 @@ Print file: `cad/3mf/VerticalBuddy.3mf` (4 plates: Body_Merged; both caps on the
 
 ## Print settings (baked into `cad/3mf/VerticalBuddy.3mf`)
 
-Open the 3MF in Bambu Studio. It has four plates and no supports anywhere. The filament preset in the file is the owner's saved "Polymaker PLA Pro Black @Bambu Lab X2D 0.4 nozzle". Change the color there if the spool is not black.
+Open the 3MF in Bambu Studio. It has four plates and no supports anywhere, and it was built on the saved project settings template. It has not been opened in Bambu Studio or sliced, so the plate fit is checked only by extents (largest part 125.8 x 215.0 mm). The filament preset in the file is the owner's saved "Polymaker PLA Pro Black @Bambu Lab X2D 0.4 nozzle". Change the color there if the spool is not black.
 
 | Setting | Value | Source |
 |---|---|---|
@@ -175,6 +169,6 @@ Open the 3MF in Bambu Studio. It has four plates and no supports anywhere. The f
 | Plate 3, Side plates | Side_Plate_R, Side_Plate_L (outer face down): 4 walls, 30% infill | same |
 | Plate 4, Plate, rings, faceplate, cover | Sensing_Plate: 4 walls, 40% infill, 6 top layers, 0.12 mm layers with top ironing (design 10). Spacer_Ring, Faceplate and Plate_Cover: 3 walls, 100% infill | same |
 
-The 3MF also carries this BOM, the assembly guide and the wiring guide as PDFs (Project tab: Bill of Materials, Assembly Guide, Others). They are built from `docs/` by hand into `cad/attach/`, so rebuild them with `cad/make3mf.py` after the docs change. Caps are printed standing (72 mm tall on a small footprint) because that is the only orientation without supports, so they get a 5 mm brim. That the Project tab shows the attachments was not checked in Bambu Studio.
+The 3MF also carries this BOM, the assembly guide and the wiring guide as PDFs (Project tab: Bill of Materials, Assembly Guide, Others). `cad/build_attachments.py` builds them from `docs/` into `cad/attach/`, and `cad/make3mf.py` packs them into the 3MF, so run both after a change to those documents. That the Project tab shows the attachments was not checked in Bambu Studio.
 
-The values are starting points for the first print, not tested results. The body is a large flat part, so use the auto brim already in the project and keep the door closed.
+The values are starting points for the first print, not tested results. The caps stand 72 mm tall on a small footprint, because that is the only orientation without supports, so they get a 5 mm brim. The body is a large flat part, so use the auto brim already in the project and keep the door closed.

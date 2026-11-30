@@ -1,9 +1,8 @@
 <p>Spool scale and SHT31 add-on for the filament NFC reader. The full BOM, assembly guide and wiring guide are attached (Bill of Materials, Assembly Guide and Others).</p><h2>Bill of materials</h2><p>Status column: <strong>Have</strong> is part of the existing filament
-reader build, <strong>Ordered</strong> was ordered by the owner,
-<strong>Buy</strong> is not owned yet, <strong>TBD</strong> cannot be
-specified until something is tried. Sizes marked “assumed” come from the
-model and were not checked against a real part. The previous BOM (arm
-design) is in <code>docs/archive/BOM-arm-v1.md</code>.</p>
+reader build, <strong>Ordered</strong> was ordered by the owner, and
+<strong>Buy</strong> is not owned yet. Sizes marked “assumed” come from
+the model and were not checked against a real part. The previous BOM
+(arm design) is in <code>docs/archive/BOM-arm-v1.md</code>.</p>
 <h2 id="electronics">Electronics</h2>
 <table>
 <colgroup>
@@ -143,10 +142,12 @@ Expand. Buy extras for fit testing.</td>
 </tr>
 <tr class="odd">
 <td>2</td>
-<td>M3 bolts, length not determined</td>
-<td>TBD</td>
+<td>M3 x 20 socket head screws</td>
+<td>Buy</td>
 <td>Fixed-end cell bolts, from above into the pedestal inserts, each
-with a washer (next row).</td>
+with a washer (next row). The length is computed in the model with a 0.8
+mm washer (M3 x 22 would bottom out) and not checked on the real
+cell.</td>
 </tr>
 <tr class="even">
 <td>2</td>
@@ -447,29 +448,27 @@ HX711 bundle.</li>
 <li>Board end: DT to GPIO14 and SCK to GPIO21 on the Expand socket,
 power from the I2C socket’s 3V3 and GND (splice onto pins 1 and 2 of its
 pigtail). The Expand pin order is not in the vendor wiki, so check the
-vendor schematic first. How the bare ends meet the sockets (crimped
-plugs or soldered pigtails) is not decided in the repo; a bare 28 AWG
-end cannot grip a socket.</li>
+vendor schematic first.</li>
+<li>A bare 28 AWG end cannot grip a 1.25 mm socket, so solder each
+bundle’s board end to the matching wires of an MX1.25 4-pin pigtail
+(BOM) and heat-shrink the joints.</li>
 </ol>
 <h3 id="a8.-bench-test-before-anything-goes-in">A8. Bench test before
 anything goes in</h3>
 <ol type="1">
 <li>Connect the card, the HX711, the cell and the SHT31 to the display
 board and power it.</li>
-<li>Flash the firmware yourself. The I2C scan should find the PN532
-(0x24) and the SHT31 (0x44). Flash
-<code>esphome/verticalbuddy.yaml</code> from the repository root (design
-06). Tap a tag to confirm a read.</li>
+<li>Flash <code>esphome/verticalbuddy.yaml</code> from the repository
+root yourself (design 06). The I2C scan in the log should find the PN532
+(0x24) and the SHT31 (0x44), and holding a tag on the card should show a
+read.</li>
 <li>Read the HX711 raw value and press the free end of the cell: it
 should change and return. The scale reads
-<code>Scale not calibrated</code> until you calibrate it on the Scale
-screen (Empty, then Known, with the weight set in
-<code>scale_known_g</code>; see the VerticalBuddy guide,
-<code>README.md</code> in this folder).</li>
+<code>Scale not calibrated</code> until it is calibrated in Part D.</li>
 <li>Wiggle every joint during the test. A power LED can stay on with a
 broken data line.</li>
-<li>Only after this passes: heat shrink the joints, dress the bundles,
-label each end.</li>
+<li>Only after this passes, heat-shrink the joints, dress the bundles
+and label each end.</li>
 </ol>
 <h2>Assembly</h2><p>Status: these steps were replayed on the CAD meshes by
 <code>cad/install_test.py</code> and
@@ -496,16 +495,18 @@ Studio):
 <ul>
 <li><code>Body_Merged</code>: the display body from the repo’s
 <code>build_case.py</code>, trimmed at y = 68.0 and fused with the base,
-with the four screen pegs and the snap grooves. One print, floor down.
-The owner mesh <code>Case_Body_assembled.stl</code> has no snap grooves
-and is not used (see <code>docs/DISPLAY_BOARD.md</code>).</li>
+with the four screen pegs and the snap grooves. It prints as one part,
+floor down. <code>Base.stl</code> is already inside it, so do not print
+that separately. The owner mesh <code>Case_Body_assembled.stl</code> has
+no snap grooves and is not used (see
+<code>docs/DISPLAY_BOARD.md</code>).</li>
 <li><code>Cap_Front</code> and <code>Cap_Rear</code>, each on its side
 (the x axis up).</li>
 <li><code>Side_Plate_R</code> and <code>Side_Plate_L</code>, outer face
 down.</li>
 <li><code>Sensing_Plate</code>, flat underside down, curved top up (0.12
 mm layers with ironing advised for the curved top).</li>
-<li><code>Spacer_Ring</code>, two, flat.</li>
+<li><code>Spacer_Ring</code>: print two, flat.</li>
 <li><code>Faceplate</code>, front face down, clamp posts and fingers
 up.</li>
 <li>The spine cover is the existing printed part, reused as is (its fit
@@ -552,12 +553,10 @@ Assembly (this is the order the install test replays)</h2>
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>Before anything else, connect the PN532 harness to P4 and the HX711
-harness to the Expand socket and the I2C socket’s 3V3 and GND. The
-display must not be on its pegs yet. The bare bundle ends cannot plug
-into the 1.25 mm sockets: solder each to the matching wires of an MX1.25
-4-pin pigtail (BOM) and heat-shrink the joint. The pillar cable route
-was computed in <code>cad/harness.py</code>.</td>
+<td>Before anything else, plug the PN532 harness pigtail into P4 and the
+HX711 harness pigtail into the Expand socket, with its power on the I2C
+socket’s 3V3 and GND (A7). The display must not be on its pegs yet. The
+pillar cable route was computed in <code>cad/harness.py</code>.</td>
 </tr>
 <tr class="even">
 <td>2</td>
@@ -678,9 +677,10 @@ PCB hole fit, the faceplate snap, window alignment, and the cover.</td>
 position). These are six stages, not the 13 steps of Part C: the plates
 are fitted at step 3 and the caps at step 10, and the images show the
 caps first only so the interior stays visible. The renders predate the
-pegs, Top_Cap and display, and there is none for steps 12 and 13. The
-sensing plate, spacers, cell, boards and wires are simplified stand-ins,
-not final geometry.</p>
+screen pegs, the faceplate, the display and the designed sensing plate
+(open item VB-16), and there is none for steps 12 and 13. The sensing
+plate, spacers, cell, boards and wires are simplified stand-ins, not
+final geometry.</p>
 <p><em>Stage 1: Body_Merged on the bench, open top.</em></p>
 <p><em>Stage 2: HX711 and SHT31 placed, wires pressed into the
 lanes.</em></p>
@@ -689,26 +689,18 @@ lanes.</em></p>
 <p><em>Stage 5: side plates and the PN532 card.</em></p>
 <p><em>Stage 6: sensing plate on spacers (the plate is a placeholder
 shape, not a designed part).</em></p>
-<p>Stages 1 to 6 were rendered before the screen pegs, the faceplate,
-the display and the designed sensing plate existed, so they do not show
-those parts (open item VB-16).</p>
-<p><em>Finished build. A computed render of the CAD in Blender, not a
-photo. The picture on the screen is a sample drawing, not the firmware
-screen, and the colors and materials are illustrative.</em></p>
-<p>Print file: <code>cad/3mf/VerticalBuddy.3mf</code> (4 plates:
-Body_Merged; both caps on their sides; both side plates outer face down;
-the sensing plate, two rings, the Faceplate and the Plate_Cover). Built
-on the saved project settings template. Not opened in Bambu Studio and
-not sliced, so the plate fit is checked only by extents (largest part
-125.8 x 215.0 mm).</p>
+<p><em>The finished build, as a computed render of the CAD in Blender
+rather than a photo. The picture on the screen is a sample drawing, not
+the firmware screen, and the colors and materials are
+illustrative.</em></p>
 <h2 id="part-d.-first-power-up">Part D. First power-up</h2>
 <ol type="1">
 <li>Confirm the PN532 still reads a tag, the SHT31 answers at 0x44 and
 the HX711 value changes when the free end of the cell is pressed, before
 the spool goes on.</li>
-<li>With nothing on the scale, note the raw value. Put a known weight on
-and note it again. Put both into <code>calibrate_linear</code> in the
-YAML and flash.</li>
+<li>Calibrate the scale on the device, as the VerticalBuddy guide
+(<code>README.md</code> in this folder) describes under
+Configuration.</li>
 <li>Expect the SHT31 to read warm and low on humidity if the case warms.
 Compare against a reference after a week and apply one offset.</li>
 <li>Watch the first print of anything with a bridge or overhang. Nothing
@@ -716,55 +708,53 @@ here was tested on a real print.</li>
 </ol>
 <h2 id="not-verified">Not verified</h2>
 <ul>
-<li><p>Screen flushness: the faceplate face and the glass front are both
-at w = -0.2, 0.2 mm below the pocket rim (design 12,
-<code>LENS_W</code>), so the faceplate is flush with the glass and 0.2
-mm recessed from the rim. The printed owner body differs from the
-generator by about 0.1 mm at the top, and no printed part was
-measured.</p></li>
-<li><p><code>Base.stl</code> is inside <code>Body_Merged</code> already:
-do not print it separately.</p></li>
-<li><p>The cell’s M3 holes: design 09 section 15 says an M3 bolt slides
-in loosely, and the real thread may be larger. At the free end a 5.5 mm
-head with no washer may pull into the hole.</p></li>
-<li><p>Wire lengths, the run inside the pillar, and the cell pigtail
-slack.</p></li>
-<li><p>The splice position and the real SHT31 board (size, hole, pad
-edge, pad order).</p></li>
-<li><p>Pin fit and snap force, the card lips, the cap side gap on a real
-print, and the screw and insert depths.</p></li>
-<li><p>The cell wire colors, the Expand socket pin order and how the
-bare ends join the sockets.</p></li>
-<li><p>The free-end cell bolts (driver access from below) and how far
-the cell really deflects (the 1.0 mm stop gap is a guess). The plate and
+<li>Screen flushness: the faceplate face and the glass front are both at
+w = -0.2, 0.2 mm below the pocket rim (design 12, <code>LENS_W</code>),
+so the faceplate is flush with the glass and 0.2 mm recessed from the
+rim. The printed owner body differs from the generator by about 0.1 mm
+at the top, and no printed part was measured.</li>
+<li>The cell’s M3 holes: design 09 section 15 says an M3 bolt slides in
+loosely, and the real thread may be larger. At the free end a 5.5 mm
+head with no washer may pull into the hole.</li>
+<li>Wire lengths, the run inside the pillar, and the cell pigtail
+slack.</li>
+<li>The splice position and the real SHT31 board (size, hole, pad edge,
+pad order).</li>
+<li>Pin fit and snap force, the card lips, the cap side gap on a real
+print, and the screw and insert depths.</li>
+<li>The cell wire colors, the Expand socket pin order and how the bare
+ends join the sockets.</li>
+<li>The free-end cell bolts (driver access from below) and how far the
+cell really deflects (the 1.0 mm stop gap is a guess). The plate and
 rings were fitted by interference checks only; creep of the PLA rings
-and plate under 1.5 kg is untested.</p></li>
-<li><p>Display: the PCB hole diameter (3.2 mm assumed for the 2.8 mm
-pegs), the faceplate clamp posts, the faceplate snap (the fingers stand
-on the panel back so the part prints face down without supports; they
-bend across the layer lines at their base, so they may crack), and the
-Expand socket identity. The harness lengths come from a 2 mm voxel
-route, not a tape measure. The owner mesh and the repo generator body
-differ (no grooves in the mesh), so which one was printed is
-unconfirmed.</p></li>
-<li><p>The HX711 board is held only by two printed 2.6 mm pins with slit
+and plate under 1.5 kg is untested.</li>
+<li>Display: the PCB hole diameter (3.2 mm assumed for the 2.8 mm pegs),
+the faceplate clamp posts, the faceplate snap (the fingers stand on the
+panel back so the part prints face down without supports; they bend
+across the layer lines at their base, so they may crack), and the Expand
+socket identity. The harness lengths come from a 2 mm voxel route, not a
+tape measure. The owner mesh and the repo generator body differ (no
+grooves in the mesh), so which one was printed is unconfirmed.</li>
+<li>The HX711 board is held only by two printed 2.6 mm pins with slit
 heads. The hole size (about 3.0 mm), spacing (14.7 mm) and 4.4 mm offset
 from the header edge were scaled from one blurry photo against the 34 x
 20.5 mm board size, not measured with calipers. If the board does not
 fit on the pins, adjust <code>HX_HOLES</code>, <code>HX_HOLE_Y</code>
 and <code>HX_PIN_D</code> in <code>build_model.py</code> and reprint (a
-test fit on the first print is enough, no calipers needed).</p></li>
-<li><p>The 0.2 mm clearance between the HX711 board’s front edge and the
+test fit on the first print is enough, no calipers needed).</li>
+<li>The 0.2 mm clearance between the HX711 board’s front edge and the
 lane wall, and the plates touching the owner body at y = 68.0 with no
-gap (tolerance risk).</p></li>
+gap (tolerance risk).</li>
 </ul>
 <h2 id="print-settings-baked-into-cad3mfverticalbuddy.3mf">Print
 settings (baked into <code>cad/3mf/VerticalBuddy.3mf</code>)</h2>
 <p>Open the 3MF in Bambu Studio. It has four plates and no supports
-anywhere. The filament preset in the file is the owner’s saved
-“Polymaker PLA Pro Black <span class="citation"
-data-cites="Bambu">@Bambu</span> Lab X2D 0.4 nozzle”. Change the color
-there if the spool is not black.</p>
+anywhere, and it was built on the saved project settings template. It
+has not been opened in Bambu Studio or sliced, so the plate fit is
+checked only by extents (largest part 125.8 x 215.0 mm). The filament
+preset in the file is the owner’s saved “Polymaker PLA Pro Black <span
+class="citation" data-cites="Bambu">@Bambu</span> Lab X2D 0.4 nozzle”.
+Change the color there if the spool is not black.</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -824,12 +814,13 @@ walls, 100% infill</td>
 </table>
 <p>The 3MF also carries this BOM, the assembly guide and the wiring
 guide as PDFs (Project tab: Bill of Materials, Assembly Guide, Others).
-They are built from <code>docs/</code> by hand into
-<code>cad/attach/</code>, so rebuild them with
-<code>cad/make3mf.py</code> after the docs change. Caps are printed
-standing (72 mm tall on a small footprint) because that is the only
-orientation without supports, so they get a 5 mm brim. That the Project
-tab shows the attachments was not checked in Bambu Studio.</p>
+<code>cad/build_attachments.py</code> builds them from
+<code>docs/</code> into <code>cad/attach/</code>, and
+<code>cad/make3mf.py</code> packs them into the 3MF, so run both after a
+change to those documents. That the Project tab shows the attachments
+was not checked in Bambu Studio.</p>
 <p>The values are starting points for the first print, not tested
-results. The body is a large flat part, so use the auto brim already in
-the project and keep the door closed.</p>
+results. The caps stand 72 mm tall on a small footprint, because that is
+the only orientation without supports, so they get a 5 mm brim. The body
+is a large flat part, so use the auto brim already in the project and
+keep the door closed.</p>
