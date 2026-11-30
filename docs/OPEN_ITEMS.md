@@ -4,7 +4,6 @@ This file is the live list of open work. Finished work moves to `docs/TASK_LEDGE
 | ID | Item | Type | Who | Priority | Design |
 |---|---|---|---|---|---|
 | OI-07 | Confirm the PN532 header order | docs | owner | low | |
-| OI-08 | Check both diagrams in a GitHub preview | docs | owner | low | |
 | OI-09 | Write assembly instructions for the case | docs | owner | medium | |
 | OI-26 | Spool scale and SHT31: flash, calibrate, check on the device | feature | owner | medium | 03, 04 |
 | OI-28 | Station UI: climate, weigh and save, link tag, assign from a scan | feature | owner | medium | 05 |
@@ -12,9 +11,6 @@ This file is the live list of open work. Finished work moves to `docs/TASK_LEDGE
 
 ## OI-07 Confirm the PN532 header order  `[ ]`
 Type: docs. Priority: low. The diagram currently uses VCC, SDA, SCL, GND, taken from the owner's prototype wiring drawing. Done when the owner has checked that order on the real module.
-
-## OI-08 Check both diagrams in a GitHub preview  `[ ]`
-Type: docs. Priority: low. Done when both Mermaid diagrams (the architecture diagram in the README and the screen flow in `docs/USING.md`) render legibly on GitHub. They were rendered with Mermaid 10.9.1 in headless Chrome, not with GitHub's own renderer.
 
 ## OI-09 Write assembly instructions for the case  `[ ]`
 Type: docs. Priority: medium. The documents list the parts, the screws and the print settings, but nothing says in what order to assemble the case, where the PN532 sits, or how the spine cover fits. Done when a builder can assemble the unit from the case README alone. The owner knows the order, so it needs their input.
