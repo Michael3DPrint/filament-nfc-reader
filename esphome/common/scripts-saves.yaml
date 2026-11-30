@@ -1,0 +1,125 @@
+# Saving a spool's weight, empty weight or brand default, and loading the catalog hints (see docs/API.md).
+# Part of the shared body; listed in common/station.yaml.
+script:
+  # ----- Save weight (Bambuddy works out remaining = gross - empty spool weight) -----
+  - id: save_weight
+    then:
+      - http_request.send:
+          method: PATCH
+          url: !lambda 'return "${bambuddy_url}/api/v1/spoolman/inventory/spools/" + std::to_string(station::st().cur.id) + "/weight";'
+          request_headers:
+            X-API-Key: !secret bambuddy_api_key
+            Content-Type: application/json
+          body: !lambda 'return station::body_weight(id(cached_weight));'
+          capture_response: true
+          max_response_buffer_size: 16384
+          on_response:
+            then:
+              - lambda: |-
+                  using namespace station;
+                  int code = response->status_code;
+                  if (code < 200 || code >= 300) {
+                    ESP_LOGW("weight", "HTTP %d: %s", code, body.c_str());
+                    id(show_result).execute(("Save failed: HTTP " + std::to_string(code)).c_str());
+                    return;
+                  }
+                  float g = id(cached_weight);
+                  station::st().cur.remaining = lroundf(g) - empty_weight(station::st().cur);
+                  id(cached_weight_spool) = station::st().cur.id;
+                  id(show_result).execute("Weight saved\nSpool #" + std::to_string(station::st().cur.id) + " now " + grams(station::st().cur.remaining));
+          on_error:
+            then:
+              - script.execute:
+                  id: show_result
+                  msg: "Save failed: no connection to Bambuddy"
+  # ----- Empty spool weight (Spoolman, this spool only; decision 8) -----
+  - id: save_empty
+    then:
+      - http_request.send:
+          method: PATCH
+          url: !lambda 'return "${spoolman_url}/api/v1/spool/" + std::to_string(station::st().cur.id);'
+          request_headers:
+            Content-Type: application/json
+          body: !lambda 'return id(ew_body);'
+          capture_response: true
+          max_response_buffer_size: 16384
+          on_response:
+            then:
+              - lambda: |-
+                  int code = response->status_code;
+                  if (code < 200 || code >= 300) {
+                    ESP_LOGW("empty", "HTTP %d: %s", code, body.c_str());
+                    id(show_result).execute(("Empty weight not saved: HTTP " + std::to_string(code)).c_str());
+                    return;
+                  }
+                  station::st().cur.spool_weight = id(ew_value);
+                  if (id(ew_label) > 0) {
+                    station::st().cur.initial = id(ew_label);
+                    station::st().cur.remaining = id(ew_label);
+                  }
+                  if (id(ew_vendor_too) && station::st().cur.vendor_id > 0) id(save_vendor).execute();
+                  else id(open_spool).execute();
+          on_error:
+            then:
+              - script.execute:
+                  id: show_result
+                  msg: "Empty weight not saved: no connection to Spoolman"
+  # ----- The brand's default empty spool weight (Spoolman vendor; decision 9) -----
+  - id: save_vendor
+    then:
+      - http_request.send:
+          method: PATCH
+          url: !lambda 'return "${spoolman_url}/api/v1/vendor/" + std::to_string(station::st().cur.vendor_id);'
+          request_headers:
+            Content-Type: application/json
+          body: !lambda 'return station::body_vendor_weight(id(ew_value));'
+          capture_response: true
+          max_response_buffer_size: 4096
+          on_response:
+            then:
+              - lambda: |-
+                  int code = response->status_code;
+                  if (code < 200 || code >= 300) {
+                    ESP_LOGW("vendor", "HTTP %d: %s", code, body.c_str());
+                    id(show_result).execute(("Empty weight saved; brand default not saved: HTTP " + std::to_string(code)).c_str());
+                    return;
+                  }
+                  station::st().cur.vendor_weight = id(ew_value);
+                  id(open_spool).execute();
+          on_error:
+            then:
+              - script.execute:
+                  id: show_result
+                  msg: "Empty weight saved; brand default not saved: no connection to Spoolman"
+  # ----- Bambuddy's spool catalog, shown as choices on the Type it tab (read only) -----
+  - id: load_hints
+    then:
+      - http_request.get:
+          url: ${bambuddy_url}/api/v1/inventory/catalog
+          request_headers:
+            X-API-Key: !secret bambuddy_api_key
+          capture_response: true
+          max_response_buffer_size: 16384
+          on_response:
+            then:
+              - lambda: |-
+                  using namespace station;
+                  station::st().hints.clear();
+                  if (response->status_code == 200) {
+                    std::string wrapped = "{\"a\":" + body + "}";
+                    json::parse_json(wrapped, [&](JsonObject root) -> bool {
+                      station::st().hints = catalog_hints(root["a"].as<JsonArray>(), station::st().cur.vendor, 3);
+                      return true;
+                    });
+                  } else {
+                    ESP_LOGW("catalog", "HTTP %d", response->status_code);
+                  }
+                  lv_obj_clean(id(ew_hints));
+                  for (size_t i = 0; i < station::st().hints.size(); i++) {
+                    std::string t = station::st().hints[i].name + "  " + std::to_string(station::st().hints[i].weight) + " g";
+                    add_button(id(ew_hints), t, 0, (int) i * 44, 228, 40, 0x30363D, &lv_font_montserrat_14, G_HINT, (int) i);
+                  }
+                  lv_label_set_text(id(ew_hint_title), station::st().hints.empty() ? "No catalog entry for this brand" : "Bambuddy catalog");
+          on_error:
+            then:
+              - lambda: 'lv_label_set_text(id(ew_hint_title), "Catalog not loaded");'

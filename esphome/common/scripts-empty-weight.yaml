@@ -1,0 +1,68 @@
+# The Empty weight editor.
+# Part of the shared body; listed in common/station.yaml.
+script:
+  - id: open_editor
+    then:
+      - lambda: |-
+          using namespace station;
+          const Spool &s = station::st().cur;
+          id(ew_tab) = ${has_scale} ? 0 : 1;   // New spool needs the scale (design 06, US-18)
+          id(typed).clear();
+          id(label_g) = label_default(s);
+          const int w[4] = {500, 750, 1000, 2000};
+          int sel = -1;
+          for (int i = 0; i < 4; i++) if (w[i] == id(label_g)) sel = i;
+          select_child(id(ew_chips), sel);
+          // Brand default toggle: on when the brand has no value yet, off when it has another one.
+          if (std::isnan(s.vendor_weight)) lv_obj_add_state(id(ew_vendor), LV_STATE_CHECKED);
+          else lv_obj_remove_state(id(ew_vendor), LV_STATE_CHECKED);
+          std::string h = "Empty spool weight, spool #" + std::to_string(s.id) + " only";
+          lv_label_set_text(id(ew_hdr), h.c_str());
+          lv_obj_clean(id(ew_hints));
+          lv_label_set_text(id(ew_hint_title), "Loading catalog...");
+      - script.execute: ew_refresh
+      - lvgl.page.show: empty_page
+      - script.execute: load_hints
+  - id: ew_refresh
+    then:
+      - lambda: |-
+          using namespace station;
+          const Spool &s = station::st().cur;
+          bool tab_new = id(ew_tab) == 0;
+          set_hidden(id(ew_new), !tab_new);
+          set_hidden(id(ew_type), tab_new);
+          lv_obj_set_style_bg_color(id(ew_tab_new), lv_color_hex(tab_new ? 0x2F81F7 : 0x30363D), 0);
+          lv_obj_set_style_bg_color(id(ew_tab_type), lv_color_hex(tab_new ? 0x30363D : 0x2F81F7), 0);
+          bool cal = calibrated(id(cal_raw_empty), id(cal_raw_known));
+          float g = id(sc_gross);
+          bool st = id(scale_stable);
+          std::string gl = "Gross on scale   " + (cal ? grams(g) : std::string("--"));
+          if (cal && !std::isnan(g)) gl += st ? "   stable" : "   settling";
+          lv_label_set_text(id(ew_gross), gl.c_str());
+          // New spool: empty = gross - label.
+          int label = id(label_g);
+          NewSpoolCheck c = new_spool_check(cal, st, g, label);
+          if (c == NewSpoolCheck::OK) {
+            int e = (int) lroundf(g) - label;
+            std::string r = "Empty spool weight   " + std::to_string(e) + " g   (" + grams(g) + " - " + grams(label) + ")";
+            lv_label_set_text(id(ew_result), r.c_str());
+            std::string sv = "Save: empty " + std::to_string(e) + " g, spool full at " + grams(label);
+            lv_label_set_text(id(ew_save_new_lbl), sv.c_str());
+            bool offer = s.vendor_id > 0 && (std::isnan(s.vendor_weight) || lroundf(s.vendor_weight) != e);
+            set_hidden(id(ew_vendor), !offer);
+            std::string vt = "Also save " + std::to_string(e) + " g as the " + s.vendor + " default";
+            lv_checkbox_set_text(id(ew_vendor), vt.c_str());
+          } else {
+            lv_label_set_text(id(ew_result), new_spool_reason(c));
+            lv_label_set_text(id(ew_save_new_lbl), "Save");
+            set_hidden(id(ew_vendor), true);
+          }
+          set_enabled(id(ew_save_new), c == NewSpoolCheck::OK, 0x238636);
+          // Type it: whole grams, 1 to 1,000.
+          int n = id(typed).empty() ? 0 : atoi(id(typed).c_str());
+          std::string tv = id(typed).empty() ? "-- g" : id(typed) + " g";
+          lv_label_set_text(id(ew_typed), tv.c_str());
+          bool ok = n > 0 && n <= 1000;
+          std::string ts = ok ? "Save: empty " + std::to_string(n) + " g" : std::string(n > 1000 ? "Over 1,000 g" : "Save");
+          lv_label_set_text(id(ew_save_type_lbl), ts.c_str());
+          set_enabled(id(ew_save_type), ok, 0x238636);

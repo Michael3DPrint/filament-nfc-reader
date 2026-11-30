@@ -1,7 +1,10 @@
 {
   "max_lines": 400,
-  "source_ext": [".py", ".sh", ".yaml", ".yml"],
-  "line_limit_allowlist": {
-    "esphome/common/station.yaml": "shared body of both units (design 06); one file by the owner's 2026-11-14 decision"
-  }
+  "source_ext": [
+    ".py",
+    ".sh",
+    ".yaml",
+    ".yml"
+  ],
+  "line_limit_allowlist": {}
 }

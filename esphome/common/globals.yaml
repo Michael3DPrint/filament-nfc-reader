@@ -1,0 +1,97 @@
+# State shared between the screens and scripts.
+# ---------- State ----------
+globals:
+  - id: selected_slot      # 1 to 4 while assigning, 0 otherwise
+    type: int
+    initial_value: '0'
+  - id: scan_uid           # scanned UID, uppercase hex, no separators (matches AMS tag_uid format)
+    type: std::string
+  - id: scan_record        # OpenTag3D payload on the scanned tag, empty when it has none
+    type: std::string
+  - id: found_spool_id
+    type: int
+    initial_value: '0'
+  - id: cached_weight        # last captured spool weight in grams
+    type: float
+    initial_value: '0'
+    restore_value: true
+  - id: cached_weight_spool  # spool id the cached weight belongs to
+    type: int
+    initial_value: '0'
+    restore_value: true
+  - id: ams_ok_ms            # millis() of the last good AMS status, 0 before the first
+    type: uint32_t
+    initial_value: '0'
+  - id: scale_stable         # true when the last 5 smoothed readings span 2 g or less
+    type: bool
+    initial_value: 'false'
+  # Readings from the scale and shelf package (common/scale-sht31.yaml). The shared code reads only
+  # these, so it compiles on a unit without the sensors; they stay NAN there (design 06, decision 2).
+  - id: sc_gross             # grams on the scale, NAN when not calibrated or no reading
+    type: float
+    initial_value: 'NAN'
+  - id: sc_raw               # smoothed raw HX711 reading
+    type: float
+    initial_value: 'NAN'
+  - id: shelf_t              # shelf temperature, C
+    type: float
+    initial_value: 'NAN'
+  - id: shelf_h              # shelf humidity, %
+    type: float
+    initial_value: 'NAN'
+  # Scale calibration, set on the Scale screen and kept in flash (decision 5).
+  - id: cal_raw_empty
+    type: float
+    initial_value: '${scale_raw_empty}'
+    restore_value: true
+  - id: cal_raw_known
+    type: float
+    initial_value: '${scale_raw_known}'
+    restore_value: true
+  - id: zero_raw             # raw reading that counts as 0 g; Zero sets it
+    type: float
+    initial_value: '${scale_raw_empty}'
+    restore_value: true
+  - id: cal_step             # Scale screen: 1 after Empty, waiting for Known
+    type: int
+    initial_value: '0'
+  - id: sc_empty_raw_tmp     # Empty reading held until Known is taken
+    type: float
+    initial_value: '0'
+  # Spool screen and the flows that start from it. The current spool, the
+  # Link rows, the write job and the brand hints live in station::st()
+  # (station.h): ESPHome emits includes after globals, so a global cannot
+  # use a type declared in an included header.
+  - id: link_index
+    type: int
+    initial_value: '0'
+  - id: tagdata_mode         # 1 link a new tag, 2 rewrite a linked tag
+    type: int
+    initial_value: '0'
+  - id: pending_payload      # OpenTag3D bytes about to be written
+    type: std::string
+  - id: pending_summary
+    type: std::string
+  - id: ask_action           # 1 link, 2 rewrite (first), 3 rewrite (second), 4 load
+    type: int
+    initial_value: '0'
+  # Empty weight editor.
+  - id: ew_tab               # 0 New spool, 1 Type it
+    type: int
+    initial_value: '0'
+  - id: label_g
+    type: int
+    initial_value: '1000'
+  - id: typed
+    type: std::string
+  - id: ew_body
+    type: std::string
+  - id: ew_value
+    type: int
+    initial_value: '0'
+  - id: ew_label             # label weight sent with New spool, 0 for Type it
+    type: int
+    initial_value: '0'
+  - id: ew_vendor_too
+    type: bool
+    initial_value: 'false'

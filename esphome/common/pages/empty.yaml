@@ -1,0 +1,215 @@
+# Empty spool weight editor: New spool works it out, or Type it (US-12, US-13).
+id: empty_page
+widgets:
+  - button:
+      x: 0
+      y: 0
+      width: 480
+      height: 40
+      radius: 0
+      bg_color: 0x161B22
+      border_width: 0
+      shadow_width: 0
+      on_short_click:
+        - script.execute: open_spool
+      widgets:
+        - label:
+            id: ew_hdr
+            text: ""
+            text_font: montserrat_16
+            text_color: 0xE6EDF3
+            x: 6
+            y: 2
+  - button:
+      id: ew_tab_new
+      x: 8
+      y: 46
+      width: 150
+      height: 36
+      radius: 10
+      bg_color: 0x2F81F7
+      border_width: 0
+      shadow_width: 0
+      on_short_click:
+        - lambda: 'id(ew_tab) = 0;'
+        - script.execute: ew_refresh
+      widgets:
+        - label:
+            text: "New spool"
+            text_font: montserrat_16
+            text_color: 0xFFFFFF
+            align: CENTER
+  - button:
+      id: ew_tab_type
+      x: 166
+      y: 46
+      width: 150
+      height: 36
+      radius: 10
+      bg_color: 0x30363D
+      border_width: 0
+      shadow_width: 0
+      on_short_click:
+        - lambda: 'id(ew_tab) = 1;'
+        - script.execute: ew_refresh
+      widgets:
+        - label:
+            text: "Type it"
+            text_font: montserrat_16
+            text_color: 0xFFFFFF
+            align: CENTER
+  - obj:
+      id: ew_new
+      x: 0
+      y: 88
+      width: 480
+      height: 232
+      bg_opa: TRANSP
+      border_width: 0
+      pad_all: 0
+      radius: 0
+      scrollable: false
+      widgets:
+        - label:
+            id: ew_gross
+            text: ""
+            text_font: montserrat_16
+            text_color: 0xE6EDF3
+            x: 16
+            y: 2
+        - label:
+            text: "Filament on the label"
+            text_font: montserrat_14
+            text_color: 0x8B949E
+            x: 16
+            y: 28
+        - obj:
+            id: ew_chips
+            x: 8
+            y: 48
+            width: 464
+            height: 42
+            bg_opa: TRANSP
+            border_width: 0
+            pad_all: 0
+            radius: 0
+            scrollable: false
+        - label:
+            id: ew_result
+            text: ""
+            text_font: montserrat_16
+            text_color: 0xE6EDF3
+            x: 16
+            y: 98
+            width: 448
+        - checkbox:
+            id: ew_vendor
+            text: "Also save as the brand default"
+            text_font: montserrat_14
+            text_color: 0xE6EDF3
+            x: 16
+            y: 128
+        - button:
+            id: ew_save_new
+            x: 8
+            y: 176
+            width: 464
+            height: 48
+            radius: 14
+            bg_color: 0x30363D
+            border_width: 0
+            shadow_width: 0
+            on_short_click:
+              - lambda: |-
+                  using namespace station;
+                  float g = id(sc_gross);
+                  int label = id(label_g);
+                  if (new_spool_check(calibrated(id(cal_raw_empty), id(cal_raw_known)), id(scale_stable), g, label) != NewSpoolCheck::OK) return;
+                  id(ew_value) = (int) lroundf(g) - label;
+                  id(ew_label) = label;
+                  id(ew_body) = body_new_spool(id(ew_value), label);
+                  id(ew_vendor_too) = !lv_obj_has_flag(id(ew_vendor), LV_OBJ_FLAG_HIDDEN) &&
+                                      lv_obj_has_state(id(ew_vendor), LV_STATE_CHECKED);
+              - script.execute: save_empty
+            widgets:
+              - label:
+                  id: ew_save_new_lbl
+                  text: "Save"
+                  text_font: montserrat_16
+                  text_color: 0xFFFFFF
+                  align: CENTER
+  - obj:
+      id: ew_type
+      x: 0
+      y: 88
+      width: 480
+      height: 232
+      bg_opa: TRANSP
+      border_width: 0
+      pad_all: 0
+      radius: 0
+      scrollable: false
+      hidden: true
+      widgets:
+        - label:
+            id: ew_typed
+            text: "-- g"
+            text_font: montserrat_24
+            text_color: 0xE6EDF3
+            x: 16
+            y: 2
+        - label:
+            id: ew_hint_title
+            text: ""
+            text_font: montserrat_14
+            text_color: 0x8B949E
+            x: 16
+            y: 36
+        - obj:
+            id: ew_hints
+            x: 8
+            y: 56
+            width: 228
+            height: 128
+            bg_opa: TRANSP
+            border_width: 0
+            pad_all: 0
+            radius: 0
+            scrollable: false
+        - button:
+            id: ew_save_type
+            x: 8
+            y: 184
+            width: 228
+            height: 44
+            radius: 14
+            bg_color: 0x30363D
+            border_width: 0
+            shadow_width: 0
+            on_short_click:
+              - lambda: |-
+                  int n = id(typed).empty() ? 0 : atoi(id(typed).c_str());
+                  if (n <= 0 || n > 1000) return;
+                  id(ew_value) = n;
+                  id(ew_label) = 0;
+                  id(ew_body) = station::body_spool_weight(n);
+                  id(ew_vendor_too) = false;
+              - script.execute: save_empty
+            widgets:
+              - label:
+                  id: ew_save_type_lbl
+                  text: "Save"
+                  text_font: montserrat_16
+                  text_color: 0xFFFFFF
+                  align: CENTER
+        - obj:
+            id: ew_pad
+            x: 244
+            y: 0
+            width: 230
+            height: 232
+            bg_opa: TRANSP
+            border_width: 0
+            pad_all: 0
+            radius: 0
+            scrollable: false

@@ -14,7 +14,7 @@ fi
 
 echo "== every API path in the firmware is in docs/API.md"
 missing=0
-for path in $(cat esphome/*.yaml esphome/common/*.yaml | grep -o '/api/v1/[A-Za-z0-9_/-]*' | sed 's:/*$::' | sort -u); do
+for path in $(find esphome -name '*.yaml' ! -name secrets.yaml -exec cat {} + | grep -o '/api/v1/[A-Za-z0-9_/-]*' | sed 's:/*$::' | sort -u); do
   if ! grep -qF -- "$path" docs/API.md; then echo "FAIL: $path is used by the firmware but not in docs/API.md"; missing=1; fi
 done
 [ "$missing" = 0 ] || exit 1
@@ -34,7 +34,8 @@ python3 -I - <<'PY'
 import re, sys
 units = open("esphome/filament-selector.yaml").read() + open("esphome/verticalbuddy.yaml").read()
 yaml = units
-code = units + open("esphome/common/station.yaml").read() + open("esphome/common/scale-sht31.yaml").read() + open("esphome/station_core.h").read()
+import glob
+code = units + "".join(open(f).read() for f in sorted(glob.glob("esphome/common/**/*.yaml", recursive=True))) + open("esphome/station_core.h").read()
 readme = open("docs/USING.md").read()
 guides = open("docs/SETUP.md").read() + open("hardware/verticalbuddy/README.md").read()
 problems = []
@@ -73,7 +74,7 @@ fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cp esphome/filament-selector.yaml esphome/verticalbuddy.yaml esphome/station_core.h esphome/station.h "$tmp/"
-mkdir "$tmp/common" && cp esphome/common/*.yaml "$tmp/common/"
+cp -r esphome/common "$tmp/common"
 cat > "$tmp/secrets.yaml" <<SEC
 wifi_ssid: "dummy-network"
 wifi_password: "dummy-password-123"

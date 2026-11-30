@@ -1,0 +1,39 @@
+# The PN532 reader and what happens when a tag is read.
+# ---------- NFC reader ----------
+pn532_i2c:
+  id: pn532_r
+  update_interval: 1s
+  on_finished_write:
+    then:
+      - lambda: |-
+          station::Act a = station::st().wjob.on_finished_write(millis());
+          if (a != station::Act::NONE) id(job_do).execute((int) a);
+  on_tag:
+    then:
+      - if:
+          condition:
+            lambda: 'return station::st().wjob.active();'
+          then:
+            # Read-back of a tag being written: compare it, nothing else.
+            - lambda: |-
+                station::Act a = station::st().wjob.on_tag(station::clean_hex(x.c_str()), station::ot3d_record(tag), millis());
+                if (a != station::Act::NONE) id(job_do).execute((int) a);
+          else:
+            - lambda: |-
+                id(scan_uid) = station::clean_hex(x.c_str());
+                id(scan_record) = station::ot3d_record(tag);
+                ESP_LOGI("nfc", "scanned UID %s%s", id(scan_uid).c_str(), id(scan_record).empty() ? "" : " (OpenTag3D)");
+            - if:
+                condition:
+                  lambda: 'return id(selected_slot) == 0;'
+                then:
+                  # Idle: report the scan to Home Assistant (optional, delete the next line if you do not use HA).
+                  - homeassistant.tag_scanned: !lambda 'return x;'
+            # A slot is waiting, or the screen can show a spool: look the tag up (Q1: a new scan replaces the spool on screen).
+            - if:
+                condition:
+                  lambda: |-
+                    return id(selected_slot) > 0 || id(main_page)->is_showing() || id(spool_page)->is_showing() ||
+                           id(result_page)->is_showing() || id(link_page)->is_showing();
+                then:
+                  - script.execute: lookup
