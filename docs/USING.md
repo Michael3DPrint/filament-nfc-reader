@@ -11,6 +11,7 @@ The unit sends a change only when you tap a button, and each change is one reque
 Main shows the four AMS slots. What happens next depends on whether you tapped a slot first and whether the tag is known:
 
 ```mermaid
+%%{init: {"flowchart": {"useMaxWidth": false}}}%%
 flowchart TD
   M["Main<br/>four slots, refreshed every 5 s"]
   M -- "tap a slot,<br/>then hold a tag" --> C["Confirm<br/>spool, color, slot"]
@@ -35,6 +36,7 @@ Each build's Main screen is pictured in its own guide, while the Link and Result
 The Spool screen shows one spool and offers four actions:
 
 ```mermaid
+%%{init: {"flowchart": {"useMaxWidth": false}}}%%
 flowchart LR
   SP["Spool"]
   SP -- "Save weight<br/>(VerticalBuddy)" --> R["Result"]
