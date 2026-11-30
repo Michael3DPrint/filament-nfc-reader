@@ -13,7 +13,7 @@ Each fact belongs in one place, in the form that suits it, and every place that 
 | Reasoning: why, trade-offs, caveats | Narrative paragraph, with the point first | "How it works" introduction, design documents |
 | Open work and finished work | The open-items list and the ledger, nowhere else | `docs/OPEN_ITEMS.md`, `docs/TASK_LEDGER.md` |
 
-Keep each diagram and picture to one subject: one flow per diagram, one screen per picture, one build per wiring diagram. Split a diagram when its labels overlap at GitHub's page width. A diagram, a table and a list that describe the same thing must agree. The screen-flow diagram and the result-message table are one example.
+Keep each diagram and picture to one subject: one flow per diagram, one screen per picture, one build per wiring diagram. Split a diagram when its labels overlap at GitHub's page width. Start a Mermaid flowchart with the line `%%{init: {"flowchart": {"useMaxWidth": false}}}%%` unless it is much wider than it is tall, because GitHub otherwise scales the diagram up on a wide window inside a frame of fixed height and cuts off its bottom. A diagram, a table and a list that describe the same thing must agree. The screen-flow diagram and the result-message table are one example.
 
 ## Where each kind of content lives
 
