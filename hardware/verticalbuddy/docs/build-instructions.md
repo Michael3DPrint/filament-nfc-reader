@@ -28,6 +28,10 @@ Red is power, black is ground, green is data, white is clock. The same four colo
 | Green | SDA (card SDA pad) | DT | A+ |
 | White | SCL (card SCL pad) | SCK | A- |
 
+![VerticalBuddy wiring: PN532, SHT31 spur, HX711 and load cell to the display board sockets.](../../../docs/wiring-diagram-verticalbuddy.svg)
+
+*Wiring for the whole harness, as used in steps A5 to A7. Drawn from those steps, not checked against a built harness; the card pad order and the Expand pin order are assumptions to verify.*
+
 Check the cell's own wire colors before soldering. The seller's kit was not checked. If the weight reads negative when pressed, swap A+ and A- or flip the sign in firmware.
 
 ### A4. Cut the wire

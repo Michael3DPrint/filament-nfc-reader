@@ -1,83 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 790" width="900" height="790" font-family="Helvetica, Arial, sans-serif">
-  <rect width="900" height="790" fill="#ffffff"/>
-  <text x="450" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2328">VerticalBuddy wiring</text>
-  <text x="450" y="58" text-anchor="middle" font-size="13" fill="#57606a">PN532 and SHT31 on the I2C socket (P4), HX711 on the Expand socket</text>
-
-  <!-- Display board -->
-  <rect x="40" y="90" width="300" height="266" rx="12" fill="#eef4ff" stroke="#2f5fb3" stroke-width="2"/>
-  <text x="190" y="120" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2328">ES3C40P display board</text>
-  <text x="190" y="140" text-anchor="middle" font-size="12" fill="#57606a">4.0" ESP32-S3, 320x480 IPS, capacitive touch</text>
-  <text x="190" y="158" text-anchor="middle" font-size="12" fill="#57606a">16 MB flash, 8 MB PSRAM</text>
-
-  <rect x="60" y="180" width="260" height="158" rx="8" fill="#ffffff" stroke="#2f5fb3" stroke-width="1.5"/>
-  <text x="190" y="200" text-anchor="middle" font-size="13" font-weight="bold" fill="#2f5fb3">I2C socket P4 (1.25 mm, 4 pin)</text>
-
-  <g font-size="13" fill="#1f2328">
-    <circle cx="300" cy="216" r="6" fill="#d1242f"/><text x="80" y="221">1  3V3</text>
-    <circle cx="300" cy="248" r="6" fill="#1f2328"/><text x="80" y="253">2  GND</text>
-    <circle cx="300" cy="280" r="6" fill="#bf8700"/><text x="80" y="285">3  SCL  (GPIO15)</text>
-    <circle cx="300" cy="312" r="6" fill="#1a7f37"/><text x="80" y="317">4  SDA  (GPIO16)</text>
-  </g>
-
-  <!-- PN532 -->
-  <rect x="560" y="90" width="300" height="266" rx="12" fill="#f3f9f0" stroke="#2c7a3f" stroke-width="2"/>
-  <text x="710" y="120" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2328">PN532 NFC module V3</text>
-  <text x="710" y="140" text-anchor="middle" font-size="12" fill="#57606a">Set to I2C mode</text>
-  <rect x="580" y="156" width="260" height="24" rx="6" fill="#ffffff" stroke="#2c7a3f" stroke-width="1"/>
-  <text x="710" y="173" text-anchor="middle" font-size="12" fill="#1f2328">Mode switches: 1 = ON, 2 = OFF</text>
-
-  <rect x="580" y="196" width="260" height="142" rx="8" fill="#ffffff" stroke="#2c7a3f" stroke-width="1.5"/>
-  <g font-size="13" fill="#1f2328">
-    <circle cx="600" cy="216" r="6" fill="#d1242f"/><text x="620" y="221">VCC</text>
-    <circle cx="600" cy="248" r="6" fill="#1a7f37"/><text x="620" y="253">SDA</text>
-    <circle cx="600" cy="280" r="6" fill="#bf8700"/><text x="620" y="285">SCL</text>
-    <circle cx="600" cy="312" r="6" fill="#1f2328"/><text x="620" y="317">GND</text>
-  </g>
-
-  <!-- Wires -->
-  <g fill="none" stroke-width="4" stroke-linecap="round">
-    <path d="M306 216 C 430 216, 470 216, 594 216" stroke="#d1242f"/>
-    <path d="M306 248 C 430 248, 470 312, 594 312" stroke="#1f2328"/>
-    <path d="M306 280 C 430 280, 470 280, 594 280" stroke="#bf8700"/>
-    <path d="M306 312 C 430 312, 470 248, 594 248" stroke="#1a7f37"/>
-  </g>
-  <g font-size="12" fill="#57606a" text-anchor="middle">
-    <text x="450" y="206">3.3 V power</text>
-      </g>
-
-  <!-- Notes -->
-  <rect x="40" y="374" width="820" height="72" rx="10" fill="#fff8e6" stroke="#bf8700" stroke-width="1.2"/>
-  <text x="56" y="396" font-size="13" font-weight="bold" fill="#1f2328">Pin order</text>
-  <text x="56" y="416" font-size="12" fill="#1f2328">Socket pins 1 to 4 are 3V3, GND, SCL, SDA (vendor schematic, socket P4); find pin 1 there. Wire colors are only for reading this diagram.</text>
-  <text x="56" y="434" font-size="12" fill="#1f2328">PN532 order (VCC, SDA, SCL, GND) is from the author's drawing; go by your module's labels.</text>
-
-  <!-- Shared bus + internal pins -->
-  <rect x="40" y="468" width="400" height="86" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
-  <text x="56" y="490" font-size="13" font-weight="bold" fill="#1f2328">Shared I2C bus (GPIO16 / GPIO15)</text>
-  <text x="56" y="510" font-size="12" fill="#1f2328">PN532 reader at 0x24, SHT31 at 0x44</text>
-  <text x="56" y="528" font-size="12" fill="#1f2328">Touch controller at 0x38 (already on the board)</text>
-  <text x="56" y="546" font-size="12" fill="#57606a">All I2C devices use SDA = GPIO16, SCL = GPIO15</text>
-
-  <rect x="460" y="468" width="400" height="86" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>
-  <text x="476" y="490" font-size="13" font-weight="bold" fill="#1f2328">On the board already (no wiring)</text>
-  <text x="476" y="510" font-size="12" fill="#1f2328">Display SPI: CS 10, DC 46, MOSI 11, CLK 12, MISO 13</text>
-  <text x="476" y="528" font-size="12" fill="#1f2328">Backlight: GPIO45    Touch: INT 17, RST 18</text>
-  <text x="476" y="546" font-size="12" fill="#57606a">Power the board over USB-C (5 V)</text>
-
-  <!-- VerticalBuddy add-on -->
-  <text x="450" y="590" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2328">Added for the scale and the shelf sensor</text>
-  <rect x="40" y="606" width="400" height="160" rx="10" fill="#eef4ff" stroke="#2f5fb3" stroke-width="1.5"/>
-  <text x="56" y="630" font-size="13" font-weight="bold" fill="#1f2328">HX711 load-cell board</text>
-  <text x="56" y="652" font-size="12" fill="#1f2328">DT  to Expand socket GPIO14</text>
-  <text x="56" y="670" font-size="12" fill="#1f2328">SCK to Expand socket GPIO21</text>
-  <text x="56" y="688" font-size="12" fill="#1f2328">VCC to 3V3, GND to GND (from the I2C socket P4 wires)</text>
-  <text x="56" y="710" font-size="12" fill="#57606a">Load cell E+, E-, A-, A+ on the HX711 cell pads</text>
-  <text x="56" y="730" font-size="12" fill="#57606a">Expand pin order is not confirmed: check the vendor schematic</text>
-  <rect x="460" y="606" width="400" height="160" rx="10" fill="#f3f9f0" stroke="#2c7a3f" stroke-width="1.5"/>
-  <text x="476" y="630" font-size="13" font-weight="bold" fill="#1f2328">SHT31 (GY-SHT31-D) on the same I2C bus</text>
-  <text x="476" y="652" font-size="12" fill="#1f2328">VCC, GND, SDA, SCL spliced onto the PN532 wires,</text>
-  <text x="476" y="670" font-size="12" fill="#1f2328">about 60 mm from the card</text>
-  <text x="476" y="688" font-size="12" fill="#1f2328">Address 0x44 (PN532 0x24, touch 0x38)</text>
-  <text x="476" y="710" font-size="12" fill="#57606a">If the scan does not find it, swap SDA and SCL</text>
-  <text x="476" y="728" font-size="12" fill="#57606a">at the SHT31 pads</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 780" font-family="Helvetica,Arial,sans-serif" font-size="13">
+<rect width="980" height="780" fill="#fff"/>
+<text x="490" y="26" text-anchor="middle" font-size="18" font-weight="bold">VerticalBuddy wiring</text>
+<rect x="30" y="44" width="190" height="190" rx="8" fill="#f4f6f8" stroke="#445" stroke-width="1.5"/>
+<text x="125.0" y="64" text-anchor="middle" font-weight="bold" font-size="14">PN532 card</text>
+<text x="125.0" y="81" text-anchor="middle" font-size="11" fill="#555">I2C mode: switch 1 ON, 2 OFF</text>
+<text x="205" y="104" text-anchor="end" font-size="12" fill="#111">3V3</text>
+<text x="205" y="134" text-anchor="end" font-size="12" fill="#111">GND</text>
+<text x="205" y="164" text-anchor="end" font-size="12" fill="#111">SDA pad</text>
+<text x="205" y="194" text-anchor="end" font-size="12" fill="#111">SCL pad</text>
+<rect x="740" y="44" width="210" height="340" rx="8" fill="#f4f6f8" stroke="#445" stroke-width="1.5"/>
+<text x="845.0" y="64" text-anchor="middle" font-weight="bold" font-size="14">ESP32-S3 display board</text>
+<text x="752" y="84" text-anchor="start" font-size="11" fill="#555">P4 I2C socket (1.25 mm)</text>
+<text x="752" y="104" text-anchor="start" font-size="12" fill="#111">pin 1  3V3</text>
+<text x="752" y="134" text-anchor="start" font-size="12" fill="#111">pin 2  GND</text>
+<text x="752" y="164" text-anchor="start" font-size="12" fill="#111">pin 3  SCL (GPIO15)</text>
+<text x="752" y="194" text-anchor="start" font-size="12" fill="#111">pin 4  SDA (GPIO16)</text>
+<text x="752" y="246" text-anchor="start" font-size="11" fill="#555">Expand socket</text>
+<text x="752" y="264" text-anchor="start" font-size="12" fill="#111">GPIO14  (HX711 DT)</text>
+<text x="752" y="294" text-anchor="start" font-size="12" fill="#111">GPIO21  (HX711 SCK)</text>
+<polyline fill="none" stroke="#d33" stroke-width="3" stroke-linejoin="round" points="222,100 738,100"/>
+<polyline fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round" points="222,130 738,130"/>
+<polyline fill="none" stroke="#2a8a2a" stroke-width="3" stroke-linejoin="round" points="222,160 738,160"/>
+<polyline fill="none" stroke="#9a9a9a" stroke-width="3" stroke-linejoin="round" points="222,190 738,190"/>
+<rect x="330" y="236" width="230" height="150" rx="8" fill="#f4f6f8" stroke="#445" stroke-width="1.5"/>
+<text x="445.0" y="318" text-anchor="middle" font-weight="bold" font-size="14">GY-SHT31-D</text>
+<text x="445.0" y="335" text-anchor="middle" font-size="11" fill="#555">address 0x44, ADDR and ALERT open</text>
+<text x="445" y="358" text-anchor="middle" font-size="11" fill="#555">spur spliced about 60 mm</text>
+<text x="445" y="372" text-anchor="middle" font-size="11" fill="#555">from the card end</text>
+<text x="360" y="266" text-anchor="middle" font-size="11" fill="#111">VIN</text>
+<text x="400" y="266" text-anchor="middle" font-size="11" fill="#111">GND</text>
+<text x="440" y="266" text-anchor="middle" font-size="11" fill="#111">SDA</text>
+<text x="480" y="266" text-anchor="middle" font-size="11" fill="#111">SCL</text>
+<polyline fill="none" stroke="#d33" stroke-width="3" stroke-linejoin="round" points="360,100 360,246"/>
+<circle cx="360" cy="100" r="5" fill="#d33" stroke="#000" stroke-width="1"/>
+<polyline fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round" points="400,130 400,246"/>
+<circle cx="400" cy="130" r="5" fill="#222" stroke="#000" stroke-width="1"/>
+<polyline fill="none" stroke="#2a8a2a" stroke-width="3" stroke-linejoin="round" points="440,160 440,246"/>
+<circle cx="440" cy="160" r="5" fill="#2a8a2a" stroke="#000" stroke-width="1"/>
+<polyline fill="none" stroke="#9a9a9a" stroke-width="3" stroke-linejoin="round" points="480,190 480,246"/>
+<circle cx="480" cy="190" r="5" fill="#9a9a9a" stroke="#000" stroke-width="1"/>
+<rect x="30" y="430" width="190" height="150" rx="8" fill="#f4f6f8" stroke="#445" stroke-width="1.5"/>
+<text x="125.0" y="450" text-anchor="middle" font-weight="bold" font-size="14">Load cell (own pigtail)</text>
+<text x="40" y="474" text-anchor="start" font-size="12" fill="#111">E+  red</text>
+<text x="40" y="504" text-anchor="start" font-size="12" fill="#111">E-  black</text>
+<text x="40" y="534" text-anchor="start" font-size="12" fill="#111">A+  green</text>
+<text x="40" y="564" text-anchor="start" font-size="12" fill="#111">A-  white</text>
+<rect x="330" y="430" width="230" height="150" rx="8" fill="#f4f6f8" stroke="#445" stroke-width="1.5"/>
+<text x="445.0" y="450" text-anchor="middle" font-weight="bold" font-size="14">HX711 board</text>
+<text x="340" y="474" text-anchor="start" font-size="12" fill="#111">E+</text>
+<text x="340" y="504" text-anchor="start" font-size="12" fill="#111">E-</text>
+<text x="340" y="534" text-anchor="start" font-size="12" fill="#111">A+</text>
+<text x="340" y="564" text-anchor="start" font-size="12" fill="#111">A-</text>
+<polyline fill="none" stroke="#d33" stroke-width="3" stroke-linejoin="round" points="222,470 328,470"/>
+<polyline fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round" points="222,500 328,500"/>
+<polyline fill="none" stroke="#2a8a2a" stroke-width="3" stroke-linejoin="round" points="222,530 328,530"/>
+<polyline fill="none" stroke="#9a9a9a" stroke-width="3" stroke-linejoin="round" points="222,560 328,560"/>
+<text x="550" y="464" text-anchor="end" font-size="12" fill="#111">VCC</text>
+<text x="550" y="494" text-anchor="end" font-size="12" fill="#111">DT</text>
+<text x="550" y="524" text-anchor="end" font-size="12" fill="#111">SCK</text>
+<text x="550" y="554" text-anchor="end" font-size="12" fill="#111">GND</text>
+<polyline fill="none" stroke="#d33" stroke-width="3" stroke-linejoin="round" points="562,460 660,460 660,100"/>
+<circle cx="660" cy="100" r="5" fill="#d33" stroke="#000" stroke-width="1"/>
+<polyline fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round" points="562,550 680,550 680,130"/>
+<circle cx="680" cy="130" r="5" fill="#222" stroke="#000" stroke-width="1"/>
+<polyline fill="none" stroke="#2a8a2a" stroke-width="3" stroke-linejoin="round" points="562,490 700,490 700,260 738,260"/>
+<polyline fill="none" stroke="#9a9a9a" stroke-width="3" stroke-linejoin="round" points="562,520 715,520 715,290 738,290"/>
+<rect x="30" y="596" width="450" height="92" rx="8" fill="#f4f6f8" stroke="#bbb" stroke-width="1.2"/><text x="44" y="618" font-size="13" font-weight="bold">Shared I2C bus (GPIO16 / GPIO15)</text><text x="44" y="640" font-size="12" fill="#333">PN532 reader at 0x24, SHT31 at 0x44</text><text x="44" y="659" font-size="12" fill="#333">Touch controller at 0x38 (already on the board)</text><rect x="500" y="596" width="450" height="92" rx="8" fill="#f4f6f8" stroke="#bbb" stroke-width="1.2"/><text x="514" y="618" font-size="13" font-weight="bold">On the board already (no wiring)</text><text x="514" y="640" font-size="12" fill="#333">Display SPI: CS 10, DC 46, MOSI 11, CLK 12, MISO 13</text><text x="514" y="659" font-size="12" fill="#333">Backlight: GPIO45. Touch: INT 17, RST 18. Power the board over USB-C (5 V).</text><text x="30" y="710" font-size="12">Colors on every bundle: red = power (3V3), black = ground, green = data, white = clock. Wires that cross without a dot are not connected.</text><text x="30" y="728" font-size="12" fill="#a00">SDA and SCL are crossed at the board end on this build (card SDA pad to P4 pin 3, card SCL pad to pin 4).</text><text x="30" y="746" font-size="12" fill="#555">Pad and pin order on the card, the HX711 and the Expand socket are drawn for reading only: go by the real silkscreen and the vendor schematic.</text></svg>
