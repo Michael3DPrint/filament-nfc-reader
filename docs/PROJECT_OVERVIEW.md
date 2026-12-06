@@ -35,6 +35,7 @@ The table lists every document, and `scripts/check.sh` fails if a file under `do
 | `docs/design/05-station-ui.md` | plan for the station UI: AMS and shelf climate on Main, Spool screen with weigh and save, tag linking, assign from a scan, on-screen scale calibration |
 | `docs/design/06-reader-and-verticalbuddy-builds.md` | plan for one repository with two options: the reader without the scale and VerticalBuddy with it, sharing one firmware body; VerticalBuddy moves in; BOM check |
 | `docs/design/07-home-screen.md` | plan for the home screen: AMS slots on top, Scan spool and Config buttons below; the live scale reading moves to the Scale screen |
-| `docs/design/08-pattern-audit-and-fix-plan.md` | audit of repeated code and screen patterns, the slot card redesign and a seven-step fix plan awaiting approval |
+| `docs/design/08-pattern-audit-and-fix-plan.md` | audit of repeated code and screen patterns, the slot card redesign and the seven-step fix plan, built (OI-31) |
+| `docs/design/09-repository-layout.md` | the proposed directory layout: docs, firmware, cad and scripts in one place each, awaiting approval |
 | `docs/OPEN_ITEMS.md` | live status |
 | `docs/TASK_LEDGER.md` | history of finished work |

@@ -10,6 +10,7 @@ This file is the live list of open work. Finished work moves to `docs/TASK_LEDGE
 | OI-29 | One repository, two options: reader without the scale, VerticalBuddy with it; BOM check | feature | Claude, then owner | medium | 06 |
 | OI-30 | Home screen with Scan spool and Config buttons | feature | owner, then Claude | medium | 07 |
 | OI-31 | Pattern audit fixes and the slot card redesign | feature | owner, then Claude | medium | 08 |
+| OI-32 | Repository layout: docs, firmware, cad and scripts each in one place | refactor | owner, then Claude | medium | 09 |
 
 ## OI-07 Confirm the PN532 header order  `[ ]`
 Type: docs. Priority: low. The diagram uses VCC, SDA, SCL, GND, taken from the owner's prototype wiring drawing. On 2026-12-05 the owner reported that the reader worked only after the two I2C data wires were reversed, and the diagram now shows the crossing. Still open: whether the module's labels or the socket's are the swapped ones. Done when the owner has compared both against the silkscreen.
@@ -110,3 +111,6 @@ Built from `docs/design/07-home-screen.md`; `scripts/check.sh` is green. The own
 
 ## OI-31 Pattern audit fixes and the slot card redesign  `[ ]`
 Approved by the owner on 2026-12-05 and built in the order of the plan in `docs/design/08-pattern-audit-and-fix-plan.md`; `scripts/check.sh` is green, which proves only that the config is valid and the host tests pass. Not done: the layout lint (no widget off screen or overlapping), mocks for the Config screen and a refresh of the older Spool and Scale mocks, and the spool, scale and empty-weight bottom buttons still declare their own geometry rather than using `parts/button.yaml` (they match the same row). The owner flashes and checks: card names (two lines, the `AMS data:` line), the Pick slot cards, the Insert screen, every Cancel button position, the Result OK button, and that the slot names appear. The reply shape of Bambuddy's slot-assignments call is unverified (`docs/API.md`, Not verified).
+
+## OI-32 Repository layout  `[ ]`
+Designed in `docs/design/09-repository-layout.md`. Waiting for the owner to approve the layout before any file is moved.
