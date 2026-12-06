@@ -4,13 +4,16 @@ interval:
   - interval: 5s
     then:
       - script.execute: poll_status
+  - interval: 30s
+    then:
+      - script.execute: poll_slots
   - interval: 1s
     then:
       - lambda: |-
           using namespace station;
           // AMS values older than 30 s turn grey; the last values stay on screen.
           if (id(ams_ok_ms) != 0 && millis() - id(ams_ok_ms) > 30000)
-            lv_obj_set_style_text_color(id(hdr_info), lv_color_hex(0x56606B), 0);
+            lv_obj_set_style_text_color(id(hdr_info), lv_color_hex(${c_dim}), 0);
           // Shelf climate from the SHT31, "--" until it has a reading.
           char sh[40];
           if (!std::isnan(id(shelf_t)) && !std::isnan(id(shelf_h)))
@@ -18,18 +21,13 @@ interval:
           else
             snprintf(sh, sizeof(sh), "Shelf  --");
           lv_label_set_text(id(hdr_shelf), sh);
-          // Scale bar.
-          std::string sc;
+          // The live scale reading is on the Scale screen (design 07).
           float g = id(sc_gross);
-          if (!calibrated(id(cal_raw_empty), id(cal_raw_known))) sc = "Scale not calibrated";
-          else if (std::isnan(g)) sc = "Scale --";
-          else sc = "Scale  " + grams(g) + (id(scale_stable) ? "   stable" : "   settling");
-          lv_label_set_text(id(scale_lbl), sc.c_str());
           // Live values on the open screen.
-          if (id(spool_page)->is_showing()) id(show_spool).execute();
-          if (id(empty_page)->is_showing()) id(ew_refresh).execute();
-          if (id(scale_page)->is_showing()) id(show_scale).execute();
-          if (${has_scale} && id(ask_page)->is_showing() && id(ask_action) == 4) {
+          if (station::st().screen == station::Screen::SPOOL) id(show_spool).execute();
+          if (station::st().screen == station::Screen::EMPTY) id(ew_refresh).execute();
+          if (station::st().screen == station::Screen::SCALE) id(show_scale).execute();
+          if (${has_scale} && station::st().screen == station::Screen::ASK && id(ask_action) == station::ASK_LOAD) {
             std::string n = "Scale  " + grams(g);
             lv_label_set_text(id(ask_note), n.c_str());
           }

@@ -72,7 +72,10 @@ globals:
     type: std::string
   - id: pending_summary
     type: std::string
-  - id: ask_action           # 1 link, 2 rewrite (first), 3 rewrite (second), 4 load
+  - id: fetch_id             # Spoolman spool id being fetched for a slot title
+    type: int
+    initial_value: '0'
+  - id: ask_action           # an Ask value from station_core.h
     type: int
     initial_value: '0'
   # Empty weight editor.

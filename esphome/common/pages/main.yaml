@@ -1,5 +1,8 @@
-# Main: AMS and shelf climate, the four AMS slot cards, the scale. Tap a card to assign by scanning.
+# Main (design 07): AMS and shelf climate and the four AMS slot cards on top; Scan spool and Config buttons below.
+# Tap a card to assign by scanning.
 id: main_page
+on_load:
+  - lambda: station::st().screen = station::Screen::MAIN;
 widgets:
   - obj:
       x: 0
@@ -7,15 +10,15 @@ widgets:
       width: 480
       height: 40
       radius: 0
-      bg_color: 0x161B22
+      bg_color: ${c_panel}
       border_width: 0
       clickable: false
       scrollable: false
   - label:
       id: hdr_info
       text: "AMS  --"
-      text_font: montserrat_16
-      text_color: 0x8B949E
+      text_font: ${f_support}
+      text_color: ${c_muted}
       x: 14
       y: 11
   - obj:
@@ -25,324 +28,51 @@ widgets:
       width: 1
       height: 24
       radius: 0
-      bg_color: 0x30363D
+      bg_color: ${c_btn}
       border_width: 0
       clickable: false
       scrollable: false
   - label:
       id: hdr_shelf
       text: "Shelf  --"
-      text_font: montserrat_16
-      text_color: 0xE6EDF3
+      text_font: ${f_support}
+      text_color: ${c_text}
       x: 254
       y: 11
+  - !include {file: ../parts/slot_card.yaml, vars: {n: 1, x: "${card_x1}", y: "${card_y1}", pfx: slot, tap: slot_scan}}
+  - !include {file: ../parts/slot_card.yaml, vars: {n: 2, x: "${card_x2}", y: "${card_y1}", pfx: slot, tap: slot_scan}}
+  - !include {file: ../parts/slot_card.yaml, vars: {n: 3, x: "${card_x1}", y: "${card_y2}", pfx: slot, tap: slot_scan}}
+  - !include {file: ../parts/slot_card.yaml, vars: {n: 4, x: "${card_x2}", y: "${card_y2}", pfx: slot, tap: slot_scan}}
   - button:
-      id: card1
+      id: main_scan_btn
       x: 8
-      y: 46
-      width: 226
-      height: 104
+      y: 256
+      width: 306
+      height: 56
       radius: 14
-      bg_color: 0x161B22
-      border_width: 1
-      border_color: 0x30363D
+      bg_color: ${c_blue}
+      border_width: 0
       shadow_width: 0
-      pad_all: 0
       on_short_click:
-        - lambda: 'id(selected_slot) = 1;'
+        - lambda: 'id(selected_slot) = 0;'
         - lvgl.label.update:
             id: scan_text
-            text: "Assigning to Slot 1"
+            text: "Scan a spool"
         - lvgl.page.show: scan_page
       widgets:
-        - obj:
-            id: slot1_swatch
-            x: 12
-            y: 12
-            width: 40
-            height: 40
-            radius: 20
-            bg_color: 0x30363D
-            border_width: 2
-            border_color: 0x8B949E
-            clickable: false
-            scrollable: false
         - label:
-            text: "SLOT 1"
-            text_font: montserrat_14
-            text_color: 0x8B949E
-            x: 62
-            y: 12
-        - label:
-            id: slot1_pct
-            text: ""
-            text_font: montserrat_24
-            text_color: 0xE6EDF3
-            x: 62
-            y: 26
-        - label:
-            id: slot1_lbl
-            text: "-"
-            text_font: montserrat_20
-            text_color: 0xE6EDF3
-            x: 12
-            y: 60
-        - obj:
-            x: 12
-            y: 88
-            width: 202
-            height: 6
-            radius: 3
-            bg_color: 0x30363D
-            border_width: 0
-            clickable: false
-            scrollable: false
-            widgets:
-              - obj:
-                  id: slot1_fill
-                  x: 0
-                  y: 0
-                  width: 0
-                  height: 6
-                  radius: 3
-                  bg_color: 0x2F81F7
-                  border_width: 0
-                  clickable: false
-                  scrollable: false
+            text: "Scan spool"
+            text_font: ${f_main}
+            text_color: ${c_white}
+            align: CENTER
   - button:
-      id: card2
-      x: 246
-      y: 46
-      width: 226
-      height: 104
+      id: main_cfg_btn
+      x: 322
+      y: 256
+      width: 150
+      height: 56
       radius: 14
-      bg_color: 0x161B22
-      border_width: 1
-      border_color: 0x30363D
-      shadow_width: 0
-      pad_all: 0
-      on_short_click:
-        - lambda: 'id(selected_slot) = 2;'
-        - lvgl.label.update:
-            id: scan_text
-            text: "Assigning to Slot 2"
-        - lvgl.page.show: scan_page
-      widgets:
-        - obj:
-            id: slot2_swatch
-            x: 12
-            y: 12
-            width: 40
-            height: 40
-            radius: 20
-            bg_color: 0x30363D
-            border_width: 2
-            border_color: 0x8B949E
-            clickable: false
-            scrollable: false
-        - label:
-            text: "SLOT 2"
-            text_font: montserrat_14
-            text_color: 0x8B949E
-            x: 62
-            y: 12
-        - label:
-            id: slot2_pct
-            text: ""
-            text_font: montserrat_24
-            text_color: 0xE6EDF3
-            x: 62
-            y: 26
-        - label:
-            id: slot2_lbl
-            text: "-"
-            text_font: montserrat_20
-            text_color: 0xE6EDF3
-            x: 12
-            y: 60
-        - obj:
-            x: 12
-            y: 88
-            width: 202
-            height: 6
-            radius: 3
-            bg_color: 0x30363D
-            border_width: 0
-            clickable: false
-            scrollable: false
-            widgets:
-              - obj:
-                  id: slot2_fill
-                  x: 0
-                  y: 0
-                  width: 0
-                  height: 6
-                  radius: 3
-                  bg_color: 0x2F81F7
-                  border_width: 0
-                  clickable: false
-                  scrollable: false
-  - button:
-      id: card3
-      x: 8
-      y: 156
-      width: 226
-      height: 104
-      radius: 14
-      bg_color: 0x161B22
-      border_width: 1
-      border_color: 0x30363D
-      shadow_width: 0
-      pad_all: 0
-      on_short_click:
-        - lambda: 'id(selected_slot) = 3;'
-        - lvgl.label.update:
-            id: scan_text
-            text: "Assigning to Slot 3"
-        - lvgl.page.show: scan_page
-      widgets:
-        - obj:
-            id: slot3_swatch
-            x: 12
-            y: 12
-            width: 40
-            height: 40
-            radius: 20
-            bg_color: 0x30363D
-            border_width: 2
-            border_color: 0x8B949E
-            clickable: false
-            scrollable: false
-        - label:
-            text: "SLOT 3"
-            text_font: montserrat_14
-            text_color: 0x8B949E
-            x: 62
-            y: 12
-        - label:
-            id: slot3_pct
-            text: ""
-            text_font: montserrat_24
-            text_color: 0xE6EDF3
-            x: 62
-            y: 26
-        - label:
-            id: slot3_lbl
-            text: "-"
-            text_font: montserrat_20
-            text_color: 0xE6EDF3
-            x: 12
-            y: 60
-        - obj:
-            x: 12
-            y: 88
-            width: 202
-            height: 6
-            radius: 3
-            bg_color: 0x30363D
-            border_width: 0
-            clickable: false
-            scrollable: false
-            widgets:
-              - obj:
-                  id: slot3_fill
-                  x: 0
-                  y: 0
-                  width: 0
-                  height: 6
-                  radius: 3
-                  bg_color: 0x2F81F7
-                  border_width: 0
-                  clickable: false
-                  scrollable: false
-  - button:
-      id: card4
-      x: 246
-      y: 156
-      width: 226
-      height: 104
-      radius: 14
-      bg_color: 0x161B22
-      border_width: 1
-      border_color: 0x30363D
-      shadow_width: 0
-      pad_all: 0
-      on_short_click:
-        - lambda: 'id(selected_slot) = 4;'
-        - lvgl.label.update:
-            id: scan_text
-            text: "Assigning to Slot 4"
-        - lvgl.page.show: scan_page
-      widgets:
-        - obj:
-            id: slot4_swatch
-            x: 12
-            y: 12
-            width: 40
-            height: 40
-            radius: 20
-            bg_color: 0x30363D
-            border_width: 2
-            border_color: 0x8B949E
-            clickable: false
-            scrollable: false
-        - label:
-            text: "SLOT 4"
-            text_font: montserrat_14
-            text_color: 0x8B949E
-            x: 62
-            y: 12
-        - label:
-            id: slot4_pct
-            text: ""
-            text_font: montserrat_24
-            text_color: 0xE6EDF3
-            x: 62
-            y: 26
-        - label:
-            id: slot4_lbl
-            text: "-"
-            text_font: montserrat_20
-            text_color: 0xE6EDF3
-            x: 12
-            y: 60
-        - obj:
-            x: 12
-            y: 88
-            width: 202
-            height: 6
-            radius: 3
-            bg_color: 0x30363D
-            border_width: 0
-            clickable: false
-            scrollable: false
-            widgets:
-              - obj:
-                  id: slot4_fill
-                  x: 0
-                  y: 0
-                  width: 0
-                  height: 6
-                  radius: 3
-                  bg_color: 0x2F81F7
-                  border_width: 0
-                  clickable: false
-                  scrollable: false
-  - label:
-      id: scale_lbl
-      text: "Scale --"
-      text_font: montserrat_20
-      text_color: 0xE6EDF3
-      x: 14
-      y: 280
-  - button:
-      id: main_scale_btn
-      x: 340
-      y: 268
-      width: 132
-      height: 46
-      radius: 14
-      bg_color: 0x30363D
+      bg_color: ${c_btn}
       border_width: 0
       shadow_width: 0
       on_short_click:
@@ -351,7 +81,7 @@ widgets:
         - lvgl.page.show: scale_page
       widgets:
         - label:
-            text: "Scale"
-            text_font: montserrat_20
-            text_color: 0xFFFFFF
+            text: "Config"
+            text_font: ${f_main}
+            text_color: ${c_white}
             align: CENTER

@@ -9,6 +9,7 @@ substitutions:
   bambuddy_url: http://YOUR-BAMBUDDY-HOST:8000   # CHANGE ME: address of your Bambuddy server
   spoolman_url: http://YOUR-SPOOLMAN-HOST:7912   # CHANGE ME: address of your Spoolman server
   printer_id: "1"                                # CHANGE ME: your printer's id in Bambuddy
+  bambuddy_key: !secret bambuddy_api_key       # one place for the Bambuddy key, used by every request
   # Spools live in Spoolman (via Bambuddy's Spoolman integration), so assign through its slot endpoint.
   # To use Bambuddy's built-in inventory instead, switch to:
   #   assign_path: /api/v1/inventory/assignments

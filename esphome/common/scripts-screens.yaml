@@ -17,6 +17,67 @@ script:
     then:
       - lambda: 'id(selected_slot) = 0;'
       - lvgl.page.show: main_page
+  # The one place the two builds differ on screen (design 06, 07, 08). With has_scale "false" (the reader) the
+  # scale and shelf widgets are hidden and the others take their space. Runs once at boot.
+  - id: apply_build
+    then:
+      - lambda: |-
+          using namespace station;
+          if (!${has_scale}) {
+            lv_obj_t *gone[] = {id(hdr_div), id(hdr_shelf), id(main_cfg_btn), id(sp_gross),
+                                id(sp_zero), id(sp_save), id(sp_block), id(ew_tab_new), id(ew_tab_type)};
+            for (lv_obj_t *o : gone) set_hidden(o, true);
+            // Home screen (design 07): no Config on the reader, so Scan spool takes the full width.
+            lv_obj_set_width(id(main_scan_btn), 464);
+            // Spool screen: remaining weight large, then label weight, then the empty spool line.
+            lv_obj_set_y(id(sp_net), 88);
+            lv_obj_set_y(id(sp_now), 122);
+            lv_obj_set_y(lv_obj_get_parent(id(sp_empty_lbl)), 146);
+            lv_obj_set_pos(id(sp_write), 8, 256);
+            lv_obj_set_width(id(sp_write), 226);
+            lv_obj_set_pos(id(sp_assign), 246, 256);
+            lv_obj_set_width(id(sp_assign), 226);
+            // Empty weight editor: Type it only, moved up into the tab row.
+            lv_obj_set_y(id(ew_type), 44);
+          }
+  - id: write_cancel
+    then:
+      - lambda: |-
+          station::st().wjob.cancel();
+          id(pn532_r)->read_mode();
+      - script.execute: go_main
+  - id: result_ok
+    then:
+      - lambda: 'id(selected_slot) = 0;'
+      - lvgl.page.show: main_page
+      - script.execute: poll_status
+      - script.execute: poll_slots
+  # The two buttons of the question screen; what they do depends on the question (an Ask value).
+  - id: ask_left
+    then:
+      - lambda: |-
+          switch (id(ask_action)) {
+            case station::ASK_LINK: id(start_write).execute(); break;                       // Write
+            case station::ASK_REWRITE_SECOND: id(start_write).execute(); break;             // Rewrite
+            case station::ASK_LOAD: id(selected_slot) = 0; id(open_spool).execute(); break; // Cancel load
+            default: id(open_spool).execute(); break;                                        // Cancel rewrite
+          }
+  - id: ask_right
+    then:
+      - lambda: |-
+          switch (id(ask_action)) {
+            case station::ASK_LINK: id(link_go).execute(); break;   // Cancel link
+            case station::ASK_REWRITE_FIRST:                        // Continue to the second confirmation
+              id(ask).execute(station::ASK_REWRITE_SECOND, "", "The tag is erased before it is written.\nIf the write fails, it is left blank.\n\n"
+                              "The spool stays linked; only the data on the tag changes.",
+                              "Rewrite", ${c_red}, "Cancel", ${c_btn});
+              break;
+            case station::ASK_LOAD:                                 // Loaded
+              id(found_spool_id) = station::st().cur.id;
+              id(assign).execute();
+              break;
+            default: id(open_spool).execute(); break;               // Cancel rewrite
+          }
   # Two-button question. The buttons swap sides between steps, so a double tap cannot pass two steps.
   - id: ask
     parameters:
@@ -65,7 +126,8 @@ script:
           std::string now = "Spoolman now " + grams(s.remaining);
           lv_label_set_text(id(sp_now), now.c_str());
           std::string why = save_block_reason(cal, st, g, e);
-          lv_label_set_text(id(sp_block), why.c_str());
+          std::string nxt = next_step(why);
+          lv_label_set_text(id(sp_block), nxt.c_str());
           if (!${has_scale}) {
             // Reader (design 06, US-15): what Spoolman says is left, no gross or net.
             std::string left = grams(s.remaining) + " left";
@@ -74,21 +136,37 @@ script:
             lv_label_set_text(id(sp_now), of.c_str());
           }
           set_hidden(id(sp_setempty), !((cal || !${has_scale}) && std::isnan(e)));
-          set_enabled(id(sp_save), why.empty(), 0x238636);
+          set_enabled(id(sp_save), why.empty(), ${c_green});
           set_hidden(id(sp_write), s.tag.empty());
   - id: open_spool
     then:
       - script.execute: show_spool
       - lvgl.page.show: spool_page
+  # A tap on a slot card. Main scans for the spool to put there; Pick slot goes on to the Insert screen.
+  - id: slot_scan
+    parameters:
+      slot: int
+    then:
+      - lambda: 'id(selected_slot) = slot;'
+      - lvgl.label.update:
+          id: scan_text
+          text: !lambda 'return "Assigning to Slot " + std::to_string(slot);'
+      - lvgl.page.show: scan_page
+  - id: slot_load
+    parameters:
+      slot: int
+    then:
+      - lambda: 'id(selected_slot) = slot;'
+      - script.execute: ask_load
   - id: ask_load
     then:
       - lambda: |-
           std::string n = std::to_string(id(selected_slot));
-          std::string t = "Spool #" + std::to_string(station::st().cur.id) + "  ->  AMS slot " + n;
-          std::string b = ${has_scale}
-              ? station::st().cur.name + "\n\nTake the spool off the scale, load it into slot " + n + ",\nthen tap Loaded."
-              : station::st().cur.name + "\n\nLoad the spool into slot " + n + ",\nthen tap Loaded.";
-          id(ask).execute(4, t, b, "Cancel", 0x30363D, "Loaded", 0x238636);
+          std::string t = "Insert into AMS slot " + n;
+          std::string b = "Spool #" + std::to_string(station::st().cur.id) + "  " + station::st().cur.name + "\n\n" +
+              (${has_scale} ? "Take the spool off the scale and insert it into slot " : "Insert the spool into slot ") + n +
+              ".\nThen tap Loaded into AMS. Nothing is sent until you do.";
+          id(ask).execute(station::ASK_LOAD, t, b, "Cancel", ${c_btn}, "Loaded into AMS", ${c_green});
   # ----- Scale screen -----
   - id: show_scale
     then:
@@ -104,5 +182,5 @@ script:
           lv_label_set_text(id(sc_info), info);
           if (id(cal_step) == 1)
             lv_label_set_text(id(sc_hint), "Now put the ${scale_known_g} g weight on and tap Known.");
-          set_enabled(id(sc_known), id(cal_step) == 1, 0x2F81F7);
-          set_enabled(id(sc_zero), cal, 0x30363D);
+          set_enabled(id(sc_known), id(cal_step) == 1, ${c_blue});
+          set_enabled(id(sc_zero), cal, ${c_btn});

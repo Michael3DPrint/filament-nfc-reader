@@ -12,6 +12,30 @@ substitutions:
   scale_raw_known: "0"
   assign_path: /api/v1/spoolman/inventory/slot-assignments
   assign_id_field: spoolman_spool_id
+  # Look (design 08): one palette and four font roles. Change a color or size here and every screen follows.
+  # Slot cards: columns and rows, shared by Main and Pick slot.
+  card_x1: "8"
+  card_x2: "246"
+  card_y1: "46"
+  card_y2: "150"
+  c_ring1: "0x2563B0"      # scan and write rings, inner
+  c_ring2: "0x1B3F73"      # outer
+  c_warn: "0xF0B429"       # attention text
+  c_bg: "0x0D1117"         # screen background
+  c_dim: "0x56606B"        # stale or unknown value
+  c_btn: "0x30363D"        # button grey
+  c_text: "0xE6EDF3"       # main text
+  c_white: "0xFFFFFF"      # text on a colored button
+  c_muted: "0x8B949E"      # support and caption text
+  c_blue: "0x2F81F7"       # selection and links
+  c_panel: "0x161B22"      # header bars and cards
+  c_green: "0x238636"      # go
+  c_red: "0xB62324"        # destructive
+  c_amber: "0x9E6A03"      # attention
+  f_value: montserrat_24   # a number or value that is the point of the screen
+  f_main: montserrat_20    # main line of a row or card
+  f_support: montserrat_16 # support text and buttons
+  f_caption: montserrat_14 # captions
 
 packages:
   core: !include core.yaml

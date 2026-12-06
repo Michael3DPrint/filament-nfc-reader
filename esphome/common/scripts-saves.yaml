@@ -4,11 +4,12 @@ script:
   # ----- Save weight (Bambuddy works out remaining = gross - empty spool weight) -----
   - id: save_weight
     then:
+      - lambda: 'ESP_LOGI("weight", "Save weight: spool %d, %d g gross", station::st().cur.id, (int) lroundf(id(cached_weight)));'
       - http_request.send:
           method: PATCH
           url: !lambda 'return "${bambuddy_url}/api/v1/spoolman/inventory/spools/" + std::to_string(station::st().cur.id) + "/weight";'
           request_headers:
-            X-API-Key: !secret bambuddy_api_key
+            X-API-Key: ${bambuddy_key}
             Content-Type: application/json
           body: !lambda 'return station::body_weight(id(cached_weight));'
           capture_response: true
@@ -18,11 +19,12 @@ script:
               - lambda: |-
                   using namespace station;
                   int code = response->status_code;
-                  if (code < 200 || code >= 300) {
+                  if (!http_ok(code)) {
                     ESP_LOGW("weight", "HTTP %d: %s", code, body.c_str());
-                    id(show_result).execute(("Save failed: HTTP " + std::to_string(code)).c_str());
+                    id(show_result).execute(fail_text("Save failed", code).c_str());
                     return;
                   }
+                  ESP_LOGI("weight", "Bambuddy answered HTTP %d: %s", code, body.c_str());
                   float g = id(cached_weight);
                   station::st().cur.remaining = lroundf(g) - empty_weight(station::st().cur);
                   id(cached_weight_spool) = station::st().cur.id;
@@ -46,10 +48,11 @@ script:
           on_response:
             then:
               - lambda: |-
+                  using namespace station;
                   int code = response->status_code;
-                  if (code < 200 || code >= 300) {
+                  if (!http_ok(code)) {
                     ESP_LOGW("empty", "HTTP %d: %s", code, body.c_str());
-                    id(show_result).execute(("Empty weight not saved: HTTP " + std::to_string(code)).c_str());
+                    id(show_result).execute(fail_text("Empty weight not saved", code).c_str());
                     return;
                   }
                   station::st().cur.spool_weight = id(ew_value);
@@ -78,10 +81,11 @@ script:
           on_response:
             then:
               - lambda: |-
+                  using namespace station;
                   int code = response->status_code;
-                  if (code < 200 || code >= 300) {
+                  if (!http_ok(code)) {
                     ESP_LOGW("vendor", "HTTP %d: %s", code, body.c_str());
-                    id(show_result).execute(("Empty weight saved; brand default not saved: HTTP " + std::to_string(code)).c_str());
+                    id(show_result).execute(fail_text("Empty weight saved; brand default not saved", code).c_str());
                     return;
                   }
                   station::st().cur.vendor_weight = id(ew_value);
@@ -97,7 +101,7 @@ script:
       - http_request.get:
           url: ${bambuddy_url}/api/v1/inventory/catalog
           request_headers:
-            X-API-Key: !secret bambuddy_api_key
+            X-API-Key: ${bambuddy_key}
           capture_response: true
           max_response_buffer_size: 16384
           on_response:
@@ -105,8 +109,8 @@ script:
               - lambda: |-
                   using namespace station;
                   station::st().hints.clear();
-                  if (response->status_code == 200) {
-                    std::string wrapped = "{\"a\":" + body + "}";
+                  if (http_ok(response->status_code)) {
+                    std::string wrapped = wrap_array(body);
                     json::parse_json(wrapped, [&](JsonObject root) -> bool {
                       station::st().hints = catalog_hints(root["a"].as<JsonArray>(), station::st().cur.vendor, 3);
                       return true;
@@ -117,7 +121,7 @@ script:
                   lv_obj_clean(id(ew_hints));
                   for (size_t i = 0; i < station::st().hints.size(); i++) {
                     std::string t = station::st().hints[i].name + "  " + std::to_string(station::st().hints[i].weight) + " g";
-                    add_button(id(ew_hints), t, 0, (int) i * 44, 228, 40, 0x30363D, &lv_font_montserrat_14, G_HINT, (int) i);
+                    add_button(id(ew_hints), t, 0, (int) i * 44, 228, 40, ${c_btn}, &lv_font_montserrat_14, G_HINT, (int) i);
                   }
                   lv_label_set_text(id(ew_hint_title), station::st().hints.empty() ? "No catalog entry for this brand" : "Bambuddy catalog");
           on_error:

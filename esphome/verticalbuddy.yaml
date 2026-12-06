@@ -10,6 +10,7 @@ substitutions:
   bambuddy_url: http://YOUR-BAMBUDDY-HOST:8000   # CHANGE ME: address of your Bambuddy server
   spoolman_url: http://YOUR-SPOOLMAN-HOST:7912   # CHANGE ME: address of your Spoolman server
   printer_id: "1"                                # CHANGE ME: your printer's id in Bambuddy
+  bambuddy_key: !secret bambuddy_api_key       # one place for the Bambuddy key, used by every request
   # Spool scale. Calibrate it on the Scale screen; the result is kept in flash.
   scale_known_g: "1000"                          # CHANGE ME: grams of the known weight you calibrate with
   # First-boot calibration only. Equal values mean "not calibrated". Copy readings here to survive a flash erase.

@@ -240,6 +240,38 @@ inline const char *save_block_reason(bool cal, bool stable, float gross, float e
   return "";
 }
 
+// The line under the Spool screen's weight rows: what to do next, from the reason Save is blocked (design 07).
+// The screen on show, set by each page's on_load. Code asks this one value instead of asking each page.
+enum class Screen { NONE, MAIN, SCAN, CONFIRM, ASK, RESULT, SPOOL, PICK, LINK, WRITE, EMPTY, SCALE };
+// What the two-button question screen is asking (the `ask_action` value).
+enum Ask { ASK_NONE = 0, ASK_LINK = 1, ASK_REWRITE_FIRST = 2, ASK_REWRITE_SECOND = 3, ASK_LOAD = 4 };
+
+// One rule for "the server accepted it": any 2xx. One wording for "it did not".
+inline bool http_ok(int code) { return code >= 200 && code < 300; }
+inline std::string fail_text(const std::string &action, int code) {
+  return action + ": HTTP " + std::to_string(code);
+}
+
+// Wraps a JSON array reply in an object so the parser can take it. Reserves once:
+// copying a ~65 KB Spoolman reply with operator+ made three copies and ran out of memory.
+inline std::string wrap_array(const std::string &body) {
+  std::string wrapped;
+  wrapped.reserve(body.size() + 8);
+  wrapped += "{\"a\":";
+  wrapped += body;
+  wrapped += "}";
+  return wrapped;
+}
+
+inline std::string next_step(const std::string &why) {
+  if (why.empty()) return "Next: tap Save weight";
+  if (why == "Calibrate the scale first") return "Next: tap Back, then Config, and calibrate the scale";
+  if (why == "No empty spool weight") return "Next: tap Set empty weight";
+  if (why == "Settling") return "Next: wait until the reading is stable";
+  if (why.rfind("Lighter than the empty spool", 0) == 0) return "Next: take the spool off, tap Zero, then put it back";
+  return "Next: " + why;
+}
+
 // ---------- Spools (Spoolman records) ----------
 
 struct Spool {
@@ -273,6 +305,40 @@ template<typename J> Spool spool_from_json(J sp) {
   s.initial = num_or_nan(sp["initial_weight"]);
   s.fil_weight = num_or_nan(fil["weight"]);
   return s;
+}
+
+// ---- AMS slot names (design 08) ----
+// The title for a slot: the Spoolman vendor and filament name, without repeating the vendor.
+inline std::string full_name(const Spool &s) {
+  if (s.vendor.empty() && s.name.empty()) return s.id > 0 ? "Spool #" + std::to_string(s.id) : "";
+  if (s.vendor.empty()) return s.name;
+  if (s.name.empty()) return s.vendor;
+  if (s.name.compare(0, s.vendor.size(), s.vendor) == 0) return s.name;
+  return s.vendor + " " + s.name;
+}
+
+// The small grey line under the title: what the printer's AMS reports for the slot.
+inline std::string ams_data_text(const std::string &type, const std::string &sub) {
+  if (!type.empty() && !sub.empty()) return "AMS data: " + type + ", " + sub;
+  if (!type.empty()) return "AMS data: " + type;
+  if (!sub.empty()) return "AMS data: " + sub;
+  return "AMS data: none";
+}
+
+// Bambuddy's list of slot assignments (GET .../spoolman/inventory/slot-assignments/all) to the
+// Spoolman spool id in each of the four trays of AMS unit 0. 0 means nothing assigned.
+// The field names come from a Bambuddy issue sample and are read defensively; see docs/API.md.
+template<typename A> void slot_spool_ids(A arr, int printer_id, int out[4]) {
+  for (int i = 0; i < 4; i++) out[i] = 0;
+  for (auto a : arr) {
+    int pid = a["printer_id"] | printer_id;
+    if (pid != printer_id) continue;
+    int ams = a["ams_id"] | -1;
+    int tray = a["tray_id"] | -1;
+    if (ams != 0 || tray < 0 || tray > 3) continue;
+    int sid = a["spoolman_spool_id"] | (a["spool_id"] | 0);
+    if (sid > 0) out[tray] = sid;
+  }
 }
 
 // Decision 3: spool, then filament, then vendor. NAN when none is stored (Save is blocked).

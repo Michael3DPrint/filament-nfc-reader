@@ -12,10 +12,10 @@ esphome:
           // Buttons made at run time, and what a tap on each does.
           const char *pad[12] = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "Del", "0", "Clear"};
           for (int i = 0; i < 12; i++)
-            add_button(id(ew_pad), pad[i], (i % 3) * 78, (i / 3) * 58, 72, 52, 0x30363D, &lv_font_montserrat_24, G_PAD, i);
+            add_button(id(ew_pad), pad[i], (i % 3) * 78, (i / 3) * 58, 72, 52, ${c_btn}, &lv_font_montserrat_24, G_PAD, i);
           const char *chips[4] = {"500 g", "750 g", "1,000 g", "2,000 g"};
           for (int i = 0; i < 4; i++)
-            add_button(id(ew_chips), chips[i], i * 116, 0, 108, 40, 0x30363D, &lv_font_montserrat_16, G_LABEL, i);
+            add_button(id(ew_chips), chips[i], i * 116, 0, 108, 40, ${c_btn}, &lv_font_montserrat_16, G_LABEL, i);
           handler(G_LINK) = [](int i) {
             if (i < 0 || i >= (int) station::st().link_spools.size()) return;
             id(link_index) = i;
@@ -40,31 +40,7 @@ esphome:
             id(typed) = std::to_string(station::st().hints[i].weight);
             id(ew_refresh).execute();
           };
-          // Reader without a scale (design 06, US-15 to US-19): hide the scale and shelf widgets and use their space.
-          if (!${has_scale}) {
-            lv_obj_t *gone[] = {id(hdr_div), id(hdr_shelf), id(scale_lbl), id(main_scale_btn), id(sp_gross),
-                                id(sp_zero), id(sp_save), id(sp_block), id(ew_tab_new), id(ew_tab_type)};
-            for (lv_obj_t *o : gone) set_hidden(o, true);
-            lv_obj_t *card[4] = {id(card1), id(card2), id(card3), id(card4)};
-            lv_obj_t *lbl[4] = {id(slot1_lbl), id(slot2_lbl), id(slot3_lbl), id(slot4_lbl)};
-            lv_obj_t *fill[4] = {id(slot1_fill), id(slot2_fill), id(slot3_fill), id(slot4_fill)};
-            for (int i = 0; i < 4; i++) {
-              lv_obj_set_y(card[i], i < 2 ? 48 : 184);
-              lv_obj_set_height(card[i], 128);
-              lv_obj_set_y(lbl[i], 72);
-              lv_obj_set_y(lv_obj_get_parent(fill[i]), 106);
-            }
-            // Spool screen: remaining weight large, then label weight, then the empty spool line.
-            lv_obj_set_y(id(sp_net), 88);
-            lv_obj_set_y(id(sp_now), 122);
-            lv_obj_set_y(lv_obj_get_parent(id(sp_empty_lbl)), 146);
-            lv_obj_set_pos(id(sp_write), 8, 256);
-            lv_obj_set_width(id(sp_write), 226);
-            lv_obj_set_pos(id(sp_assign), 246, 256);
-            lv_obj_set_width(id(sp_assign), 226);
-            // Empty weight editor: Type it only, moved up into the tab row.
-            lv_obj_set_y(id(ew_type), 44);
-          }
+          id(apply_build).execute();
 
 esp32:
   variant: esp32s3

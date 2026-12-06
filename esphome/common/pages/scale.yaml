@@ -1,44 +1,30 @@
 # Scale: zero and two-point calibration, stored in flash (US-4).
 id: scale_page
+on_load:
+  - lambda: |-
+      station::st().screen = station::Screen::SCALE;
+      id(cal_step) = 0;
 widgets:
-  - button:
-      x: 0
-      y: 0
-      width: 480
-      height: 40
-      radius: 0
-      bg_color: 0x161B22
-      border_width: 0
-      shadow_width: 0
-      on_short_click:
-        - lambda: 'id(cal_step) = 0;'
-        - lvgl.page.show: main_page
-      widgets:
-        - label:
-            text: "<   Scale"
-            text_font: montserrat_16
-            text_color: 0xE6EDF3
-            x: 6
-            y: 2
+  - !include {file: ../parts/header.yaml, vars: {back: go_main, title_id: sc_hdr, title: "Scale"}}
   - label:
       id: sc_big
       text: "--"
-      text_font: montserrat_24
-      text_color: 0xE6EDF3
+      text_font: ${f_value}
+      text_color: ${c_text}
       x: 16
       y: 60
   - label:
       id: sc_info
       text: ""
-      text_font: montserrat_14
-      text_color: 0x8B949E
+      text_font: ${f_caption}
+      text_color: ${c_muted}
       x: 16
       y: 98
   - label:
       id: sc_hint
       text: "Zero: nothing on the scale, tap Zero.\nCalibrate: nothing on the scale, tap Empty;\nthen put the known weight on and tap Known."
-      text_font: montserrat_16
-      text_color: 0xE6EDF3
+      text_font: ${f_support}
+      text_color: ${c_text}
       x: 16
       y: 130
       width: 448
@@ -49,7 +35,7 @@ widgets:
       width: 148
       height: 52
       radius: 14
-      bg_color: 0x30363D
+      bg_color: ${c_btn}
       border_width: 0
       shadow_width: 0
       on_short_click:
@@ -60,8 +46,8 @@ widgets:
       widgets:
         - label:
             text: "Zero"
-            text_font: montserrat_20
-            text_color: 0xFFFFFF
+            text_font: ${f_main}
+            text_color: ${c_white}
             align: CENTER
   - button:
       x: 166
@@ -69,7 +55,7 @@ widgets:
       width: 148
       height: 52
       radius: 14
-      bg_color: 0x30363D
+      bg_color: ${c_btn}
       border_width: 0
       shadow_width: 0
       on_short_click:
@@ -83,8 +69,8 @@ widgets:
       widgets:
         - label:
             text: "Empty"
-            text_font: montserrat_20
-            text_color: 0xFFFFFF
+            text_font: ${f_main}
+            text_color: ${c_white}
             align: CENTER
   - button:
       id: sc_known
@@ -93,7 +79,7 @@ widgets:
       width: 148
       height: 52
       radius: 14
-      bg_color: 0x30363D
+      bg_color: ${c_btn}
       border_width: 0
       shadow_width: 0
       on_short_click:
@@ -113,6 +99,6 @@ widgets:
       widgets:
         - label:
             text: "Known"
-            text_font: montserrat_20
-            text_color: 0xFFFFFF
+            text_font: ${f_main}
+            text_color: ${c_white}
             align: CENTER

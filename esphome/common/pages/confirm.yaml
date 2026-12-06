@@ -1,5 +1,7 @@
 # Confirm the assignment (Main screen flow, unchanged).
 id: confirm_page
+on_load:
+  - lambda: station::st().screen = station::Screen::CONFIRM;
 widgets:
   - obj:
       id: confirm_swatch
@@ -8,51 +10,18 @@ widgets:
       width: 64
       height: 64
       radius: 32
-      bg_color: 0x30363D
+      bg_color: ${c_btn}
       border_width: 3
-      border_color: 0x8B949E
+      border_color: ${c_muted}
       clickable: false
       scrollable: false
   - label:
       id: confirm_text
       text: ""
-      text_font: montserrat_24
-      text_color: 0xE6EDF3
+      text_font: ${f_value}
+      text_color: ${c_text}
       text_align: CENTER
       align: CENTER
       y: 18
-  - button:
-      x: 36
-      y: 232
-      width: 196
-      height: 64
-      radius: 14
-      bg_color: 0x238636
-      border_width: 0
-      shadow_width: 0
-      on_short_click:
-        - script.execute: assign
-      widgets:
-        - label:
-            text: "Confirm"
-            text_font: montserrat_24
-            text_color: 0xFFFFFF
-            align: CENTER
-  - button:
-      x: 248
-      y: 232
-      width: 196
-      height: 64
-      radius: 14
-      bg_color: 0x30363D
-      border_width: 0
-      shadow_width: 0
-      on_short_click:
-        - lambda: 'id(selected_slot) = 0;'
-        - lvgl.page.show: main_page
-      widgets:
-        - label:
-            text: "Cancel"
-            text_font: montserrat_24
-            text_color: 0xFFFFFF
-            align: CENTER
+  - !include {file: ../parts/button.yaml, vars: {btn_id: confirm_ok, lbl_id: confirm_ok_l, x: 8, w: 224, text: "Confirm", color: "${c_green}", script: ask_load}}
+  - !include {file: ../parts/button.yaml, vars: {btn_id: confirm_cancel, lbl_id: confirm_cancel_l, x: 248, w: 224, text: "Cancel", color: "${c_btn}", script: go_main}}

@@ -6,7 +6,7 @@ lvgl:
     - tft
   touchscreens:
     - touch
-  bg_color: 0x0D1117
+  bg_color: ${c_bg}
   pages:
     # Main: AMS and shelf climate, the four AMS slot cards, the scale. Tap a card to assign by scanning.
     - !include pages/main.yaml
