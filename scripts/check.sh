@@ -12,14 +12,14 @@ echo "== every relative Markdown link and image resolves"
 python3 -I scripts/check_links.py
 
 echo "== guides name keys, not line numbers"
-if grep -nEi '\blines? [0-9]' README.md cad/reader-case/README.md hardware/verticalbuddy/README.md docs/*.md; then
+if grep -nEi '\blines? [0-9]' README.md docs/*.md docs/guides/*.md docs/builds/*.md docs/reference/*.md; then
   echo "FAIL: cite a key or a search string instead of a line number (line numbers go stale)"; exit 1
 fi
 
-echo "== every API path in the firmware is in docs/API.md"
+echo "== every API path in the firmware is in docs/reference/API.md"
 missing=0
 for path in $(find esphome -name '*.yaml' ! -name secrets.yaml -exec cat {} + | grep -o '/api/v1/[A-Za-z0-9_/-]*' | sed 's:/*$::' | sort -u); do
-  if ! grep -qF -- "$path" docs/API.md; then echo "FAIL: $path is used by the firmware but not in docs/API.md"; missing=1; fi
+  if ! grep -qF -- "$path" docs/reference/API.md; then echo "FAIL: $path is used by the firmware but not in docs/reference/API.md"; missing=1; fi
 done
 [ "$missing" = 0 ] || exit 1
 
@@ -33,15 +33,15 @@ testbin=$(mktemp)
 "$testbin"
 rm -f "$testbin"
 
-echo "== every result message is in docs/USING.md and every CHANGE ME key in a guide"
+echo "== every result message is in docs/guides/USING.md and every CHANGE ME key in a guide"
 python3 -I - <<'PY'
 import re, sys
 units = open("firmware/filament-selector.yaml").read() + open("firmware/verticalbuddy.yaml").read()
 yaml = units
 import glob
 code = units + "".join(open(f).read() for f in sorted(glob.glob("firmware/common/**/*.yaml", recursive=True))) + open("firmware/station_core.h").read()
-readme = open("docs/USING.md").read()
-guides = open("docs/SETUP.md").read() + open("hardware/verticalbuddy/README.md").read()
+readme = open("docs/guides/USING.md").read()
+guides = open("docs/guides/SETUP.md").read() + open("docs/builds/verticalbuddy.md").read()
 problems = []
 starts = ("Lookup failed", "Assign failed", "Assigned to", "Unknown tag", "Weight saved", "Save failed",
           "Empty weight not saved", "Empty weight saved; brand default not saved", "Tag data not loaded",
@@ -52,12 +52,12 @@ pattern = r'"((?:' + "|".join(re.escape(s) for s in starts) + r')[^"]*)"'
 for m in sorted(set(re.findall(pattern, code))):
     msg = m.split("\\n")[0].rstrip(" :")
     if msg and msg not in readme:
-        problems.append(f"message '{msg}' is shown by the firmware but missing from the message table in docs/USING.md")
+        problems.append(f"message '{msg}' is shown by the firmware but missing from the message table in docs/guides/USING.md")
 for line in yaml.splitlines():
     if "CHANGE ME" in line:
         key = re.match(r"\s*([A-Za-z_]+):", line)
         if key and f"`{key.group(1)}`" not in guides:
-            problems.append(f"CHANGE ME key '{key.group(1)}' is missing from docs/SETUP.md and the VerticalBuddy guide")
+            problems.append(f"CHANGE ME key '{key.group(1)}' is missing from docs/guides/SETUP.md and the VerticalBuddy guide")
 if problems:
     print("\n".join("FAIL: " + p for p in problems)); sys.exit(1)
 PY

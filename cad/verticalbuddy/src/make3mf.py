@@ -6,7 +6,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)   # 
 TPL=os.path.join(ROOT,'template'); STL=os.path.join(ROOT,'stl'); OUT=os.path.join(ROOT,'3mf','VerticalBuddy.3mf'); ATT=os.path.join(ROOT,'attach')
 # Documents shown in Bambu Studio's Project tab (Auxiliaries folders)
 AUX=[('Bill of Materials','BOM.pdf'),('Assembly Guide','Assembly.pdf'),('Others','Wiring.pdf')]
-DOCS=os.environ.get('BV_DOCS',os.path.join(ROOT,'..','..','hardware','verticalbuddy','docs'))
+DOCS=os.environ.get('BV_DOCS',os.path.join(ROOT,'..','..','docs'))
 RENDERS=['assembled.png','assembled_screen.png']   # cad/verticalbuddy/render/, lifelike renders of the finished build
 PICTURES=['s1_base.png','s2_boards.png','s3_cell.png','s4_caps.png','s5_plates.png','s6_final.png']   # Auxiliaries/Model Pictures
 from xml.sax.saxutils import escape
@@ -75,7 +75,7 @@ def build(var,out):
         z.writestr('_rels/.rels',rr)
         for folder,fn in AUX: z.write(os.path.join(ATT,fn),f'Auxiliaries/{folder}/{fn}')
         for fn in RENDERS: z.write(os.path.join(ROOT,'render',fn),f'Auxiliaries/Model Pictures/{fn}')
-        for fn in PICTURES: z.write(os.path.join(DOCS,'images',fn),f'Auxiliaries/Model Pictures/{fn}')
+        for fn in PICTURES: z.write(os.path.join(DOCS,'images','verticalbuddy',fn),f'Auxiliaries/Model Pictures/{fn}')
         z.writestr('3D/3dmodel.model',model); z.writestr('3D/_rels/3dmodel.model.rels',rels)
         for p,c in objs: z.writestr(p,c)
         z.writestr('Metadata/model_settings.config',settings); z.writestr('Metadata/project_settings.config',json.dumps(d,indent=4))

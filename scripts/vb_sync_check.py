@@ -4,14 +4,14 @@
 A check that cannot run is reported as SKIP, never as a pass."""
 import sys, os, re, json, hashlib, zipfile, glob
 REPO=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-R=os.path.join(REPO,'hardware','verticalbuddy')
-WIRING=os.path.join(REPO,'docs','wiring-diagram-verticalbuddy.svg')
-P=lambda *a: os.path.join(R,*a)
+WIRING=os.path.join(REPO,'docs','reference','wiring-verticalbuddy.svg')
+P=lambda *a: os.path.join(REPO,*a)
 CAD=os.path.join(REPO,'cad','verticalbuddy')
 C=lambda *a: os.path.join(CAD,*a)
 H=lambda f: hashlib.sha256(open(f,'rb').read()).hexdigest()
 MAN=C('sync_manifest.json')
-DOCSRC=['docs/BOM.md','docs/build-instructions.md','docs/DISPLAY_BOARD.md','../../docs/wiring-diagram-verticalbuddy.svg']
+DOCSRC=['docs/reference/bom-verticalbuddy.md','docs/builds/verticalbuddy-assembly.md','docs/builds/verticalbuddy-display-board.md','docs/reference/wiring-verticalbuddy.svg']
+VBDOCS=[P(f) for f in DOCSRC if f.endswith('.md')]+[P('docs','builds','verticalbuddy.md')]+glob.glob(P('docs','design','verticalbuddy','*.md'))
 ATT=['BOM.pdf','Assembly.pdf','Wiring.pdf']
 def current():
     m={'docs':{f:H(P(f)) for f in DOCSRC if os.path.exists(P(f))}}
@@ -25,16 +25,16 @@ fails=[]; skips=[]
 def ok(n): print('PASS',n)
 def bad(n,d): fails.append(n); print('FAIL',n,'-',d)
 def skip(n,d): skips.append(n); print('SKIP',n,'-',d)
-texts=[f for f in glob.glob(P('**','*'),recursive=True)+glob.glob(C('**','*'),recursive=True) if os.path.isfile(f) and f.endswith(('.md','.py','.sh','.txt')) and os.sep+'archive'+os.sep not in f and 'sync_check.py' not in f]
+texts=[f for f in VBDOCS+glob.glob(P('docs','archive','*.md'))+glob.glob(C('**','*'),recursive=True) if os.path.isfile(f) and f.endswith(('.md','.py','.sh','.txt')) and os.sep+'archive'+os.sep not in f and 'sync_check.py' not in f]
 # 1 single version: no old version names outside the archive
 hits=[(os.path.relpath(f,REPO),i+1) for f in texts for i,l in enumerate(open(f,errors='ignore')) if re.search(r'vb6|_v6\b|VerticalBuddy_v6|out_vb6',l)]
 bad('1 one version only (no vb6/_v6 names outside archive)',hits[:5]) if hits else ok('1 one version only')
 # 2 no em dashes in documents (owner preference)
-em=[os.path.relpath(f,R) for f in texts if '—' in open(f,errors='ignore').read()]
+em=[os.path.relpath(f,REPO) for f in texts if '—' in open(f,errors='ignore').read()]
 bad('2 no em dashes',em) if em else ok('2 no em dashes')
 # 3 no test counts or line numbers in docs except the ledger
-docs=glob.glob(P('docs','*.md'))+glob.glob(P('docs','design','*.md'))
-cnt=[os.path.relpath(f,R) for f in docs if re.search(r'\b\d+ (pass|fail)\b|\bline \d+\b|\bcommit [0-9a-f]{7}',open(f).read())]
+docs=VBDOCS
+cnt=[os.path.relpath(f,REPO) for f in docs if re.search(r'\b\d+ (pass|fail)\b|\bline \d+\b|\bcommit [0-9a-f]{7}',open(f).read())]
 bad('3 no test counts, line numbers or hashes in docs',cnt) if cnt else ok('3 no test counts, line numbers or hashes in docs')
 # 4 every OPEN_ITEMS id used elsewhere exists
 oi=open(os.path.join(REPO,'docs','OPEN_ITEMS.md')).read(); ids=set(re.findall(r'\bVB-\d+',oi))
@@ -109,23 +109,22 @@ try:
 except Exception as e: skip('7 attachment age',e)
 # 8 folder layout: every file is in its relative home
 bad8=[]
-top={'README.md','docs','.DS_Store'}
-bad8+=['root:'+e for e in os.listdir(R) if e not in top]
+docs_top={'PROJECT_OVERVIEW.md','OPEN_ITEMS.md','TASK_LEDGER.md','ENGINEERING_STANDARDS.md','DOCUMENTATION_GUIDE.md'}
+docs_dirs={'guides','builds','reference','design','archive','images'}
+for e in os.listdir(P('docs')):
+    if os.path.isdir(P('docs',e)):
+        if e not in docs_dirs: bad8.append('docs/'+e)
+    elif e not in docs_top and e!='.DS_Store': bad8.append('docs/'+e)
 cadd={'src','stl','3mf','attach','template','render','logs','__pycache__'}
 for e in os.listdir(CAD):
     full=C(e)
     if os.path.isdir(full):
         if e not in cadd: bad8.append('cad/'+e)
     elif not e.endswith(('.py','.sh')) and e!='sync_manifest.json' and e!='.DS_Store': bad8.append('cad/'+e)
-for e in os.listdir(P('docs')):
-    full=P('docs',e)
-    if os.path.isdir(full):
-        if e not in ('design','images','archive'): bad8.append('docs/'+e)
-    elif not e.endswith('.md') and e!='.DS_Store': bad8.append('docs/'+e)
-for base,rel in ((R,lambda f: os.path.relpath(f,R)),(CAD,lambda f: 'cad/verticalbuddy/'+os.path.relpath(f,CAD))):
+for base,rel in ((P('docs'),lambda f: 'docs/'+os.path.relpath(f,P('docs'))),(CAD,lambda f: 'cad/verticalbuddy/'+os.path.relpath(f,CAD))):
     for f in glob.glob(os.path.join(base,'**','*'),recursive=True):
         r=rel(f)
-        if os.path.isfile(f) and r.endswith(('.png','.jpg','.svg')) and not r.startswith(('docs/images/','docs/archive/','cad/verticalbuddy/render/','cad/verticalbuddy/archive/','cad/verticalbuddy/src/ref/','cad/verticalbuddy/template/')): bad8.append(r)
+        if os.path.isfile(f) and r.endswith(('.png','.jpg','.svg')) and not r.startswith(('docs/images/','docs/reference/','docs/archive/','cad/verticalbuddy/render/','cad/verticalbuddy/archive/','cad/verticalbuddy/src/ref/','cad/verticalbuddy/template/')): bad8.append(r)
         if os.path.isfile(f) and r.endswith(('.stl','.3mf')) and not r.startswith(('cad/verticalbuddy/stl/','cad/verticalbuddy/3mf/','cad/verticalbuddy/archive/','cad/verticalbuddy/src/ref/')): bad8.append(r)
 absp=[os.path.relpath(f,REPO) for f in texts if f.endswith(('.py','.sh')) and re.search(r'/home/claude|/Users/',open(f,errors='ignore').read())]
 bad('8 folder layout: no loose files',bad8[:8]) if bad8 else ok('8 folder layout: no loose files')

@@ -507,7 +507,7 @@ Not verified:
 
 ## 29. Wire runs, open-top base and separate saddle caps (replaces the ribbed front block of section 28)
 
-How this was established: modeled in `cad/verticalbuddy/archive/vb5/build_vb5.py`, checked by `cad/verticalbuddy/archive/vb5/check_vb5.py` (log in `cad/verticalbuddy/archive/vb5/check_log.txt`), rendered. Not printed, not sliced. The pillar rear face (y = 67.6) and the open cavity behind it (x +/-14.5, floor at z = 7, open at the rear and top) were measured on the owner's body mesh. The sockets, plug types and the HX711 pad layout come from `docs/BOM.md` and the case notes and are not checked on the hardware.
+How this was established: modeled in `cad/verticalbuddy/archive/vb5/build_vb5.py`, checked by `cad/verticalbuddy/archive/vb5/check_vb5.py` (log in `cad/verticalbuddy/archive/vb5/check_log.txt`), rendered. Not printed, not sliced. The pillar rear face (y = 67.6) and the open cavity behind it (x +/-14.5, floor at z = 7, open at the rear and top) were measured on the owner's body mesh. The sockets, plug types and the HX711 pad layout come from `docs/reference/bom-verticalbuddy.md` and the case notes and are not checked on the hardware.
 
 Owner requirements carried into this step (from earlier sections and the owner's messages):
 - Every wire is soldered on the bench and the harness is dropped in; nothing is soldered after a part is installed.
@@ -614,7 +614,7 @@ Not tested (no model of it, or not in this repo's CAD): the PN532 plug and the E
 
 ## 32. Independent replay of the install steps and what changed
 
-How this was established: a separate agent, given only the rewritten `docs/build-instructions.md` and the current files, wrote its own sweeps and arithmetic (scripts were under `/tmp/agent_test/` in the session, not kept) and read `install_test.py` and its log only after its own runs. It wrote nothing outside its scratch folder. Its report agreed with the passes of section 31 except where noted below.
+How this was established: a separate agent, given only the rewritten `docs/builds/verticalbuddy-assembly.md` and the current files, wrote its own sweeps and arithmetic (scripts were under `/tmp/agent_test/` in the session, not kept) and read `install_test.py` and its log only after its own runs. It wrote nothing outside its scratch folder. Its report agreed with the passes of section 31 except where noted below.
 
 Findings and what was done:
 

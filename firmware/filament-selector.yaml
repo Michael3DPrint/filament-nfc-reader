@@ -2,7 +2,7 @@
 # ESP32-S3 touchscreen + PN532 NFC reader: shows the AMS climate and slots, opens a scanned spool,
 # writes and links new tags (OpenTag3D, as the mybambuddy app does), sets a spool's empty weight,
 # and assigns spools to AMS slots. VerticalBuddy (verticalbuddy.yaml) is the same unit with a scale.
-# The screens and logic are shared (common/station.yaml). See ../docs/READER.md for wiring and ../docs/SETUP.md for setup.
+# The screens and logic are shared (common/station.yaml). See ../docs/builds/reader.md for wiring and ../docs/guides/SETUP.md for setup.
 # Search this file for "CHANGE ME" to find the values you must edit.
 
 substitutions:

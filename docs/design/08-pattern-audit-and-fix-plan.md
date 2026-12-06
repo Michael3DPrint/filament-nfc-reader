@@ -62,7 +62,7 @@ Each step is its own commit with `scripts/check.sh` green. Steps 1 to 3 change n
 | Step | Fix | Findings | Size |
 |---|---|---|---|
 | 1 | Put the Bambuddy key in one substitution (`bambuddy_key: !secret bambuddy_api_key`) and use it in all six requests. Add a helper `wrap_array(body)` that reserves once and use it in both places. Apply the same memory fix the owner's files carry. | F6, F8 | small |
-| 2 | One reply rule and one message family in `station_core.h`: `http_ok(code)` (any 2xx) and `fail_text(action, code)`, covering the eight handlers; add host tests; update the message table in `docs/USING.md`. Decide the AMS status check once (2xx). | F7 | small |
+| 2 | One reply rule and one message family in `station_core.h`: `http_ok(code)` (any 2xx) and `fail_text(action, code)`, covering the eight handlers; add host tests; update the message table in `docs/guides/USING.md`. Decide the AMS status check once (2xx). | F7 | small |
 | 3 | Name the question-screen jobs (an enum in `station_core.h`) and replace the magic numbers; add one `Screen` variable set by one `show_screen` script, and let `nfc.yaml` and `timers.yaml` read it instead of `is_showing()`. | F1, F2 | medium |
 | 4 | Shared look: `style_definitions` for the palette and the four font roles, one header include with `vars` (title, back target), one two-button row include; put every header on the same back rule: a `<` on every screen with a header, going to the screen you came from. Keep the transient screens' Cancel. | F3, F4, F5, F10, F11 | medium |
 | 5 | Slot card redesign and the shared card on Pick slot, with the data decided in Q1; layout constants (screen size, bar width) in one place. | F10, F11, F12 | medium |

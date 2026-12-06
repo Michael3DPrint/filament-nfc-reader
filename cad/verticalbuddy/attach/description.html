@@ -24,7 +24,8 @@ the model and were not checked against a real part. The previous BOM
 <td>1</td>
 <td>LCDWiki ES3C40P 4.0” ESP32-S3 display board</td>
 <td>Have</td>
-<td>Data in <code>docs/DISPLAY_BOARD.md</code>.</td>
+<td>Data in
+<code>docs/builds/verticalbuddy-display-board.md</code>.</td>
 </tr>
 <tr class="even">
 <td>1</td>
@@ -86,8 +87,8 @@ NTAG215 holds 504.</td>
 <td>4 colors, about 1 m each</td>
 <td>28 AWG fine-stranded silicone wire</td>
 <td>Buy</td>
-<td>Cuts in <code>docs/build-instructions.md</code> (A4). Bundle of four
-is about 1.8 mm across (assumed).</td>
+<td>Cuts in <code>docs/builds/verticalbuddy-assembly.md</code> (A4).
+Bundle of four is about 1.8 mm across (assumed).</td>
 </tr>
 <tr class="even">
 <td>2 or more</td>
@@ -172,7 +173,7 @@ base posts, 4 in the caps, 2 in the sensing plate.</td>
 </table>
 <h2 id="tools">Tools</h2>
 <p>These come from the tool list at the start of
-<code>docs/build-instructions.md</code>.</p>
+<code>docs/builds/verticalbuddy-assembly.md</code>.</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -394,12 +395,12 @@ mm more to P4 (about 84 mm in all) or about 34 mm more to the second
 socket (about 104 mm in all; the second figure includes a fixed 20 mm
 estimate along the chamber, not routed geometry, which is
 <strong>assumed</strong> to be Expand, see
-<code>docs/DISPLAY_BOARD.md</code>). Both cables pass through the one
-divider notch (x -19.5 to -9, 10.5 mm wide). Add 40 to 50 mm of slack at
-each end for the plug. The cuts (300 mm PN532, 280 mm HX711) are
-generous on purpose; trim after a dry fit. <strong>Verify</strong>
-against the real case. The cell pigtail is trimmed to 45 mm so its slack
-is about 17 mm.</p>
+<code>docs/builds/verticalbuddy-display-board.md</code>). Both cables
+pass through the one divider notch (x -19.5 to -9, 10.5 mm wide). Add 40
+to 50 mm of slack at each end for the plug. The cuts (300 mm PN532, 280
+mm HX711) are generous on purpose; trim after a dry fit.
+<strong>Verify</strong> against the real case. The cell pigtail is
+trimmed to 45 mm so its slack is about 17 mm.</p>
 <p>Twist each bundle loosely (about one twist per 15 mm). A bundle of
 four 28 AWG silicone wires is modeled as 1.8 mm across, and the lanes
 are sized for that, so add no sleeving along the length. Tin the bare
@@ -476,10 +477,10 @@ and label each end.</li>
 <code>cad/verticalbuddy/src/install_test_display.py</code> and by
 separate agent runs whose findings were applied (design 09 sections 31
 and 32, design 10). Display board facts are in
-<code>docs/DISPLAY_BOARD.md</code>. Nothing here has been printed or
-assembled for real. Items marked <strong>verify</strong> were not
-checked against a real part. The previous instructions (the arm-based
-build) are kept in
+<code>docs/builds/verticalbuddy-display-board.md</code>. Nothing here
+has been printed or assembled for real. Items marked
+<strong>verify</strong> were not checked against a real part. The
+previous instructions (the arm-based build) are kept in
 <code>docs/archive/build-instructions-arm-v1.md</code>.</p>
 <p>Order: wiring and soldering on the bench (Part A), print and prepare
 the parts (Part B), assemble (Part C), first power-up (Part D). Wiring
@@ -501,7 +502,7 @@ with the four screen pegs and the snap grooves. It prints as one part,
 floor down. <code>Base.stl</code> is already inside it, so do not print
 that separately. The owner mesh <code>Case_Body_assembled.stl</code> has
 no snap grooves and is not used (see
-<code>docs/DISPLAY_BOARD.md</code>).</li>
+<code>docs/builds/verticalbuddy-display-board.md</code>).</li>
 <li><code>Cap_Front</code> and <code>Cap_Rear</code>, each on its side
 (the x axis up).</li>
 <li><code>Side_Plate_R</code> and <code>Side_Plate_L</code>, outer face

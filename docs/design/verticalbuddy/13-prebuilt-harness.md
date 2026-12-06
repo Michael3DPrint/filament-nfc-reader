@@ -10,7 +10,7 @@ Yes on the CAD, with limits listed in section 4. Every joint (card pads, SHT31 s
 
 | Assembly | Ends | Source |
 |---|---|---|
-| PN532 bundle | card pads; MX1.25 pigtail for P4; SHT31 splice; HX711 power tap on P4 pins 1 and 2 | build-instructions A4 to A7 |
+| PN532 bundle | card pads; MX1.25 pigtail for P4; SHT31 splice; HX711 power tap on P4 pins 1 and 2 | `verticalbuddy-assembly.md` A4 to A7 |
 | SHT31 spur | splice on the PN532 bundle; SHT31 pads | A6 |
 | HX711 bundle | HX711 pads; MX1.25 pigtail for the second socket | A7 |
 | Cell pigtail | cell kit wire, soldered to the HX711 E+, E-, A-, A+ pads | A7 |

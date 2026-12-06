@@ -22,7 +22,7 @@ Recommended concept (section 5): a low scale base behind the body, joined by the
 |---|---|---|
 | `8199709a-SpoolBuddy.3mf` (owner upload) | SpoolBuddy part sizes and plate names | Mesh bounding boxes read from the 3MF; item heights cross-checked against plate placement |
 | `filament-selector-case_rigid-parts.3mf` and `cad/reader-case/README.md` | Existing case part sizes, joints, screws | Mesh bounding boxes; README text |
-| `firmware/filament-selector.yaml`, `docs/BOM.md`, `CLAUDE.md` | Pins in use, hard rules, parts | Read in full where cited |
+| `firmware/filament-selector.yaml`, `docs/reference/bom-verticalbuddy.md`, `CLAUDE.md` | Pins in use, hard rules, parts | Read in full where cited |
 | Bambuddy wiki, SpoolBuddy assembly page | How the original scale mounts | Read; it gives no dimensions |
 | MakerWorld SpoolBuddy listing and README mirror | Original BOM (5 kg cell, NAU7802, PN5180) | Search excerpts |
 | Bambu forum and 3D-Fuel support page | Spool size: about 200 mm OD, 67 to 68 mm wide, 52 to 55 mm bore | Search excerpts |
@@ -100,7 +100,7 @@ IDs are stable so tests and later design documents can cite them. "Verify" says 
 |---|---|---|
 | P-01 | One parametric script generates the three position variants so dimensions stay in one place. | Re-run, compare bounding boxes |
 | P-02 | Owner preference: M3 screws only, since the owner has a stock of them. Every joint in the printed parts uses M3, and any heat-set insert is M3. The exception is the cell mount: the cell's tapped hole size is not stated (G-05), so the cell takes M3 only if its holes measure M3. Otherwise four screws of the cell's own size are bought, or an M3 bolt and nut is used through the holes as a fallback (not tested). | Measure the cell; BOM check |
-| P-03 | `docs/BOM.md`, `cad/reader-case/README.md`, the wiring diagram and the assembly notes are updated together. | Standards check |
+| P-03 | `docs/reference/bom-verticalbuddy.md`, `cad/reader-case/README.md`, the wiring diagram and the assembly notes are updated together. | Standards check |
 | P-04 | Licensing of every reused part is checked before anything derived is published. SpoolBuddy: the MakerWorld text says open source but no license was read. Slim spool holder (`Spool.3mf`): the file metadata says Standard Digital File License, designer Mika Htg, so the mesh is not copied into this repository. The cradle is modeled from scratch using the measured R100 mm arc. | Read the licenses; no third-party mesh in the repository |
 
 ## 5. Concept and validation

@@ -13,7 +13,7 @@ Status: DESIGNED 2026-11-29, from the owner's instruction to update the firmware
 
 **Alternatives rejected.** Waiting one second before reading (redundant with the smoothing). Sending the weight to Spoolman as remaining weight (a separate design and a write to the owner's server).
 
-**Not established.** The Expand socket pin order and which board socket it is (see `DISPLAY_BOARD.md` in the VerticalBuddy folder). The calibration pair. Whether the SHT31 pads and bus capacitance work at 80 kHz with the PN532. The HX711 reads correctly from 3V3 (the module is usually specified for 2.6 to 5.5 V, not checked here). Behavior on the device: the check validates syntax and components only.
+**Not established.** The Expand socket pin order and which board socket it is (see `docs/builds/verticalbuddy-display-board.md`). The calibration pair. Whether the SHT31 pads and bus capacitance work at 80 kHz with the PN532. The HX711 reads correctly from 3V3 (the module is usually specified for 2.6 to 5.5 V, not checked here). Behavior on the device: the check validates syntax and components only.
 
 ## 2. Wireframes
 ```

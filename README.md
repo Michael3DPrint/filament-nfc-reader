@@ -8,7 +8,7 @@ The unit is a bench station, and it comes in two builds that run the same firmwa
 |---|---|---|
 | What it is | The display and the NFC reader in a small case | The same, built into a stand that holds one spool upright on a load cell, with a shelf temperature and humidity sensor (SHT31) |
 | Firmware file to flash | `firmware/filament-selector.yaml` | `firmware/verticalbuddy.yaml` |
-| Build guide (parts, wiring, case) | [docs/READER.md](docs/READER.md) | [hardware/verticalbuddy](hardware/verticalbuddy/README.md) |
+| Build guide (parts, wiring, case) | [docs/builds/reader.md](docs/builds/reader.md) | [docs/builds/verticalbuddy.md](docs/builds/verticalbuddy.md) |
 | Spool weight | Read from Spoolman | Weighed on the scale and saved |
 | Shelf climate | Not shown | Shown next to the AMS climate |
 
@@ -37,11 +37,11 @@ flowchart LR
 
 | To | Read |
 |---|---|
-| Build the reader | [docs/READER.md](docs/READER.md) |
-| Build VerticalBuddy | [hardware/verticalbuddy/README.md](hardware/verticalbuddy/README.md) |
-| Set up the services, configure, flash, tag spools, troubleshoot | [docs/SETUP.md](docs/SETUP.md) |
-| Learn the screens and messages | [docs/USING.md](docs/USING.md) |
-| See every call the unit makes | [docs/API.md](docs/API.md) |
+| Build the reader | [docs/builds/reader.md](docs/builds/reader.md) |
+| Build VerticalBuddy | [docs/builds/verticalbuddy.md](docs/builds/verticalbuddy.md) |
+| Set up the services, configure, flash, tag spools, troubleshoot | [docs/guides/SETUP.md](docs/guides/SETUP.md) |
+| Learn the screens and messages | [docs/guides/USING.md](docs/guides/USING.md) |
+| See every call the unit makes | [docs/reference/API.md](docs/reference/API.md) |
 
 ## Limitations
 

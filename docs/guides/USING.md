@@ -1,6 +1,6 @@
 # Using the unit
 
-This page covers the screens, the result messages and the behavior both builds share. What only one build does is in [READER.md](READER.md) and in the [VerticalBuddy guide](../hardware/verticalbuddy/README.md). Every call the unit makes, with its address, authentication and body, is in [API.md](API.md).
+This page covers the screens, the result messages and the behavior both builds share. What only one build does is in [reader.md](../builds/reader.md) and in the [VerticalBuddy guide](../builds/verticalbuddy.md). Every call the unit makes, with its address, authentication and body, is in [API.md](../reference/API.md).
 
 ## Screens
 
@@ -27,15 +27,15 @@ flowchart TD
 
 Each slot card shows the slot number and the remaining percent on the first line, then the filament's full name, then a small grey `AMS data:` line with what the printer's AMS reports (type and sub-brand, for example `PLA, PLA Basic`). When Bambuddy has a Spoolman spool assigned to the slot, the full name is that spool's vendor and filament name from Spoolman; otherwise the name line shows the AMS sub-brand. Bambuddy and Spoolman are asked every 30 s, so a slot you just loaded shows its name within about 30 s of tapping OK, or at once after the result.
 
-<img src="images/screens/vb-16-scan.png" width="360" alt="Scan screen: hold a tag on the reader"> <img src="images/screens/vb-15-confirm.png" width="360" alt="Confirm screen with the Spoolman remaining weight and the scale reading">
+<img src="../images/screens/vb-16-scan.png" width="360" alt="Scan screen: hold a tag on the reader"> <img src="../images/screens/vb-15-confirm.png" width="360" alt="Confirm screen with the Spoolman remaining weight and the scale reading">
 
 A failed lookup, or an unknown tag after a tapped slot, goes straight to the Result screen. OK on the Result screen returns to Main.
 
 Each build's Main screen is pictured in its own guide, while the Link and Result screens below look the same on both. Every screen picture in these guides is a design mock with invented sample data, drawn to the screen's size and colors, not a photo of the device.
 
-<img src="images/screens/vb-04-link.png" width="360" alt="Link screen: spools without a tag, newest first"> <img src="images/screens/vb-05-link-confirm.png" width="360" alt="Link confirmation: write and link the tag">
+<img src="../images/screens/vb-04-link.png" width="360" alt="Link screen: spools without a tag, newest first"> <img src="../images/screens/vb-05-link-confirm.png" width="360" alt="Link confirmation: write and link the tag">
 
-<img src="images/screens/vb-08-result.png" width="360" alt="Result screen with OK">
+<img src="../images/screens/vb-08-result.png" width="360" alt="Result screen with OK">
 
 ### The Spool screen
 
@@ -57,15 +57,15 @@ flowchart LR
 
 The Spool, Empty weight and Load screens differ between the builds and are shown in each build's guide. Pick slot is the same on both:
 
-<img src="images/screens/vb-07-pick-slot.png" width="360" alt="Pick slot screen">
+<img src="../images/screens/vb-07-pick-slot.png" width="360" alt="Pick slot screen">
 
 ## Writing a tag
 
 The unit writes the spool's data to the tag in the OpenTag3D format, the same bytes the mybambuddy app writes. ESPHome reports a write as finished even when it failed, so the unit then reads the tag back where it sits and compares the data and the tag ID. If they do not match, it shows `First write failed, rewriting` and tries once more, so the tag must stay on the reader until the result appears. For a new tag, only a confirmed write is followed by the request that stores the tag's ID on the spool. Rewriting a tag that is already linked asks twice, because the tag is erased before it is written and can be left blank if the write fails.
 
-<img src="images/screens/vb-13-rewrite-confirm-1.png" width="360" alt="First confirmation: what is on the tag and what will be written"> <img src="images/screens/vb-14-rewrite-confirm-2.png" width="360" alt="Second confirmation: Rewrite on the other side">
+<img src="../images/screens/vb-13-rewrite-confirm-1.png" width="360" alt="First confirmation: what is on the tag and what will be written"> <img src="../images/screens/vb-14-rewrite-confirm-2.png" width="360" alt="Second confirmation: Rewrite on the other side">
 
-<img src="images/screens/vb-11-writing.png" width="360" alt="Writing, then Checking: the tag stays in the holder">
+<img src="../images/screens/vb-11-writing.png" width="360" alt="Writing, then Checking: the tag stays in the holder">
 
 ## Result messages
 
@@ -96,7 +96,7 @@ Every request counts any 2xx answer as success. Any other answer shows the same 
 | `Written` | The read-back matched after a rewrite of a linked tag. |
 | `Tag written and linked to` and the spool | The read-back matched and Bambuddy stored the tag ID on the spool. |
 | `Tag written, but linking failed:` and the reason | The tag holds the spool's data, but the ID was not stored: an HTTP code, no connection, or the tag already on another spool. Hold the tag again with no slot selected to retry. |
-| `Write failed twice; nothing linked` | Two writes did not read back. The likely causes are a tag too small for the record (the tag row of the [BOM](BOM.md) gives the size) or a locked tag. |
+| `Write failed twice; nothing linked` | Two writes did not read back. The likely causes are a tag too small for the record (the tag row of the [BOM](../reference/bom-reader.md) gives the size) or a locked tag. |
 | `A different tag was written (<UID>); nothing linked` | Another tag came near the reader during the write. |
 
 The Writing screen shows `First write failed, rewriting` between the two attempts. It is not a result message.

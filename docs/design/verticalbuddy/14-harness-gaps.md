@@ -7,7 +7,7 @@ Status: modeled and computed on the CAD; nothing printed or laid. Closes the thr
 | Gap (design 13) | Fix | Where |
 |---|---|---|
 | The NFC bundle dropped about 33 mm over the right front post with nothing holding it | A vertical retaining channel on the post front face: 3.4 mm wide, 1.5 mm lip opening (the same as the wire lanes), 2.8 mm deep, from z = 20 to the post top at z = 32, open to the front and the top. It prints vertical, so it needs no support. | `CLIP_X`, `CLIP_Z0`, `CLIP_D` in `cad/verticalbuddy/src/build_model.py`; part of `Body_Merged` |
-| The cell pigtail had 25 to 63 mm of slack and nowhere to stow it | Trim the pigtail to 45 mm from the cell end at the HX711 end before soldering. The route is 28 mm, so about 17 mm of slack is left. No geometry change. | build-instructions A4 |
+| The cell pigtail had 25 to 63 mm of slack and nowhere to stow it | Trim the pigtail to 45 mm from the cell end at the HX711 end before soldering. The route is 28 mm, so about 17 mm of slack is left. No geometry change. | verticalbuddy-assembly.md A4 |
 | The PN532 bundle bent at 2.3 mm radius where the drop meets the lane | The drop was re-routed down the channel and eased into the lane at y = 100 heading forward. Tightest bend is now 3.8 mm radius. The two display runs got rounded 90 degree turns (4.5 mm legs) and are 3.3 and 3.4 mm. | free-part waypoints in `cad/verticalbuddy/src/check.py` and `cad/verticalbuddy/src/check_prebuilt.py` |
 
 ## 2. Assumptions

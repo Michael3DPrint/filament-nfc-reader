@@ -1,6 +1,6 @@
 # VerticalBuddy build instructions (open-top base, saddle caps, SHT31, sensing plate, screen pegs)
 
-Status: these steps were replayed on the CAD meshes by `cad/verticalbuddy/src/install_test.py` and `cad/verticalbuddy/src/install_test_display.py` and by separate agent runs whose findings were applied (design 09 sections 31 and 32, design 10). Display board facts are in `docs/DISPLAY_BOARD.md`. Nothing here has been printed or assembled for real. Items marked **verify** were not checked against a real part. The previous instructions (the arm-based build) are kept in `docs/archive/build-instructions-arm-v1.md`.
+Status: these steps were replayed on the CAD meshes by `cad/verticalbuddy/src/install_test.py` and `cad/verticalbuddy/src/install_test_display.py` and by separate agent runs whose findings were applied (design 09 sections 31 and 32, design 10). Display board facts are in `docs/builds/verticalbuddy-display-board.md`. Nothing here has been printed or assembled for real. Items marked **verify** were not checked against a real part. The previous instructions (the arm-based build) are kept in `docs/archive/build-instructions-arm-v1.md`.
 
 Order: wiring and soldering on the bench (Part A), print and prepare the parts (Part B), assemble (Part C), first power-up (Part D). Wiring comes first because the harness is finished and tested before it goes in, and nothing is soldered after a part is installed (owner's rule, design 05). The pre-built harness was checked against the CAD for length, for later parts dropping onto it and for the display run (design 13).
 
@@ -39,7 +39,7 @@ Check the cell's own wire colors before soldering. The seller's kit was not chec
 | HX711 out, 4 wires | 24 mm from the HX711 to the mouth | 280 mm | HX711 pads at one end, bare tinned at the other |
 | Load cell pigtail | 28 mm from the cell's end to the HX711 edge, of which 12.7 mm is in the lane (the kit wire is 53 to 91 mm) | 45 mm from the cell end: trim the HX711 end before soldering, so no slack is left to stow | soldered to the HX711 E+, E-, A-, A+ pads |
 
-The run from the base mouth to the display sockets was routed on the CAD (`cad/verticalbuddy/src/harness.py`, voxel shortest path with 1.8 mm clearance, 2 mm grid): about 70 mm from the mouth up the open rear of the pillar to just behind the divider notch, then about 14 mm more to P4 (about 84 mm in all) or about 34 mm more to the second socket (about 104 mm in all; the second figure includes a fixed 20 mm estimate along the chamber, not routed geometry, which is **assumed** to be Expand, see `docs/DISPLAY_BOARD.md`). Both cables pass through the one divider notch (x -19.5 to -9, 10.5 mm wide). Add 40 to 50 mm of slack at each end for the plug. The cuts (300 mm PN532, 280 mm HX711) are generous on purpose; trim after a dry fit. **Verify** against the real case. The cell pigtail is trimmed to 45 mm so its slack is about 17 mm.
+The run from the base mouth to the display sockets was routed on the CAD (`cad/verticalbuddy/src/harness.py`, voxel shortest path with 1.8 mm clearance, 2 mm grid): about 70 mm from the mouth up the open rear of the pillar to just behind the divider notch, then about 14 mm more to P4 (about 84 mm in all) or about 34 mm more to the second socket (about 104 mm in all; the second figure includes a fixed 20 mm estimate along the chamber, not routed geometry, which is **assumed** to be Expand, see `docs/builds/verticalbuddy-display-board.md`). Both cables pass through the one divider notch (x -19.5 to -9, 10.5 mm wide). Add 40 to 50 mm of slack at each end for the plug. The cuts (300 mm PN532, 280 mm HX711) are generous on purpose; trim after a dry fit. **Verify** against the real case. The cell pigtail is trimmed to 45 mm so its slack is about 17 mm.
 
 Twist each bundle loosely (about one twist per 15 mm). A bundle of four 28 AWG silicone wires is modeled as 1.8 mm across, and the lanes are sized for that, so add no sleeving along the length. Tin the bare ends.
 
@@ -75,7 +75,7 @@ Twist each bundle loosely (about one twist per 15 mm). A bundle of four 28 AWG s
 ## Part B. Print and prepare the parts
 
 1. Print from `cad/verticalbuddy/stl/` (or the four-plate `cad/verticalbuddy/3mf/VerticalBuddy.3mf`, which is not opened in Bambu Studio):
-   - `Body_Merged`: the display body from the repo's `build_case.py`, trimmed at y = 68.0 and fused with the base, with the four screen pegs and the snap grooves. It prints as one part, floor down. `Base.stl` is already inside it, so do not print that separately. The owner mesh `Case_Body_assembled.stl` has no snap grooves and is not used (see `docs/DISPLAY_BOARD.md`).
+   - `Body_Merged`: the display body from the repo's `build_case.py`, trimmed at y = 68.0 and fused with the base, with the four screen pegs and the snap grooves. It prints as one part, floor down. `Base.stl` is already inside it, so do not print that separately. The owner mesh `Case_Body_assembled.stl` has no snap grooves and is not used (see `docs/builds/verticalbuddy-display-board.md`).
    - `Cap_Front` and `Cap_Rear`, each on its side (the x axis up).
    - `Side_Plate_R` and `Side_Plate_L`, outer face down.
    - `Sensing_Plate`, flat underside down, curved top up (0.12 mm layers with ironing advised for the curved top).
@@ -108,31 +108,31 @@ Twist each bundle loosely (about one twist per 15 mm). A bundle of four 28 AWG s
 
 Rendered from the CAD meshes by `cad/verticalbuddy/src/steps.sh` (center position). These are six stages, not the 13 steps of Part C: the plates are fitted at step 3 and the caps at step 10, and the images show the caps first only so the interior stays visible. The renders predate the screen pegs, the faceplate, the display and the designed sensing plate (open item VB-16), and there is none for steps 12 and 13. The sensing plate, spacers, cell, boards and wires are simplified stand-ins, not final geometry.
 
-![Stage 1: Body_Merged on the bench, open top.](images/s1_base.png)
+![Stage 1: Body_Merged on the bench, open top.](../images/verticalbuddy/s1_base.png)
 
 *Stage 1: Body_Merged on the bench, open top.*
 
-![Stage 2: HX711 and SHT31 placed, wires pressed into the lanes.](images/s2_boards.png)
+![Stage 2: HX711 and SHT31 placed, wires pressed into the lanes.](../images/verticalbuddy/s2_boards.png)
 
 *Stage 2: HX711 and SHT31 placed, wires pressed into the lanes.*
 
-![Stage 3: load cell on its pedestal with the four bolts.](images/s3_cell.png)
+![Stage 3: load cell on its pedestal with the four bolts.](../images/verticalbuddy/s3_cell.png)
 
 *Stage 3: load cell on its pedestal with the four bolts.*
 
-![Stage 4: caps down over the lanes.](images/s4_caps.png)
+![Stage 4: caps down over the lanes.](../images/verticalbuddy/s4_caps.png)
 
 *Stage 4: caps down over the lanes.*
 
-![Stage 5: side plates and the PN532 card.](images/s5_plates.png)
+![Stage 5: side plates and the PN532 card.](../images/verticalbuddy/s5_plates.png)
 
 *Stage 5: side plates and the PN532 card.*
 
-![Stage 6: sensing plate on spacers (the plate is a placeholder shape, not a designed part).](images/s6_final.png)
+![Stage 6: sensing plate on spacers (the plate is a placeholder shape, not a designed part).](../images/verticalbuddy/s6_final.png)
 
 *Stage 6: sensing plate on spacers (the plate is a placeholder shape, not a designed part).*
 
-![Finished build: computed render with the display, faceplate, spool and all printed parts.](images/s7_assembled.png)
+![Finished build: computed render with the display, faceplate, spool and all printed parts.](../images/verticalbuddy/s7_assembled.png)
 
 *The finished build, as a computed render of the CAD in Blender rather than a photo. The picture on the screen is a sample drawing, not the firmware screen, and the colors and materials are illustrative.*
 

@@ -25,11 +25,11 @@ Type: feature. Priority: medium. Design: `docs/design/04-scale-and-sht31-firmwar
 Type: feature. Priority: medium. Design: `docs/design/05-station-ui.md`, built in seven steps, each flashable on its own. Done when all seven steps are built with `scripts/check.sh` green, and the owner has flashed each step and checked the screens, the scale, and the weight, tag and assignment writes on the device. Status 2026-11-29: all seven steps built and pushed to `main`; `scripts/check.sh` is green. The generated firmware C++ passes a host syntax compile against ESPHome's and LVGL's headers, but a full ESP32 compile could not be run in the build environment (ESP-IDF and the PlatformIO registry could not be downloaded). Nothing has been compiled for the ESP32, flashed or sent to the owner's servers. Next, the owner: compile in the ESPHome dashboard (Install, Manual download), then flash and try each flow; check that the Bambuddy API key may read the inventory (tag data and brand weights).
 
 ## OI-29 One repository, two options  `[ ]`
-Type: feature. Priority: medium. Design: `docs/design/06-reader-and-verticalbuddy-builds.md`. Done when both firmware files build from one shared body with `scripts/check.sh` green, VerticalBuddy lives in `hardware/verticalbuddy/` with its status merged here, both BOMs carry the design 06 findings, and the owner has flashed each unit. Status 2026-11-29: Q1 to Q4 answered and steps 1 to 5 built and pushed to `main`; `scripts/check.sh` is green. Both units validate and their generated C++ passes a host syntax compile, but neither was compiled for the ESP32 (ESP-IDF could not be downloaded here). VerticalBuddy is in `hardware/verticalbuddy/` with its items below as VB-01 to VB-18, and its rebuilt 3MF has not been opened in Bambu Studio (VB-09). Nothing has been flashed. Next, the owner: compile and flash each unit.
+Type: feature. Priority: medium. Design: `docs/design/06-reader-and-verticalbuddy-builds.md`. Done when both firmware files build from one shared body with `scripts/check.sh` green, VerticalBuddy lives in `cad/verticalbuddy/` and `docs/builds/` with its status merged here, both BOMs carry the design 06 findings, and the owner has flashed each unit. Status 2026-11-29: Q1 to Q4 answered and steps 1 to 5 built and pushed to `main`; `scripts/check.sh` is green. Both units validate and their generated C++ passes a host syntax compile, but neither was compiled for the ESP32 (ESP-IDF could not be downloaded here). VerticalBuddy is in `cad/verticalbuddy/` and `docs/builds/` with its items below as VB-01 to VB-18, and its rebuilt 3MF has not been opened in Bambu Studio (VB-09). Nothing has been flashed. Next, the owner: compile and flash each unit.
 
 ## VerticalBuddy hardware (VB items)
 
-These items came with VerticalBuddy when it moved into this repository (design 06). Their Design column names VerticalBuddy's own designs in `hardware/verticalbuddy/docs/design/` ("VB 09 s33" is design 09, section 33). Nothing in VerticalBuddy has been printed, assembled, flashed or powered; every item that says "owner" needs the real parts. High blocks the first print, medium the first working scale, low is polish.
+These items came with VerticalBuddy when it moved into this repository (design 06). Their Design column names VerticalBuddy's own designs in `docs/design/verticalbuddy/` ("VB 09 s33" is design 09, section 33). Nothing in VerticalBuddy has been printed, assembled, flashed or powered; every item that says "owner" needs the real parts. High blocks the first print, medium the first working scale, low is polish.
 
 | ID | Item | Type | Who | Priority | Design |
 |---|---|---|---|---|---|
@@ -38,7 +38,7 @@ These items came with VerticalBuddy when it moved into this repository (design 0
 | VB-03 | HX711 pin fit on the real board | test | owner | high | VB 09 s33 |
 | VB-04 | Screen pegs: PCB hole fit and faceplate clamp posts | test | owner | medium | VB 10, VB 12 |
 | VB-05 | Faceplate snap fit and window alignment | test | owner | medium | VB 12 |
-| VB-06 | Confirm which socket is Expand and its pin order | check | owner | high | VB `DISPLAY_BOARD.md` |
+| VB-06 | Confirm which socket is Expand and its pin order | check | owner | high | `docs/builds/verticalbuddy-display-board.md` |
 | VB-07 | Overload stop height from the real cell deflection | test | owner | medium | VB 10 |
 | VB-08 | Free-end bolt access and spacer ring creep | test | owner | medium | VB 10 |
 | VB-09 | Open and slice `VerticalBuddy.3mf` in Bambu Studio | test | owner | high |  |
@@ -47,7 +47,7 @@ These items came with VerticalBuddy when it moved into this repository (design 0
 | VB-12 | NFC read through the side plate, and card insertion margin | test | owner | medium | VB 09 s28 |
 | VB-13 | Wire lengths, splice position and 3V3 current margin | test | owner | medium | VB 09 s29 |
 | VB-14 | Plates touch the body at y = 68.0 with no gap | tolerance | owner | low | VB 09 s31 |
-| VB-15 | Reconcile the owner body mesh with the repo generator body | check | Claude | low | VB `DISPLAY_BOARD.md` |
+| VB-15 | Reconcile the owner body mesh with the repo generator body | check | Claude | low | `docs/builds/verticalbuddy-display-board.md` |
 | VB-18 | Print the right plate and Plate_Cover: cover fit, card read through the 1.0 mm cover | test | owner | high | VB 15 |
 | VB-17 | Dry-run the pre-built harness in the printed body | test | owner | high | VB 13 |
 | VB-16 | Re-render illustrated stages 1 to 6 with pegs, faceplate, display and the designed sensing plate | docs | Claude | low |  |
@@ -104,13 +104,13 @@ Type: test. Priority: high. The right plate hides the NFC card behind a 1.0 mm f
 Type: test. Priority: high. The harness fit was computed with rigid tubes (design 13). Done when the owner has built the harness in Part A, laid it in the printed body in the Part C order and reported whether the card, the plugs and the display drop-on work with the wires attached.
 
 ## VB-16 Re-render illustrated stages 1 to 6  `[ ]`
-Type: docs. Priority: low. The six stage images in `hardware/verticalbuddy/docs/images/` predate the screen pegs, faceplate, display and designed sensing plate. Done when the six images are re-rendered (Blender scene in `cad/verticalbuddy/export_scene.py` and `render_scene.py`) and `hardware/verticalbuddy/docs/images/` agrees with the steps.
+Type: docs. Priority: low. The six stage images in `docs/images/verticalbuddy/` predate the screen pegs, faceplate, display and designed sensing plate. Done when the six images are re-rendered (Blender scene in `cad/verticalbuddy/export_scene.py` and `render_scene.py`) and `docs/images/verticalbuddy/` agrees with the steps.
 
 ## OI-30 Home screen with Scan spool and Config buttons  `[ ]`
 Built from `docs/design/07-home-screen.md`; `scripts/check.sh` is green. The owner flashes it and tries Scan spool, Config, tapping a slot and the "Next:" line, and checks that long material names fit the slot cards.
 
 ## OI-31 Pattern audit fixes and the slot card redesign  `[ ]`
-Approved by the owner on 2026-12-05 and built in the order of the plan in `docs/design/08-pattern-audit-and-fix-plan.md`; `scripts/check.sh` is green, which proves only that the config is valid and the host tests pass. Not done: the layout lint (no widget off screen or overlapping), mocks for the Config screen and a refresh of the older Spool and Scale mocks, and the spool, scale and empty-weight bottom buttons still declare their own geometry rather than using `parts/button.yaml` (they match the same row). The owner flashes and checks: card names (two lines, the `AMS data:` line), the Pick slot cards, the Insert screen, every Cancel button position, the Result OK button, and that the slot names appear. The reply shape of Bambuddy's slot-assignments call is unverified (`docs/API.md`, Not verified).
+Approved by the owner on 2026-12-05 and built in the order of the plan in `docs/design/08-pattern-audit-and-fix-plan.md`; `scripts/check.sh` is green, which proves only that the config is valid and the host tests pass. Not done: the layout lint (no widget off screen or overlapping), mocks for the Config screen and a refresh of the older Spool and Scale mocks, and the spool, scale and empty-weight bottom buttons still declare their own geometry rather than using `parts/button.yaml` (they match the same row). The owner flashes and checks: card names (two lines, the `AMS data:` line), the Pick slot cards, the Insert screen, every Cancel button position, the Result OK button, and that the slot names appear. The reply shape of Bambuddy's slot-assignments call is unverified (`docs/reference/API.md`, Not verified).
 
 ## OI-32 Repository layout  `[ ]`
 Designed in `docs/design/09-repository-layout.md`. Waiting for the owner to approve the layout before any file is moved.

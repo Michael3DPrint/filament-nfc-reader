@@ -1,6 +1,6 @@
 # Setup and configuration
 
-This page covers what both builds need: the services, the configuration, tagging, flashing and troubleshooting. Parts and wiring are in the guide for your build: [READER.md](READER.md) or the [VerticalBuddy guide](../hardware/verticalbuddy/README.md).
+This page covers what both builds need: the services, the configuration, tagging, flashing and troubleshooting. Parts and wiring are in the guide for your build: [reader.md](../builds/reader.md) or the [VerticalBuddy guide](../builds/verticalbuddy.md).
 
 ## Software and services
 
@@ -19,8 +19,8 @@ The unit talks to Bambuddy and Spoolman over plain HTTP, so keep all of them on 
 
 ## Setup
 
-1. **Build and wire it** from the guide for your build, [READER.md](READER.md) or the [VerticalBuddy guide](../hardware/verticalbuddy/README.md), and power it from a 5 V USB-C supply.
-2. **Create `firmware/secrets.yaml`** from [`secrets.yaml.example`](../firmware/secrets.yaml.example) and fill it in.
+1. **Build and wire it** from the guide for your build, [reader.md](../builds/reader.md) or the [VerticalBuddy guide](../builds/verticalbuddy.md), and power it from a 5 V USB-C supply.
+2. **Create `firmware/secrets.yaml`** from [`secrets.yaml.example`](../../firmware/secrets.yaml.example) and fill it in.
 3. **Edit the config values** listed in [What to change and where](#what-to-change-and-where).
 4. **Flash** the file for your build, `firmware/filament-selector.yaml` (reader) or `firmware/verticalbuddy.yaml`, as described in [Flashing](#flashing).
 5. **Check the log.** The I2C scan should list `0x24` (PN532) and `0x38` (touch), and on VerticalBuddy also `0x44` (SHT31).
@@ -38,7 +38,7 @@ The first two tables name values in `firmware/secrets.yaml` or in your build's u
 | `firmware/secrets.yaml` (new file) | Set `wifi_ssid`, `wifi_password`, `api_encryption_key` (generate one with `openssl rand -base64 32`) and `ap_password`. The WiFi must be 2.4 GHz. |
 | `bambuddy_url` | Your Bambuddy address, for example `http://192.168.1.50:8000`. |
 | `spoolman_url` | Your Spoolman address, for example `http://192.168.1.50:7912`. |
-| `printer_id` | Your printer's id in Bambuddy. With one printer it is `1`, which is the default in the file. With several printers, list them with `GET /api/v1/printers/` (see [API.md](API.md)). |
+| `printer_id` | Your printer's id in Bambuddy. With one printer it is `1`, which is the default in the file. With several printers, list them with `GET /api/v1/printers/` (see [API.md](../reference/API.md)). |
 
 ### Only if Bambuddy authentication is on
 
@@ -64,12 +64,12 @@ The first two tables name values in `firmware/secrets.yaml` or in your build's u
 
 The firmware finds a spool by matching the scanned tag's UID, as uppercase hex without separators, against the `tag` extra field on each Spoolman spool. Each spool therefore needs its tag's UID stored there.
 
-The easy way is on the device: with no slot selected, hold the new tag on the reader, and the Link screen lists up to 20 spools that have no tag, newest first. Tap the spool, then confirm. The unit writes the spool's data to the tag, checks it, and stores the UID on the spool through Bambuddy, which refuses a tag that another active spool already carries. The tag data comes from Bambuddy, so the API key must be allowed to read the inventory; whether a key made with Read and Inventory allows this has not been checked (see [API.md](API.md)).
+The easy way is on the device: with no slot selected, hold the new tag on the reader, and the Link screen lists up to 20 spools that have no tag, newest first. Tap the spool, then confirm. The unit writes the spool's data to the tag, checks it, and stores the UID on the spool through Bambuddy, which refuses a tag that another active spool already carries. The tag data comes from Bambuddy, so the API key must be allowed to read the inventory; whether a key made with Read and Inventory allows this has not been checked (see [API.md](../reference/API.md)).
 
 By hand:
 
 1. Scan the tag with the unit idle and read its UID from the ESPHome log, for example `Tag UID: 04-A1-B2-C3-D4-E5-F6`.
-2. Store the UID on the spool without separators, for example `04A1B2C3D4E5F6`. You can edit the `tag` field in Spoolman yourself, or use Bambuddy's tag endpoint (request and example in [API.md](API.md#calls-you-make-once-by-hand)).
+2. Store the UID on the spool without separators, for example `04A1B2C3D4E5F6`. You can edit the `tag` field in Spoolman yourself, or use Bambuddy's tag endpoint (request and example in [API.md](../reference/API.md#calls-you-make-once-by-hand)).
 3. If Spoolman has no `tag` field, add a text extra field named `tag` for spools in Spoolman's settings.
 
 Spoolman stores the value with quotes around it, and the firmware keeps only the hex characters, so both forms match.
@@ -105,7 +105,7 @@ The assign flow does not need Home Assistant. Delete the `homeassistant.tag_scan
 
 ## Troubleshooting
 
-This table covers both builds. Problems with VerticalBuddy's scale and shelf sensor are in the [VerticalBuddy guide](../hardware/verticalbuddy/README.md#troubleshooting).
+This table covers both builds. Problems with VerticalBuddy's scale and shelf sensor are in the [VerticalBuddy guide](../builds/verticalbuddy.md#troubleshooting).
 
 | Symptom | Likely cause and fix |
 |---|---|

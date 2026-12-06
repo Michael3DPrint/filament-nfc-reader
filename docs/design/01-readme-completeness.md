@@ -43,7 +43,7 @@ Each point says where it was read. "Vendor page" is the display board's product 
 7. BOM: soldering is "helpful" but the cable route requires it; no filament, quantities or supply rating; one link.
 
 **Decisions and why**
-- Put the API reference in `docs/API.md` as tables (method, path, who calls it, auth, body, replies the firmware handles). A table is the form a builder can scan, and it is what the firmware really sends. See the amendment above for why it is not in the README.
+- Put the API reference in `docs/reference/API.md` as tables (method, path, who calls it, auth, body, replies the firmware handles). A table is the form a builder can scan, and it is what the firmware really sends. See the amendment above for why it is not in the README.
 - Add a screen-flow diagram next to the architecture diagram, in Mermaid like the existing one, so both render on GitHub.
 - Put first-flash steps in the existing "Flashing notes", ordered as numbered steps, using the vendor's BOOT procedure and `esphome run`.
 - Keep versions as already recorded; do not add more.
@@ -54,7 +54,7 @@ Each point says where it was read. "Vendor page" is the display board's product 
 **Risks.** An API table can drift from the firmware. Mitigation: a check in `scripts/check.sh` that every URL path in the YAML appears in the README table (see section 5).
 
 **Amendment 2026-11-14, owner's answers**
-- The API reference is too large for the README. It goes in `docs/API.md`, linked from the README. The README keeps a short "good to know" list.
+- The API reference is too large for the README. It goes in `docs/reference/API.md`, linked from the README. The README keeps a short "good to know" list.
 - Case fastening: magnets are suggested, anything else is fine. No size or count was given, so the BOM says so and does not invent one.
 - Later amendment: measuring the v10 mesh showed no magnet pockets that join parts, and the owner said magnets in the base recesses cannot hold the unit. Magnets were dropped, and the case is fastened with M3 screws (see the ledger rows OI-11 to OI-13).
 - No filament rows in the BOM. A supply rating was not answered, so it is not added.
@@ -71,7 +71,7 @@ Filament Selector
   Setup (7 steps)                            step 5 points to the numbered flash steps
   What to change and where                    unchanged
   Tagging a spool                             + request body, how to find the spool id
-  Good to know + link to docs/API.md          NEW  (short list; the tables live in docs/API.md)
+  Good to know + link to docs/reference/API.md          NEW  (short list; the tables live in docs/reference/API.md)
   Flashing notes                              reworked into numbered first-flash steps
   Without Home Assistant                      unchanged
   Troubleshooting                             + 2 rows
@@ -112,7 +112,7 @@ Confirm -> ESP32 -> POST Bambuddy slot-assignments -> Bambuddy checks the spool 
 ```
 
 ## 5. Steps (each its own commit, check green between)
-1. `docs/API.md` with the reference tables, a short "good to know" list in the README, and a `scripts/check.sh` step that fails if a URL path used in the YAML is missing from `docs/API.md`.
+1. `docs/reference/API.md` with the reference tables, a short "good to know" list in the README, and a `scripts/check.sh` step that fails if a URL path used in the YAML is missing from `docs/reference/API.md`.
 2. Screen-flow diagram.
 3. First-flash steps and the tagging request body.
 4. Two troubleshooting rows.
@@ -121,7 +121,7 @@ Confirm -> ESP32 -> POST Bambuddy slot-assignments -> Bambuddy checks the spool 
 ## 6. Risks and tests
 | Risk | Mitigation |
 |---|---|
-| `docs/API.md` drifts from the firmware | New check in `scripts/check.sh`: every `/api/v1/...` path in the YAML is in `docs/API.md` |
+| `docs/reference/API.md` drifts from the firmware | New check in `scripts/check.sh`: every `/api/v1/...` path in the YAML is in `docs/reference/API.md` |
 | A claim is wrong because a source was misread | Each API row cites the upstream route in the ledger row; owner flashes and tries the flow |
 | Flash steps untested on hardware | Written as the vendor's procedure with its source named; the ledger row says it was not run here |
 | Mermaid fails to render | Render check by eye on GitHub preview; ASCII version stays in this design doc |

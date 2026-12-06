@@ -6,7 +6,7 @@ Status column: **Have** is part of the existing filament reader build, **Ordered
 
 | Qty | Part | Status | Notes |
 |---|---|---|---|
-| 1 | LCDWiki ES3C40P 4.0" ESP32-S3 display board | Have | Data in `docs/DISPLAY_BOARD.md`. |
+| 1 | LCDWiki ES3C40P 4.0" ESP32-S3 display board | Have | Data in `docs/builds/verticalbuddy-display-board.md`. |
 | 1 | PN532 NFC module V3, I2C mode | Have | Switch 1 ON, switch 2 OFF. |
 | 1 | AITRIP 5 kg single-point bar load cell with HX711 board | Ordered | Cell body 75 x 12.7 x 12.7 mm (seller table). HX711 board 34 x 20.5 mm; its two corner holes (about 3.0 mm, read from a photo) take the printed pins. |
 | 1 | GY-SHT31-D temperature and humidity breakout | Have | Shares the PN532 I2C bus (address 0x44 against 0x24). Board size, hole and pads are assumed in the CAD. |
@@ -17,7 +17,7 @@ Status column: **Have** is part of the existing filament reader build, **Ordered
 
 | Qty | Part | Status | Notes |
 |---|---|---|---|
-| 4 colors, about 1 m each | 28 AWG fine-stranded silicone wire | Buy | Cuts in `docs/build-instructions.md` (A4). Bundle of four is about 1.8 mm across (assumed). |
+| 4 colors, about 1 m each | 28 AWG fine-stranded silicone wire | Buy | Cuts in `docs/builds/verticalbuddy-assembly.md` (A4). Bundle of four is about 1.8 mm across (assumed). |
 | 2 or more | 1.25 mm pitch (MX1.25) 4-pin pigtail | Buy | One for P4 (I2C), one for the second 4-pin socket assumed to be Expand. Buy extras for fit testing. |
 | Assorted | Heat shrink, 1.5 to 3 mm | Buy | Splices and strain relief. |
 | 1 | Soldering iron and solder | Have | Wiring only; the screen pegs need no staking. |
@@ -35,7 +35,7 @@ Status column: **Have** is part of the existing filament reader build, **Ordered
 
 ## Tools
 
-These come from the tool list at the start of `docs/build-instructions.md`.
+These come from the tool list at the start of `docs/builds/verticalbuddy-assembly.md`.
 
 | Tool | Used for |
 |---|---|

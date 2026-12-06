@@ -20,14 +20,14 @@ Keep each diagram and picture to one subject: one flow per diagram, one screen p
 | Content | Home |
 |---|---|
 | What the unit is, the two builds, links to the guides (kept short) | `README.md` |
-| Building the reader: parts, wiring, case, reader-only screens | `docs/READER.md` |
-| Building VerticalBuddy: parts, wiring, scale configuration, its screens and troubleshooting | `hardware/verticalbuddy/README.md` |
-| Services, configuration, tagging, flashing, shared troubleshooting | `docs/SETUP.md` |
-| Screens, result messages, shared behavior | `docs/USING.md` |
-| Parts and quantities | `docs/BOM.md` (reader), `hardware/verticalbuddy/docs/BOM.md` (VerticalBuddy) |
-| Every outside call and its behavior | `docs/API.md` |
-| Wiring | `docs/wiring-diagram.svg` (reader) and `docs/wiring-diagram-verticalbuddy.svg`, with the pin tables in `docs/READER.md` and VerticalBuddy's `docs/build-instructions.md` |
-| Case files, print settings, fastening | `cad/reader-case/README.md` |
+| Building the reader: parts, wiring, case, reader-only screens | `docs/builds/reader.md` |
+| Building VerticalBuddy: parts, wiring, scale configuration, its screens and troubleshooting | `docs/builds/verticalbuddy.md` |
+| Services, configuration, tagging, flashing, shared troubleshooting | `docs/guides/SETUP.md` |
+| Screens, result messages, shared behavior | `docs/guides/USING.md` |
+| Parts and quantities | `docs/reference/bom-reader.md` (reader), `docs/reference/bom-verticalbuddy.md` (VerticalBuddy) |
+| Every outside call and its behavior | `docs/reference/API.md` |
+| Wiring | `docs/reference/wiring-reader.svg` (reader) and `docs/reference/wiring-verticalbuddy.svg`, with the pin tables in `docs/builds/reader.md` and `docs/builds/verticalbuddy-assembly.md` |
+| Case files, print settings, fastening | `docs/builds/reader-case.md` |
 | Rules for working here | `CLAUDE.md`, `docs/ENGINEERING_STANDARDS.md` |
 | A plan for a change, written before the code | `docs/design/NN-name.md` |
 | Open work, finished work | `docs/OPEN_ITEMS.md`, `docs/TASK_LEDGER.md` |
@@ -39,35 +39,35 @@ Other files link to the home instead of repeating the fact.
 
 | Change | Update |
 |---|---|
-| A key or default in the firmware that a user may edit | The "What to change and where" tables in `docs/SETUP.md` (or the VerticalBuddy guide for its own keys) and the `CHANGE ME` comment in the YAML |
-| An outside call (path, header, body, timing) | `docs/API.md`, and the architecture diagram in `README.md` if the flow changes |
-| A screen or a message the unit shows (and its mock picture in `docs/images/screens/`, one file per screen) | The screen-flow diagram, the result-message table and the behavior bullets in `docs/USING.md`, or the "On the screen" section of the build's guide if only one build shows it |
+| A key or default in the firmware that a user may edit | The "What to change and where" tables in `docs/guides/SETUP.md` (or the VerticalBuddy guide for its own keys) and the `CHANGE ME` comment in the YAML |
+| An outside call (path, header, body, timing) | `docs/reference/API.md`, and the architecture diagram in `README.md` if the flow changes |
+| A screen or a message the unit shows (and its mock picture in `docs/images/screens/`, one file per screen) | The screen-flow diagram, the result-message table and the behavior bullets in `docs/guides/USING.md`, or the "On the screen" section of the build's guide if only one build shows it |
 | The look: a color, a font size, the header, a bottom-row button or the slot card | The substitutions at the top of `firmware/common/station.yaml` (`c_` colors, `f_` font roles) or the shared pieces in `firmware/common/parts/`, the three colors repeated in `firmware/station.h`, and the screen mocks (`python3 scripts/mock_screens.py`). `scripts/check_patterns.py` fails when a screen goes around them. |
 | Wiring, a pin or a socket | The SVG, the build's pin table, the BOM if parts change, and the troubleshooting rows |
-| A part or a quantity | `docs/BOM.md`, and `cad/reader-case/README.md` if it is a printed part or a fastener |
-| A printed file or a print setting | The tables in `cad/reader-case/README.md`, and the BOM if fastener sizes change |
-| A minimum or tested software version | The software table and tested-versions sentence in `docs/SETUP.md`, and the header of `docs/API.md` |
+| A part or a quantity | `docs/reference/bom-reader.md`, and `docs/builds/reader-case.md` if it is a printed part or a fastener |
+| A printed file or a print setting | The tables in `docs/builds/reader-case.md`, and the BOM if fastener sizes change |
+| A minimum or tested software version | The software table and tested-versions sentence in `docs/guides/SETUP.md`, and the header of `docs/reference/API.md` |
 | A new feature or a changed behavior | A design document first, listed in the overview's document map |
 | Anything finished | A ledger row, and remove it from the open-items list |
 | A fact that could not be verified | Say so next to the claim, and add an open-items row if the owner can settle it |
 
 ## VerticalBuddy: CAD, attachments and the 3MF
 
-VerticalBuddy (`hardware/verticalbuddy/`) builds its printed parts and its Bambu Studio project from scripts, so its facts have homes in code as well as in documents. Change the home first, then each dependent, then run `python3 scripts/vb_sync_check.py`.
+VerticalBuddy's printed parts and its Bambu Studio project are built from scripts in `cad/verticalbuddy/src/`, so its facts have homes in code as well as in documents. Change the home first, then each dependent, then run `python3 scripts/vb_sync_check.py`.
 
 | Fact | Home | Must also agree |
 |---|---|---|
-| Part list, dimensions | `cad/verticalbuddy/src/build_model.py` and `cad/verticalbuddy/stl/` | `cad/verticalbuddy/3mf/`, `docs/BOM.md`, `docs/build-instructions.md`, the images in `docs/images/` |
-| Parts, quantities, screws | `docs/BOM.md` | `docs/build-instructions.md`, `cad/verticalbuddy/attach/BOM.pdf`, the 3MF |
-| Steps | `docs/build-instructions.md` | `cad/verticalbuddy/attach/Assembly.pdf`, the 3MF, `docs/images/` |
+| Part list, dimensions | `cad/verticalbuddy/src/build_model.py` and `cad/verticalbuddy/stl/` | `cad/verticalbuddy/3mf/`, `docs/reference/bom-verticalbuddy.md`, `docs/builds/verticalbuddy-assembly.md`, the images in `docs/images/verticalbuddy/` |
+| Parts, quantities, screws | `docs/reference/bom-verticalbuddy.md` | `docs/builds/verticalbuddy-assembly.md`, `cad/verticalbuddy/attach/BOM.pdf`, the 3MF |
+| Steps | `docs/builds/verticalbuddy-assembly.md` | `cad/verticalbuddy/attach/Assembly.pdf`, the 3MF, `docs/images/verticalbuddy/` |
 | Project tab of the 3MF (title, description, pictures) | `cad/verticalbuddy/src/make3mf.py` and `cad/verticalbuddy/attach/description.html` | the documents it is built from |
-| Wiring, pins | the repository's `docs/wiring-diagram-verticalbuddy.svg`, `docs/DISPLAY_BOARD.md`, `firmware/common/scale-sht31.yaml` | `docs/build-instructions.md` Part A, `cad/verticalbuddy/attach/Wiring.pdf`, the 3MF |
-| Print settings | `cad/verticalbuddy/src/make3mf.py` | the print settings table in `docs/build-instructions.md` |
+| Wiring, pins | `docs/reference/wiring-verticalbuddy.svg`, `docs/builds/verticalbuddy-display-board.md`, `firmware/common/scale-sht31.yaml` | `docs/builds/verticalbuddy-assembly.md` Part A, `cad/verticalbuddy/attach/Wiring.pdf`, the 3MF |
+| Print settings | `cad/verticalbuddy/src/make3mf.py` | the print settings table in `docs/builds/verticalbuddy-assembly.md` |
 
-Paths in the first two columns are inside `hardware/verticalbuddy/` unless they say otherwise. After a change:
+After a change:
 1. A CAD change: re-run the install tests, regenerate the STLs, then the images, then the 3MF.
-2. A document change: rebuild the attachments with `python3 cad/verticalbuddy/build_attachments.py` (needs pandoc and wkhtmltopdf), then the 3MF with `python3 cad/verticalbuddy/make3mf.py` (needs trimesh and numpy).
-3. A render change: `cad/verticalbuddy/src/export_scene.py`, `cad/verticalbuddy/src/make_screen_ui.py`, then `cad/verticalbuddy/src/render_scene.py` (needs bpy), and copy `assembled.png` to `docs/images/s7_assembled.png`.
+2. A document change: rebuild the attachments with `python3 cad/verticalbuddy/src/build_attachments.py` (needs pandoc and wkhtmltopdf), then the 3MF with `python3 cad/verticalbuddy/src/make3mf.py` (needs trimesh and numpy).
+3. A render change: `cad/verticalbuddy/src/export_scene.py`, `cad/verticalbuddy/src/make_screen_ui.py`, then `cad/verticalbuddy/src/render_scene.py` (needs bpy), and copy `assembled.png` to `docs/images/verticalbuddy/s7_assembled.png`.
 4. Record the rebuild with `python3 scripts/vb_sync_check.py write`, then run it without `write` and read every line. A SKIP is not a pass; fix the failure, not the checker.
 
 Generated files go to their folder (STLs to `cad/verticalbuddy/stl/`, the project to `cad/verticalbuddy/3mf/`), never next to the source, and scripts use paths relative to their own folder. Nothing in VerticalBuddy has been printed, so a CAD claim says it was computed. The owner has no calipers: never ask for a caliper measurement.
@@ -89,9 +89,9 @@ Generated files go to their folder (STLs to `cad/verticalbuddy/stl/`, the projec
 - a finished open item has no ledger row, or a design document is missing from the overview's document map;
 - a live document carries a stale fact, or a source file passes the line limit;
 - a document cites a line number;
-- a `/api/v1/` path in the firmware is missing from `docs/API.md`;
-- a result message in the firmware is missing from the message table in `docs/USING.md`;
-- a `CHANGE ME` key in the firmware is missing from `docs/SETUP.md` and the VerticalBuddy guide;
+- a `/api/v1/` path in the firmware is missing from `docs/reference/API.md`;
+- a result message in the firmware is missing from the message table in `docs/guides/USING.md`;
+- a `CHANGE ME` key in the firmware is missing from `docs/guides/SETUP.md` and the VerticalBuddy guide;
 - `firmware/secrets.yaml` is tracked, or either unit fails `esphome config`;
 - `scripts/vb_sync_check.py` finds VerticalBuddy's STLs, attachments or 3MF out of step with their sources.
 

@@ -23,16 +23,16 @@ The plain reader (display board, PN532, printed case in `cad/reader-case`) gets 
 2. **Shared code never names a sensor.** A lambda that mentions `id(scale_g)` does not compile on a unit without the sensor. So the scale package writes its readings into globals that the shared body owns (gross grams, stable flag, raw reading, shelf temperature and humidity), and the shared code reads only those. With no scale package, they stay at "no reading".
 3. **A `has_scale` substitution switches the scale screens off.** `"true"` in `verticalbuddy.yaml`, `"false"` in `filament-selector.yaml`. Lambdas test it (`if (${has_scale})`), so the compiler drops the dead branch. It hides the shelf reading, the scale bar and Scale button, the Spool screen's gross, net, Zero and Save weight, the New spool tab, the Confirm screen's weight line and the Load screen's scale line, and changes the Load text. Widget positions that differ (the taller slot cards) come from substitutions.
 4. **Device names.** The reader keeps `filament-selector`, so the reader already in Home Assistant stays the same device. VerticalBuddy becomes `verticalbuddy`. See Q1: if the one display board moves from the reader case into VerticalBuddy, Home Assistant will see a new device.
-5. **VerticalBuddy moves into this repository** as `hardware/verticalbuddy/`, next to the reader's `cad/reader-case/`. The owner asked for one repository with two options on 2026-11-29. The folder is about 38 MB and 212 files today (measured on the owner's Mac), not under git.
+5. **VerticalBuddy moves into this repository** as `cad/verticalbuddy/` and `docs/builds/verticalbuddy*.md` (the layout of design 09), next to the reader's `cad/reader-case/`. The owner asked for one repository with two options on 2026-11-29. The folder is about 38 MB and 212 files today (measured on the owner's Mac), not under git.
    - **Kept as it is inside the folder:** `cad/` (scripts, `stl/`, `3mf/`, `attach/`, `template/`, `ref/`, `render/`) and `docs/` (BOM, build instructions, display board data, images, its design history 01 to 15). Its scripts use paths relative to their own folder, so they keep working after the move; `scripts/sync_check.py` and the paths it checks are re-pointed.
    - **Merged into the repository's single homes:** its `OPEN_ITEMS.md` and `TASK_LEDGER.md` rows move into `docs/OPEN_ITEMS.md` and `docs/TASK_LEDGER.md` with a `VB-` prefix (hard rule 5: status lives in one place). Its `CLAUDE.md` rules that differ (no calipers; the CAD regenerate checklist; its one-home table) move into `CLAUDE.md` and `docs/DOCUMENTATION_GUIDE.md` under a VerticalBuddy heading.
-   - **Retired:** its `firmware/` copy and patch, superseded by `firmware/verticalbuddy.yaml`; its wiring diagram moves to `docs/` next to the reader's, as `wiring-diagram-verticalbuddy.svg`.
+   - **Retired:** its `firmware/` copy and patch, superseded by `firmware/verticalbuddy.yaml`; its wiring diagram moves to `docs/` next to the reader's, as `wiring-verticalbuddy.svg`.
    - **Left out (Q2):** `cad/verticalbuddy/archive/` (18 MB of older designs) and `cad/verticalbuddy/logs/`, which stay on the Mac.
    - **Copy of the display body:** VerticalBuddy builds from its own copy of `build_case.py` (`cad/verticalbuddy/src/ref/`). After the move it can import `cad/reader-case/src/build_case.py` directly, so the display body has one home. Done only if the regenerated STLs match the current ones.
    - **Public repository:** this repository is public. Before the move, the two VerticalBuddy 3MF projects are checked for a Bambu account id and other personal data, as was done for the reader's case file (OI-23), and nothing with the owner's name, addresses or keys goes in.
 6. **The reader keeps Type it.** It needs no scale and fixes the record that VerticalBuddy (or any scale) needs later. Proposed; see Q3.
 
-### BOM check (done 2026-11-29, by reading both BOMs against the firmware, design 05 and VerticalBuddy's `docs/build-instructions.md`; no part was measured)
+### BOM check (done 2026-11-29, by reading both BOMs against the firmware, design 05 and VerticalBuddy's `docs/builds/verticalbuddy-assembly.md`; no part was measured)
 
 | Where | Finding | Fix |
 |---|---|---|
@@ -43,7 +43,7 @@ The plain reader (display board, PN532, printed case in `cad/reader-case`) gets 
 | VerticalBuddy BOM | Build instructions list tools the BOM does not: a heat-set insert tip, a 2.5 mm hex key, flux, flush cutters, wire strippers, a multimeter, thin CA glue. | Add a Tools table. |
 | VerticalBuddy BOM | The SHT31 row is TBD. | The owner has the board (Q4): status Have. |
 | VerticalBuddy BOM | The heat-set insert count (12) matches build step B2 (2 pedestal, 4 base posts, 2 per cap, 2 sensing plate). The plate screw count (8) matches B3. | No change. |
-| VerticalBuddy `cad/verticalbuddy/attach/BOM.pdf` | Built from `docs/BOM.md`, so it goes stale when the BOM changes. | Rebuild with `cad/verticalbuddy/src/build_attachments.py` after the BOM edit, per VerticalBuddy's checklist. |
+| VerticalBuddy `cad/verticalbuddy/attach/BOM.pdf` | Built from `docs/reference/bom-reader.md`, so it goes stale when the BOM changes. | Rebuild with `cad/verticalbuddy/src/build_attachments.py` after the BOM edit, per VerticalBuddy's checklist. |
 
 ### Alternatives rejected
 - One file with every scale entry kept and the sensors marked `disabled_by_default`: the HX711 would still be read on two GPIOs the reader does not wire, and the screens would still need switching.
@@ -121,7 +121,7 @@ station.yaml lambdas -> read the globals only; scale-only branches under if (${h
 1. **Split without changing behavior.** Move the shared body to `firmware/common/station.yaml` and the sensors to `firmware/common/scale-sht31.yaml`, add the globals bridge, and make `firmware/verticalbuddy.yaml`. Check: `esphome config`, and the host syntax compile of the generated code.
 2. **Reader build.** `firmware/filament-selector.yaml` with `has_scale: "false"`, the reader layout and texts (US-15 to US-19). Same checks.
 3. **Checks.** `scripts/check.sh` validates both top files and scans `common/` for messages and API paths.
-4. **Bring VerticalBuddy in.** Check the 3MF files for personal data, then copy the folder into `hardware/verticalbuddy/` (decision 5), merge its status rows and rules, re-point `sync_check.py`, and add it to `scripts/check.sh`.
+4. **Bring VerticalBuddy in.** Check the 3MF files for personal data, then copy the folder into `cad/verticalbuddy/` and its documents into `docs/` (decision 5), merge its status rows and rules, re-point `sync_check.py`, and add it to `scripts/check.sh`.
 5. **Documents.** README (two options, which file to flash, which case to print), both BOMs (findings above, rebuilt `BOM.pdf`), design 05 cross-reference, `docs/PROJECT_OVERVIEW.md`, open items, ledger, mocks into `docs/images/`.
 
 ## 6. Risks and tests
@@ -146,7 +146,7 @@ Tests: `scripts/check.sh`, `esphome config` on both files, the host syntax compi
 | Every story has a step | US-15 to US-19 step 2; US-20 step 1; US-21 step 5; the merge step 4 | Cross-read sections 1 and 5 |
 | Every reader screen has a way back to Main | Yes | Section 3 |
 | VerticalBuddy folder size and contents | About 38 MB, 212 files; `cad/verticalbuddy/archive` 18 MB, each 3MF about 5 MB; not a git repository | Listed on the owner's Mac, 2026-11-29 |
-| BOM findings sourced | Both BOMs, `docs/build-instructions.md` (VerticalBuddy), design 05 decision 10 | Read 2026-11-29 |
+| BOM findings sourced | Both BOMs, `docs/builds/verticalbuddy-assembly.md` (VerticalBuddy), design 05 decision 10 | Read 2026-11-29 |
 | Split does not change VerticalBuddy | The merged configuration of `firmware/verticalbuddy.yaml` (`esphome config --show`) differs from the single file before the split only in the intended places: the bridge globals, the widget ids added for the reader layout, the `${has_scale}` guards and the sensor reads moved to `common/scale-sht31.yaml`. Packages merged the `globals:` and `script:` lists from both files. | Diff of the two validated configurations, 2026-11-29 |
 | Both builds compile on the host | The generated `main.cpp` of each unit passes `g++ -fsyntax-only` against ESPHome 2026.11.1's headers and the LVGL 9.6.0 headers, with one harmless deprecation warning. The reader's program names none of the scale or SHT31 sensors; VerticalBuddy's does. | ESPHome host-platform output and g++, 2026-11-29 |
 | VerticalBuddy files safe to publish | Both 3MFs carry an empty `DesignerUserId`; the only name in them is the designer handle "Michael3DPrint". No file brought in contains a home path, a LAN address or an email address. `cad/verticalbuddy/archive` and `cad/verticalbuddy/logs` were left out (Q2). | Text scan of the unpacked 3MFs and of every file copied, 2026-11-29 |

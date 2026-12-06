@@ -1,16 +1,16 @@
 # VerticalBuddy
 
-VerticalBuddy is the option with the spool scale and the shelf temperature and humidity sensor: the same display board and PN532 as the reader, in a printed body that holds one spool upright on a load cell. Flash `firmware/verticalbuddy.yaml` from the repository root. Nothing here has been printed, assembled or flashed (see the VB rows in the repository's `docs/OPEN_ITEMS.md`). The services, the shared configuration, flashing and troubleshooting are in [SETUP.md](../../docs/SETUP.md), and the screens both builds share in [USING.md](../../docs/USING.md).
+VerticalBuddy is the option with the spool scale and the shelf temperature and humidity sensor: the same display board and PN532 as the reader, in a printed body that holds one spool upright on a load cell. Flash `firmware/verticalbuddy.yaml` from the repository root. Nothing here has been printed, assembled or flashed (see the VB rows in the repository's `docs/OPEN_ITEMS.md`). The services, the shared configuration, flashing and troubleshooting are in [SETUP.md](../guides/SETUP.md), and the screens both builds share in [USING.md](../guides/USING.md).
 
 ## Parts, build and wiring
 
-Parts are in [docs/BOM.md](docs/BOM.md) and the build in [docs/build-instructions.md](docs/build-instructions.md), whose Part A is the wiring. The diagram is [wiring-diagram-verticalbuddy.svg](../../docs/wiring-diagram-verticalbuddy.svg): the PN532 on the I2C socket as on the reader, the SHT31 on the same bus (address 0x44), and the HX711 on the Expand socket (DT on GPIO14, SCK on GPIO21, powered from 3V3).
+Parts are in [docs/reference/bom-verticalbuddy.md](../reference/bom-verticalbuddy.md) and the build in [docs/builds/verticalbuddy-assembly.md](verticalbuddy-assembly.md), whose Part A is the wiring. The diagram is [wiring-verticalbuddy.svg](../reference/wiring-verticalbuddy.svg): the PN532 on the I2C socket as on the reader, the SHT31 on the same bus (address 0x44), and the HX711 on the Expand socket (DT on GPIO14, SCK on GPIO21, powered from 3V3).
 
-![VerticalBuddy wiring](../../docs/wiring-diagram-verticalbuddy.svg)
+![VerticalBuddy wiring](../reference/wiring-verticalbuddy.svg)
 
 ## Configuration
 
-The keys every build needs (server addresses, printer, API key) are in [SETUP.md](../../docs/SETUP.md#what-to-change-and-where). VerticalBuddy adds one key in `firmware/verticalbuddy.yaml`:
+The keys every build needs (server addresses, printer, API key) are in [SETUP.md](../guides/SETUP.md#what-to-change-and-where). VerticalBuddy adds one key in `firmware/verticalbuddy.yaml`:
 
 | Where | What to change |
 |---|---|

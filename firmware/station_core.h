@@ -327,7 +327,7 @@ inline std::string ams_data_text(const std::string &type, const std::string &sub
 
 // Bambuddy's list of slot assignments (GET .../spoolman/inventory/slot-assignments/all) to the
 // Spoolman spool id in each of the four trays of AMS unit 0. 0 means nothing assigned.
-// The field names come from a Bambuddy issue sample and are read defensively; see docs/API.md.
+// The field names come from a Bambuddy issue sample and are read defensively; see docs/reference/API.md.
 template<typename A> void slot_spool_ids(A arr, int printer_id, int out[4]) {
   for (int i = 0; i < 4; i++) out[i] = 0;
   for (auto a : arr) {

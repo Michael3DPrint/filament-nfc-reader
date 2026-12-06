@@ -3,7 +3,7 @@
 # slots, weighs a scanned spool and saves its remaining filament, writes and links new tags (OpenTag3D,
 # as the mybambuddy app does) and assigns spools to AMS slots.
 # The screens and logic are shared with the reader (common/station.yaml); the scale and SHT31 are in
-# common/scale-sht31.yaml. See ../hardware/verticalbuddy/README.md for wiring and ../docs/SETUP.md for services and setup.
+# common/scale-sht31.yaml. See ../docs/builds/verticalbuddy.md for wiring and ../docs/guides/SETUP.md for services and setup.
 # Search this file for "CHANGE ME" to find the values you must edit.
 
 substitutions:

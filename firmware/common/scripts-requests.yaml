@@ -1,4 +1,4 @@
-# Bambuddy and Spoolman calls for status, lookup, assign and tag linking (see docs/API.md).
+# Bambuddy and Spoolman calls for status, lookup, assign and tag linking (see docs/reference/API.md).
 # Part of the shared body; listed in common/station.yaml.
 script:
   - id: poll_status

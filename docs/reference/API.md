@@ -33,7 +33,7 @@ Body of call 3 (JSON):
 | `tray_id` | selected slot minus 1 (0 to 3) | Slot in that unit |
 | `move` | `true` | The spool leaves any other slot it was in. Needs Bambuddy 1.3.0 or newer. |
 
-For spools kept in Bambuddy's own inventory, the unit file carries a commented alternative for call 3, `/api/v1/inventory/assignments` with the field `spool_id`; [SETUP.md](SETUP.md#only-if-your-setup-differs) explains what else that setup needs.
+For spools kept in Bambuddy's own inventory, the unit file carries a commented alternative for call 3, `/api/v1/inventory/assignments` with the field `spool_id`; [SETUP.md](../guides/SETUP.md#only-if-your-setup-differs) explains what else that setup needs.
 
 The firmware allows each request 10 s and accepts up to 65536 bytes in the status and spool-list replies, 32768 in call 8, 16384 in calls 4, 5, 7 and 9, and 4096 in calls 3 and 6. It polls the NFC reader every second.
 
@@ -55,7 +55,7 @@ One NDEF record, MIME type `application/opentag3d`, with the 102-byte OpenTag3D 
 | 0x5E | 2 | weight in grams | `label_weight`, else 1000 |
 | 0x60 | 1 | print temperature / 5, 0 | |
 
-With the NDEF framing the record needs 144 bytes on an NTAG, which an NTAG213 holds exactly. How the write is checked and retried is in [USING.md](USING.md#writing-a-tag).
+With the NDEF framing the record needs 144 bytes on an NTAG, which an NTAG213 holds exactly. How the write is checked and retried is in [USING.md](../guides/USING.md#writing-a-tag).
 
 ## Calls you make once, by hand
 
@@ -77,7 +77,7 @@ Add `-H "X-API-Key: <key>"` if authentication is on. The request writes to your 
 
 ## Reply edge cases
 
-The behavior these calls cause on the screen is listed in [USING.md](USING.md#behavior-you-will-notice). Two edge cases come only from reading the code:
+The behavior these calls cause on the screen is listed in [USING.md](../guides/USING.md#behavior-you-will-notice). Two edge cases come only from reading the code:
 
 - The status reply can contain an AMS tray whose `exists` value is unknown (null). The firmware treats that as not present and shows "Empty". This comes from reading the code and has not been seen on hardware.
 - A spool list larger than the 65536-byte buffer is most likely cut off, which would show "Lookup failed: bad reply". This is inferred from the buffer size and has not been reproduced.

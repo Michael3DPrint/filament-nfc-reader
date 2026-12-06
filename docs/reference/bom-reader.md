@@ -13,7 +13,7 @@ The build needs a display board, a PN532 module, a cable, NFC tags and a USB-C s
 | 1 | USB-C cable and a 5 V supply | Powers the whole unit. |
 | 1 | Soldering iron and solder | Required for the four joints between the cable's bare leads and the PN532. |
 
-The spool scale and shelf temperature and humidity are the VerticalBuddy option, with its own parts list in [hardware/verticalbuddy/docs/BOM.md](../hardware/verticalbuddy/docs/BOM.md). This reader build does not use them.
+The spool scale and shelf temperature and humidity are the VerticalBuddy option, with its own parts list in [docs/reference/bom-verticalbuddy.md](bom-verticalbuddy.md). This reader build does not use them.
 
 ## Helpful
 
@@ -24,14 +24,14 @@ The spool scale and shelf temperature and humidity are the VerticalBuddy option,
 
 ## Case
 
-The printed case has five rigid parts, described in [cad/reader-case](../cad/reader-case/README.md). The fastener sizes below were measured from the v20 file.
+The printed case has five rigid parts, described in [cad/reader-case](../builds/reader-case.md). The fastener sizes below were measured from the v20 file.
 
 | Qty | Part | Notes |
 |---|---|---|
-| 4 | M3 x 8 mm screws, low-profile heads | Hold the display board to the standoffs, as [How the parts hold together](../cad/reader-case/README.md#how-the-parts-hold-together) describes. |
+| 4 | M3 x 8 mm screws, low-profile heads | Hold the display board to the standoffs, as [How the parts hold together](../builds/reader-case.md#how-the-parts-hold-together) describes. |
 | 1 | M3 x 6 mm screw, low-profile head | Stops the NFC arm sliding back off the case body. |
-| 1, optional | Superglue (cyanoacrylate) | An untested alternative to the arm-to-body screw, discussed in [How the parts hold together](../cad/reader-case/README.md#how-the-parts-hold-together). |
-| 4, optional | Stick-on feet, up to 9 mm across and 1.2 mm thick | They fit the recesses described in [Feet recesses](../cad/reader-case/README.md#feet-recesses). No foot size has been test-fitted. |
+| 1, optional | Superglue (cyanoacrylate) | An untested alternative to the arm-to-body screw, discussed in [How the parts hold together](../builds/reader-case.md#how-the-parts-hold-together). |
+| 4, optional | Stick-on feet, up to 9 mm across and 1.2 mm thick | They fit the recesses described in [Feet recesses](../builds/reader-case.md#feet-recesses). No foot size has been test-fitted. |
 
 ## Prototyping only
 

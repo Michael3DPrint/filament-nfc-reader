@@ -65,7 +65,7 @@ After the CAD for sections 2 to 4: rerun `check.py` and `install_test.py` with t
 
 ## 11. Modeled results (computed on the CAD, 2026-11-29)
 
-Owner instruction: no calipers are available, so the open measurements in section 9 are replaced by data from the project's case notes (`docs/DISPLAY_BOARD.md`) and by first-print checks.
+Owner instruction: no calipers are available, so the open measurements in section 9 are replaced by data from the project's case notes (`docs/builds/verticalbuddy-display-board.md`) and by first-print checks.
 
 | Item | Result |
 |---|---|

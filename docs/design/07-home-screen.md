@@ -24,7 +24,7 @@ The Main screen shows the AMS slots at the top, as it does now, and puts two lar
 2. **Config opens the Scale screen directly.** The Scale screen is the only setup task today, so a menu with one entry would add a tap for nothing. If a second setting appears, Config becomes a list at that point.
 3. **The reader has no Config.** It has no scale, so `has_scale: "false"` hides Config and Scan spool takes the full width. Shared code decides this with the same `${has_scale}` test design 06 uses.
 4. **The live scale reading moves from the Main bottom bar to the Scale screen.** The bar is the space the buttons take. This supersedes design 05 US-3, which asked for the weight on the home screen (see Q1).
-5. **No outside calls change.** The new Scan screen reuses the lookup and result messages in `docs/API.md`.
+5. **No outside calls change.** The new Scan screen reuses the lookup and result messages in `docs/reference/API.md`.
 
 6. **One pattern for loading, and the button rules.** The `assign` script has exactly one caller, the Loaded into AMS button on the Insert into AMS screen, so a spool reaches the AMS the same way from a tapped slot or from the Spool screen. The rules the screens follow (checked on 2026-12-05 by reading every page file, not on the device):
 
@@ -100,7 +100,7 @@ No new calls. Scan spool sets the same state an idle scan uses (`selected_slot` 
 2. Add the Scan spool screen and its Back button; route a recognized tag to the Spool screen.
 3. Point Config at the Scale screen; remove the bottom bar and Scale button from Main.
 4. Add the "Next:" line (US-26): `next_step` in `firmware/station_core.h`, used by `show_spool`, with host tests.
-5. Update the screen mocks `vb-01-main` and `reader-01-main` in `docs/images/screens/`, the screen-flow diagram and behavior text in `docs/USING.md`, and `docs/design/05-station-ui.md` US-3.
+5. Update the screen mocks `vb-01-main` and `reader-01-main` in `docs/images/screens/`, the screen-flow diagram and behavior text in `docs/guides/USING.md`, and `docs/design/05-station-ui.md` US-3.
 
 ## 6. Risks and tests
 | Risk | Mitigation |

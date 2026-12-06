@@ -255,7 +255,7 @@ Assign  -> Pick slot -> Load screen -> Loaded -> POST <bambuddy>/api/v1/spoolman
 4. **Save weight and empty weight.** The weight PATCH with the blocks in US-6 and US-7, the empty weight editor with its Spoolman PATCH (US-12), the vendor default toggle and the catalog hints (US-13).
 5. **Write and link tag.** The untagged list, the OpenTag3D encoder and read-back check (the encoder as a small C++ header so its bytes can be compared with the app's test vectors), and the tag PATCH. Also Write tag on the Spool screen with its two confirmations (US-14).
 6. **Assign from Spool.** Pick slot, then the Load screen; Loaded sends the assignment.
-7. **Documents.** README flow, message table, `CHANGE ME` table, `docs/API.md`, the standards amendment, open items and ledger. Each step also updates the documents it touches so `scripts/check.sh` stays green.
+7. **Documents.** README flow, message table, `CHANGE ME` table, `docs/reference/API.md`, the standards amendment, open items and ledger. Each step also updates the documents it touches so `scripts/check.sh` stays green.
 
 ## 6. Risks and tests
 | Risk | Mitigation |

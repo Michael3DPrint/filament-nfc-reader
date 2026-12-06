@@ -1,4 +1,4 @@
-# Saving a spool's weight, empty weight or brand default, and loading the catalog hints (see docs/API.md).
+# Saving a spool's weight, empty weight or brand default, and loading the catalog hints (see docs/reference/API.md).
 # Part of the shared body; listed in common/station.yaml.
 script:
   # ----- Save weight (Bambuddy works out remaining = gross - empty spool weight) -----

@@ -53,7 +53,7 @@ So what: updates must be partial. Only the weight number and the fill bar change
 | F-07 | Works for spools of Bambu, Polymaker, Sunlu, Giantarm, Flashforge and Creality, matched by the owner's own NTAG sticker UID. | Per-brand table in section 5.5 |
 | F-08 | The tag is read from the flange face at a radius of 80 mm (20 mm in from the flange edge), with the reader at the bottom of the spool. | Read test (owner) |
 | F-09 | Writes go to the owner's servers only on a button press, never as a test. Verification uses a local mock. | `CLAUDE.md` rule 1 |
-| F-10 | Every new API path, message and `CHANGE ME` key is added to `docs/API.md` and the README in the firmware repo when built. | `scripts/check.sh` |
+| F-10 | Every new API path, message and `CHANGE ME` key is added to `docs/reference/API.md` and the README in the firmware repo when built. | `scripts/check.sh` |
 
 ## 5. Design
 
@@ -160,4 +160,4 @@ Acceptance, by who must act:
 
 1. Owner answers Q2, Q3 and Q8 in `01`, and runs the read-only list-size check (G-23).
 2. Mockup of the Spool page at 480 x 320.
-3. Firmware change in `filament-nfc-reader` after the design is approved, with `docs/API.md`, README, ledger and open-items updated and `scripts/check.sh` green.
+3. Firmware change in `filament-nfc-reader` after the design is approved, with `docs/reference/API.md`, README, ledger and open-items updated and `scripts/check.sh` green.
