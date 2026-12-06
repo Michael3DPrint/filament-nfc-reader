@@ -2,7 +2,7 @@
 World frame of VerticalBuddy = build_case frame shifted by -32 mm in y (the owner mesh Case_Body_assembled.stl starts at y = 0)."""
 import sys, os, numpy as np, trimesh
 os.environ.setdefault('CASE_OUT_DIR','/tmp/case_gen')
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ref'))   # build_case.py copied from the repo's hardware/case/scripts
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ref'))   # build_case.py copied from the repo's cad/reader-case/src
 import build_case as C
 from manifold3d import Manifold
 YSHIFT=-32.0

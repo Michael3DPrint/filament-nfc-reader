@@ -7,15 +7,17 @@ REPO=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R=os.path.join(REPO,'hardware','verticalbuddy')
 WIRING=os.path.join(REPO,'docs','wiring-diagram-verticalbuddy.svg')
 P=lambda *a: os.path.join(R,*a)
+CAD=os.path.join(REPO,'cad','verticalbuddy')
+C=lambda *a: os.path.join(CAD,*a)
 H=lambda f: hashlib.sha256(open(f,'rb').read()).hexdigest()
-MAN=P('cad','sync_manifest.json')
+MAN=C('sync_manifest.json')
 DOCSRC=['docs/BOM.md','docs/build-instructions.md','docs/DISPLAY_BOARD.md','../../docs/wiring-diagram-verticalbuddy.svg']
 ATT=['BOM.pdf','Assembly.pdf','Wiring.pdf']
 def current():
     m={'docs':{f:H(P(f)) for f in DOCSRC if os.path.exists(P(f))}}
-    m['stl']={os.path.basename(f):H(f) for f in sorted(glob.glob(P('cad','stl','*.stl')))}
-    m['attach']={a:H(P('cad','attach',a)) for a in ATT if os.path.exists(P('cad','attach',a))}
-    m['3mf']=H(P('cad','3mf','VerticalBuddy.3mf')) if os.path.exists(P('cad','3mf','VerticalBuddy.3mf')) else None
+    m['stl']={os.path.basename(f):H(f) for f in sorted(glob.glob(C('stl','*.stl')))}
+    m['attach']={a:H(C('attach',a)) for a in ATT if os.path.exists(C('attach',a))}
+    m['3mf']=H(C('3mf','VerticalBuddy.3mf')) if os.path.exists(C('3mf','VerticalBuddy.3mf')) else None
     return m
 if len(sys.argv)>1 and sys.argv[1]=='write':
     json.dump(current(),open(MAN,'w'),indent=1,sort_keys=True); print('manifest written'); sys.exit(0)
@@ -23,9 +25,9 @@ fails=[]; skips=[]
 def ok(n): print('PASS',n)
 def bad(n,d): fails.append(n); print('FAIL',n,'-',d)
 def skip(n,d): skips.append(n); print('SKIP',n,'-',d)
-texts=[f for f in glob.glob(P('**','*'),recursive=True) if os.path.isfile(f) and f.endswith(('.md','.py','.sh','.txt')) and os.sep+'archive'+os.sep not in f and 'sync_check.py' not in f]
+texts=[f for f in glob.glob(P('**','*'),recursive=True)+glob.glob(C('**','*'),recursive=True) if os.path.isfile(f) and f.endswith(('.md','.py','.sh','.txt')) and os.sep+'archive'+os.sep not in f and 'sync_check.py' not in f]
 # 1 single version: no old version names outside the archive
-hits=[(os.path.relpath(f,R),i+1) for f in texts for i,l in enumerate(open(f,errors='ignore')) if re.search(r'vb6|_v6\b|VerticalBuddy_v6|out_vb6',l)]
+hits=[(os.path.relpath(f,REPO),i+1) for f in texts for i,l in enumerate(open(f,errors='ignore')) if re.search(r'vb6|_v6\b|VerticalBuddy_v6|out_vb6',l)]
 bad('1 one version only (no vb6/_v6 names outside archive)',hits[:5]) if hits else ok('1 one version only')
 # 2 no em dashes in documents (owner preference)
 em=[os.path.relpath(f,R) for f in texts if '—' in open(f,errors='ignore').read()]
@@ -39,7 +41,7 @@ oi=open(os.path.join(REPO,'docs','OPEN_ITEMS.md')).read(); ids=set(re.findall(r'
 used={m for f in docs+[os.path.join(REPO,'docs','TASK_LEDGER.md')] for m in re.findall(r'\bVB-\d+',open(f).read())}
 miss=sorted(used-ids); bad('4 referenced VB ids exist in OPEN_ITEMS',miss) if miss else ok('4 referenced VB ids exist in OPEN_ITEMS')
 # 5 3MF structure and names match the STL set
-t=P('cad','3mf','VerticalBuddy.3mf')
+t=C('3mf','VerticalBuddy.3mf')
 if not os.path.exists(t): bad('5 3MF exists','missing')
 else:
     z=zipfile.ZipFile(t); n=z.namelist()
@@ -49,10 +51,10 @@ else:
     for a,fold in zip(ATT,['Bill of Materials','Assembly Guide','Others']):
         e=f'Auxiliaries/{fold}/{a}'
         if e not in n: probs.append('missing '+e)
-        elif os.path.exists(P('cad','attach',a)) and z.read(e)!=open(P('cad','attach',a),'rb').read(): probs.append(e+' differs from cad/attach')
+        elif os.path.exists(C('attach',a)) and z.read(e)!=open(C('attach',a),'rb').read(): probs.append(e+' differs from cad/verticalbuddy/attach')
     ms=z.read('Metadata/model_settings.config').decode()
     names=set(re.findall(r'<metadata key="name" value="([^"]+)"/>\s*<metadata key="extruder"',ms))
-    stl={os.path.basename(f)[:-4] for f in glob.glob(P('cad','stl','*.stl'))}-{'Base'}
+    stl={os.path.basename(f)[:-4] for f in glob.glob(C('stl','*.stl'))}-{'Base'}
     stl2=stl
     if names!=stl2: probs.append(f'objects differ from stl/: {sorted(names^stl2)}')
     if len(re.findall(r'<plate>',ms))!=4: probs.append('plate count is not 4')
@@ -82,7 +84,7 @@ else:
     for k,pl in enumerate(plates):
         boxes=[]
         for o in re.findall(r'object_id" value="(\d+)"',pl):
-            p=P('cad','stl',names[o]+'.stl')
+            p=C('stl',names[o]+'.stl')
             if not os.path.exists(p): continue
             w,h=ext(p); x,y=items[o]; boxes.append((o,names[o],x-w/2,x+w/2,y-h/2,y+h/2))
         for i in range(len(boxes)):
@@ -102,16 +104,16 @@ else:
     bad('6 sources, STLs, attachments and 3MF match the last recorded rebuild (rebuild, then write the manifest)',diff) if diff else ok('6 sources, STLs, attachments and 3MF match the last recorded rebuild')
 # 7 attachments are not older than the docs they come from (mtime, advisory)
 try:
-    att=min(os.path.getmtime(P('cad','attach',a)) for a in ATT); src=max(os.path.getmtime(P(f)) for f in DOCSRC)
+    att=min(os.path.getmtime(C('attach',a)) for a in ATT); src=max(os.path.getmtime(P(f)) for f in DOCSRC)
     bad('7 attachments newer than their source docs','a source doc is newer than the PDFs: rebuild attachments') if src>att+1 else ok('7 attachments newer than their source docs')
 except Exception as e: skip('7 attachment age',e)
 # 8 folder layout: every file is in its relative home
 bad8=[]
-top={'README.md','docs','cad','.DS_Store'}
+top={'README.md','docs','.DS_Store'}
 bad8+=['root:'+e for e in os.listdir(R) if e not in top]
-cadd={'stl','3mf','attach','template','ref','render','logs','__pycache__'}
-for e in os.listdir(P('cad')):
-    full=P('cad',e)
+cadd={'src','stl','3mf','attach','template','render','logs','__pycache__'}
+for e in os.listdir(CAD):
+    full=C(e)
     if os.path.isdir(full):
         if e not in cadd: bad8.append('cad/'+e)
     elif not e.endswith(('.py','.sh')) and e!='sync_manifest.json' and e!='.DS_Store': bad8.append('cad/'+e)
@@ -120,11 +122,12 @@ for e in os.listdir(P('docs')):
     if os.path.isdir(full):
         if e not in ('design','images','archive'): bad8.append('docs/'+e)
     elif not e.endswith('.md') and e!='.DS_Store': bad8.append('docs/'+e)
-for f in glob.glob(P('**','*'),recursive=True):
-    r=os.path.relpath(f,R)
-    if os.path.isfile(f) and r.endswith(('.png','.jpg','.svg')) and not r.startswith(('docs/images/','docs/archive/','cad/render/','cad/archive/','cad/ref/','cad/template/')): bad8.append(r)
-    if os.path.isfile(f) and r.endswith(('.stl','.3mf')) and not r.startswith(('cad/stl/','cad/3mf/','cad/archive/','cad/ref/')): bad8.append(r)
-absp=[os.path.relpath(f,R) for f in texts if f.endswith(('.py','.sh')) and re.search(r'/home/claude|/Users/',open(f,errors='ignore').read())]
+for base,rel in ((R,lambda f: os.path.relpath(f,R)),(CAD,lambda f: 'cad/verticalbuddy/'+os.path.relpath(f,CAD))):
+    for f in glob.glob(os.path.join(base,'**','*'),recursive=True):
+        r=rel(f)
+        if os.path.isfile(f) and r.endswith(('.png','.jpg','.svg')) and not r.startswith(('docs/images/','docs/archive/','cad/verticalbuddy/render/','cad/verticalbuddy/archive/','cad/verticalbuddy/src/ref/','cad/verticalbuddy/template/')): bad8.append(r)
+        if os.path.isfile(f) and r.endswith(('.stl','.3mf')) and not r.startswith(('cad/verticalbuddy/stl/','cad/verticalbuddy/3mf/','cad/verticalbuddy/archive/','cad/verticalbuddy/src/ref/')): bad8.append(r)
+absp=[os.path.relpath(f,REPO) for f in texts if f.endswith(('.py','.sh')) and re.search(r'/home/claude|/Users/',open(f,errors='ignore').read())]
 bad('8 folder layout: no loose files',bad8[:8]) if bad8 else ok('8 folder layout: no loose files')
 bad('9 no absolute paths in scripts',absp) if absp else ok('9 no absolute paths in scripts')
 print(f'\n{len(fails)} failed, {len(skips)} skipped')

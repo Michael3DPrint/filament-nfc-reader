@@ -387,18 +387,19 @@ slack is left to stow</td>
 </tbody>
 </table>
 <p>The run from the base mouth to the display sockets was routed on the
-CAD (<code>cad/harness.py</code>, voxel shortest path with 1.8 mm
-clearance, 2 mm grid): about 70 mm from the mouth up the open rear of
-the pillar to just behind the divider notch, then about 14 mm more to P4
-(about 84 mm in all) or about 34 mm more to the second socket (about 104
-mm in all; the second figure includes a fixed 20 mm estimate along the
-chamber, not routed geometry, which is <strong>assumed</strong> to be
-Expand, see <code>docs/DISPLAY_BOARD.md</code>). Both cables pass
-through the one divider notch (x -19.5 to -9, 10.5 mm wide). Add 40 to
-50 mm of slack at each end for the plug. The cuts (300 mm PN532, 280 mm
-HX711) are generous on purpose; trim after a dry fit.
-<strong>Verify</strong> against the real case. The cell pigtail is
-trimmed to 45 mm so its slack is about 17 mm.</p>
+CAD (<code>cad/verticalbuddy/src/harness.py</code>, voxel shortest path
+with 1.8 mm clearance, 2 mm grid): about 70 mm from the mouth up the
+open rear of the pillar to just behind the divider notch, then about 14
+mm more to P4 (about 84 mm in all) or about 34 mm more to the second
+socket (about 104 mm in all; the second figure includes a fixed 20 mm
+estimate along the chamber, not routed geometry, which is
+<strong>assumed</strong> to be Expand, see
+<code>docs/DISPLAY_BOARD.md</code>). Both cables pass through the one
+divider notch (x -19.5 to -9, 10.5 mm wide). Add 40 to 50 mm of slack at
+each end for the plug. The cuts (300 mm PN532, 280 mm HX711) are
+generous on purpose; trim after a dry fit. <strong>Verify</strong>
+against the real case. The cell pigtail is trimmed to 45 mm so its slack
+is about 17 mm.</p>
 <p>Twist each bundle loosely (about one twist per 15 mm). A bundle of
 four 28 AWG silicone wires is modeled as 1.8 mm across, and the lanes
 are sized for that, so add no sleeving along the length. Tin the bare
@@ -471,13 +472,14 @@ broken data line.</li>
 and label each end.</li>
 </ol>
 <h2>Assembly</h2><p>Status: these steps were replayed on the CAD meshes by
-<code>cad/install_test.py</code> and
-<code>cad/install_test_display.py</code> and by separate agent runs
-whose findings were applied (design 09 sections 31 and 32, design 10).
-Display board facts are in <code>docs/DISPLAY_BOARD.md</code>. Nothing
-here has been printed or assembled for real. Items marked
-<strong>verify</strong> were not checked against a real part. The
-previous instructions (the arm-based build) are kept in
+<code>cad/verticalbuddy/src/install_test.py</code> and
+<code>cad/verticalbuddy/src/install_test_display.py</code> and by
+separate agent runs whose findings were applied (design 09 sections 31
+and 32, design 10). Display board facts are in
+<code>docs/DISPLAY_BOARD.md</code>. Nothing here has been printed or
+assembled for real. Items marked <strong>verify</strong> were not
+checked against a real part. The previous instructions (the arm-based
+build) are kept in
 <code>docs/archive/build-instructions-arm-v1.md</code>.</p>
 <p>Order: wiring and soldering on the bench (Part A), print and prepare
 the parts (Part B), assemble (Part C), first power-up (Part D). Wiring
@@ -489,9 +491,9 @@ length, for later parts dropping onto it and for the display run (design
 <h2 id="part-b.-print-and-prepare-the-parts">Part B. Print and prepare
 the parts</h2>
 <ol type="1">
-<li>Print from <code>cad/stl/</code> (or the four-plate
-<code>cad/3mf/VerticalBuddy.3mf</code>, which is not opened in Bambu
-Studio):
+<li>Print from <code>cad/verticalbuddy/stl/</code> (or the four-plate
+<code>cad/verticalbuddy/3mf/VerticalBuddy.3mf</code>, which is not
+opened in Bambu Studio):
 <ul>
 <li><code>Body_Merged</code>: the display body from the repo’s
 <code>build_case.py</code>, trimmed at y = 68.0 and fused with the base,
@@ -556,7 +558,8 @@ Assembly (this is the order the install test replays)</h2>
 <td>Before anything else, plug the PN532 harness pigtail into P4 and the
 HX711 harness pigtail into the Expand socket, with its power on the I2C
 socket’s 3V3 and GND (A7). The display must not be on its pegs yet. The
-pillar cable route was computed in <code>cad/harness.py</code>.</td>
+pillar cable route was computed in
+<code>cad/verticalbuddy/src/harness.py</code>.</td>
 </tr>
 <tr class="even">
 <td>2</td>
@@ -673,14 +676,14 @@ PCB hole fit, the faceplate snap, window alignment, and the cover.</td>
 </tbody>
 </table>
 <h2 id="illustrated-steps">Illustrated steps</h2>
-<p>Rendered from the CAD meshes by <code>cad/steps.sh</code> (center
-position). These are six stages, not the 13 steps of Part C: the plates
-are fitted at step 3 and the caps at step 10, and the images show the
-caps first only so the interior stays visible. The renders predate the
-screen pegs, the faceplate, the display and the designed sensing plate
-(open item VB-16), and there is none for steps 12 and 13. The sensing
-plate, spacers, cell, boards and wires are simplified stand-ins, not
-final geometry.</p>
+<p>Rendered from the CAD meshes by
+<code>cad/verticalbuddy/src/steps.sh</code> (center position). These are
+six stages, not the 13 steps of Part C: the plates are fitted at step 3
+and the caps at step 10, and the images show the caps first only so the
+interior stays visible. The renders predate the screen pegs, the
+faceplate, the display and the designed sensing plate (open item VB-16),
+and there is none for steps 12 and 13. The sensing plate, spacers, cell,
+boards and wires are simplified stand-ins, not final geometry.</p>
 <p><em>Stage 1: Body_Merged on the bench, open top.</em></p>
 <p><em>Stage 2: HX711 and SHT31 placed, wires pressed into the
 lanes.</em></p>
@@ -746,8 +749,10 @@ test fit on the first print is enough, no calipers needed).</li>
 lane wall, and the plates touching the owner body at y = 68.0 with no
 gap (tolerance risk).</li>
 </ul>
-<h2 id="print-settings-baked-into-cad3mfverticalbuddy.3mf">Print
-settings (baked into <code>cad/3mf/VerticalBuddy.3mf</code>)</h2>
+<h2
+id="print-settings-baked-into-cadverticalbuddy3mfverticalbuddy.3mf">Print
+settings (baked into
+<code>cad/verticalbuddy/3mf/VerticalBuddy.3mf</code>)</h2>
 <p>Open the 3MF in Bambu Studio. It has four plates and no supports
 anywhere, and it was built on the saved project settings template. It
 has not been opened in Bambu Studio or sliced, so the plate fit is
@@ -814,11 +819,11 @@ walls, 100% infill</td>
 </table>
 <p>The 3MF also carries this BOM, the assembly guide and the wiring
 guide as PDFs (Project tab: Bill of Materials, Assembly Guide, Others).
-<code>cad/build_attachments.py</code> builds them from
-<code>docs/</code> into <code>cad/attach/</code>, and
-<code>cad/make3mf.py</code> packs them into the 3MF, so run both after a
-change to those documents. That the Project tab shows the attachments
-was not checked in Bambu Studio.</p>
+<code>cad/verticalbuddy/src/build_attachments.py</code> builds them from
+<code>docs/</code> into <code>cad/verticalbuddy/attach/</code>, and
+<code>cad/verticalbuddy/src/make3mf.py</code> packs them into the 3MF,
+so run both after a change to those documents. That the Project tab
+shows the attachments was not checked in Bambu Studio.</p>
 <p>The values are starting points for the first print, not tested
 results. The caps stand 72 mm tall on a small footprint, because that is
 the only orientation without supports, so they get a 5 mm brim. The body

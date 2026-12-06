@@ -1,6 +1,6 @@
 # Design 13: all wiring built in advance, then laid in
 
-Status: checked on the CAD with `cad/check_prebuilt.py`; nothing built, laid or powered. Question from the owner: can all the wiring be done in advance and then laid in?
+Status: checked on the CAD with `cad/verticalbuddy/src/check_prebuilt.py`; nothing built, laid or powered. Question from the owner: can all the wiring be done in advance and then laid in?
 
 ## 1. Answer
 
@@ -15,7 +15,7 @@ Yes on the CAD, with limits listed in section 4. Every joint (card pads, SHT31 s
 | HX711 bundle | HX711 pads; MX1.25 pigtail for the second socket | A7 |
 | Cell pigtail | cell kit wire, soldered to the HX711 E+, E-, A-, A+ pads | A7 |
 
-## 3. What was checked (`cad/check_prebuilt.py`, computed on the generator body, wire as a 1.8 mm tube)
+## 3. What was checked (`cad/verticalbuddy/src/check_prebuilt.py`, computed on the generator body, wire as a 1.8 mm tube)
 
 | Check | Result |
 |---|---|

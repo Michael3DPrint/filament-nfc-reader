@@ -2,8 +2,8 @@
 """Builds the documents embedded in the 3MF from docs/: attach/BOM.pdf, Assembly.pdf, Wiring.pdf and attach/description.html
 (the Project tab description). Needs pandoc and wkhtmltopdf. Set BV_DOCS to override VerticalBuddy's docs/ folder, BV_WIRING for the wiring diagram (default: the repository's docs/wiring-diagram-verticalbuddy.svg)."""
 import os, re, subprocess, tempfile, shutil
-HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
-DOCS=os.environ.get('BV_DOCS',os.path.join(ROOT,'docs')); WIRING=os.environ.get('BV_WIRING',os.path.join(ROOT,'..','..','docs','wiring-diagram-verticalbuddy.svg')); OUT=os.path.join(HERE,'attach')
+HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)   # ROOT is cad/verticalbuddy
+DOCS=os.environ.get('BV_DOCS',os.path.join(ROOT,'..','..','hardware','verticalbuddy','docs')); WIRING=os.environ.get('BV_WIRING',os.path.join(ROOT,'..','..','docs','wiring-diagram-verticalbuddy.svg')); OUT=os.path.join(ROOT,'attach')
 CSS="body{font-family:Helvetica,Arial,sans-serif;font-size:11pt;margin:0 10px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:3px 5px;font-size:9.5pt;vertical-align:top}img{max-width:100%}code{font-size:9pt}h1{font-size:20pt}h2{font-size:15pt;margin-top:18px}"
 s=open(os.path.join(DOCS,'build-instructions.md')).read()
 i=s.index('## Part A'); j=s.index('## Part B')

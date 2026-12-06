@@ -2,7 +2,7 @@
 
 One home for everything known about the display module, so it is not looked up again. Each row says where it came from. Nothing here was measured on the owner's hardware by Claude; the values come from the vendor drawing as recorded in the project, the owner's own measurements recorded in the project notes, and the case generator script.
 
-Sources, all in the "ESP32 NFC Build" project: `case-design-notes.md` (owner's notes, 2026-11-15), `build_case.py` (generator for the printed case, copy in `cad/ref/build_case.py`), and `working-build-notes.md`. The module drawing and STEP are the LCDWiki ones named in `build_case.py`.
+Sources, all in the "ESP32 NFC Build" project: `case-design-notes.md` (owner's notes, 2026-11-15), `build_case.py` (generator for the printed case, copy in `cad/verticalbuddy/src/ref/build_case.py`), and `working-build-notes.md`. The module drawing and STEP are the LCDWiki ones named in `build_case.py`.
 
 ## Module
 

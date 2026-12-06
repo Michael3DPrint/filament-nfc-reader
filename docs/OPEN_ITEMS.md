@@ -59,7 +59,7 @@ Type: test. Priority: high. Done when the owner has printed the parts, fitted th
 Type: check. Priority: high. The owner mesh `Case_Body_assembled.stl` has no snap grooves in the pocket walls and the repo generator `build_case.py` does. `Body_Merged` is built from the generator. Done when the owner says which one was printed and whether the pocket walls carry grooves. `Body_Merged` is a new print either way.
 
 ## VB-03 HX711 pin fit on the real board  `[ ]`
-Type: test. Priority: high. The hole size, spacing and offset were scaled from one photo. Done when the board snaps onto the printed pins, or the three constants in `hardware/verticalbuddy/cad/build_model.py` are corrected and the part is reprinted.
+Type: test. Priority: high. The hole size, spacing and offset were scaled from one photo. Done when the board snaps onto the printed pins, or the three constants in `cad/verticalbuddy/build_model.py` are corrected and the part is reprinted.
 
 ## VB-04 Screen pegs  `[ ]`
 Type: test. Priority: medium. The PCB hole diameter is not recorded (3.2 mm assumed for the 2.8 mm pegs). Done when the PCB drops onto the pegs and the faceplate clamp posts hold it with no staking.
@@ -104,7 +104,7 @@ Type: test. Priority: high. The right plate hides the NFC card behind a 1.0 mm f
 Type: test. Priority: high. The harness fit was computed with rigid tubes (design 13). Done when the owner has built the harness in Part A, laid it in the printed body in the Part C order and reported whether the card, the plugs and the display drop-on work with the wires attached.
 
 ## VB-16 Re-render illustrated stages 1 to 6  `[ ]`
-Type: docs. Priority: low. The six stage images in `hardware/verticalbuddy/docs/images/` predate the screen pegs, faceplate, display and designed sensing plate. Done when the six images are re-rendered (Blender scene in `hardware/verticalbuddy/cad/export_scene.py` and `render_scene.py`) and `hardware/verticalbuddy/docs/images/` agrees with the steps.
+Type: docs. Priority: low. The six stage images in `hardware/verticalbuddy/docs/images/` predate the screen pegs, faceplate, display and designed sensing plate. Done when the six images are re-rendered (Blender scene in `cad/verticalbuddy/export_scene.py` and `render_scene.py`) and `hardware/verticalbuddy/docs/images/` agrees with the steps.
 
 ## OI-30 Home screen with Scan spool and Config buttons  `[ ]`
 Built from `docs/design/07-home-screen.md`; `scripts/check.sh` is green. The owner flashes it and tries Scan spool, Config, tapping a slot and the "Next:" line, and checks that long material names fit the slot cards.

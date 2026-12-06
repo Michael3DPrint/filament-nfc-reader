@@ -12,7 +12,7 @@ echo "== every relative Markdown link and image resolves"
 python3 -I scripts/check_links.py
 
 echo "== guides name keys, not line numbers"
-if grep -nEi '\blines? [0-9]' README.md hardware/case/README.md hardware/verticalbuddy/README.md docs/*.md; then
+if grep -nEi '\blines? [0-9]' README.md cad/reader-case/README.md hardware/verticalbuddy/README.md docs/*.md; then
   echo "FAIL: cite a key or a search string instead of a line number (line numbers go stale)"; exit 1
 fi
 

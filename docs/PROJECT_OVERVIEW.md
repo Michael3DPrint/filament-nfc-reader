@@ -25,7 +25,7 @@ The table lists every document, and `scripts/check.sh` fails if a file under `do
 | `docs/wiring-diagram.svg` | PN532 to display board wiring (reader) |
 | `docs/wiring-diagram-verticalbuddy.svg` | VerticalBuddy wiring: PN532, HX711 and SHT31 |
 | `docs/images/screens/` | one mock picture per screen (sample data): `reader-*` for the reader (design 06), `vb-*` for VerticalBuddy and the shared screens (design 05) |
-| `hardware/case/README.md` | the reader's printable case and print settings |
+| `cad/reader-case/README.md` | the reader's printable case and print settings |
 | `docs/ENGINEERING_STANDARDS.md` | the rules and the definition of done |
 | `docs/DOCUMENTATION_GUIDE.md` | where each kind of content goes, what to update on a change, writing rules |
 | `docs/design/01-readme-completeness.md` | sourced facts and plan for finishing the README, diagrams and BOM |

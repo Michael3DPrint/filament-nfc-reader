@@ -4,7 +4,7 @@ The reader is the display board and the PN532 in a small printed case, with no s
 
 ## Parts and case
 
-You need an ES3C40P 4.0" ESP32-S3 display board, a PN532 NFC module, a 4-pin 1.25 mm cable, NFC tags, a 5 V USB-C supply and a soldering iron. [BOM.md](BOM.md) has the full list, and [hardware/case](../hardware/case/README.md) has a printable case.
+You need an ES3C40P 4.0" ESP32-S3 display board, a PN532 NFC module, a 4-pin 1.25 mm cable, NFC tags, a 5 V USB-C supply and a soldering iron. [BOM.md](BOM.md) has the full list, and [cad/reader-case](../cad/reader-case/README.md) has a printable case.
 
 ## Wiring
 

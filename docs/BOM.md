@@ -24,14 +24,14 @@ The spool scale and shelf temperature and humidity are the VerticalBuddy option,
 
 ## Case
 
-The printed case has five rigid parts, described in [hardware/case](../hardware/case/README.md). The fastener sizes below were measured from the v20 file.
+The printed case has five rigid parts, described in [cad/reader-case](../cad/reader-case/README.md). The fastener sizes below were measured from the v20 file.
 
 | Qty | Part | Notes |
 |---|---|---|
-| 4 | M3 x 8 mm screws, low-profile heads | Hold the display board to the standoffs, as [How the parts hold together](../hardware/case/README.md#how-the-parts-hold-together) describes. |
+| 4 | M3 x 8 mm screws, low-profile heads | Hold the display board to the standoffs, as [How the parts hold together](../cad/reader-case/README.md#how-the-parts-hold-together) describes. |
 | 1 | M3 x 6 mm screw, low-profile head | Stops the NFC arm sliding back off the case body. |
-| 1, optional | Superglue (cyanoacrylate) | An untested alternative to the arm-to-body screw, discussed in [How the parts hold together](../hardware/case/README.md#how-the-parts-hold-together). |
-| 4, optional | Stick-on feet, up to 9 mm across and 1.2 mm thick | They fit the recesses described in [Feet recesses](../hardware/case/README.md#feet-recesses). No foot size has been test-fitted. |
+| 1, optional | Superglue (cyanoacrylate) | An untested alternative to the arm-to-body screw, discussed in [How the parts hold together](../cad/reader-case/README.md#how-the-parts-hold-together). |
+| 4, optional | Stick-on feet, up to 9 mm across and 1.2 mm thick | They fit the recesses described in [Feet recesses](../cad/reader-case/README.md#feet-recesses). No foot size has been test-fitted. |
 
 ## Prototyping only
 

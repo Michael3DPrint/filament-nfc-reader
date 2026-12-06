@@ -1,6 +1,6 @@
 # VerticalBuddy build instructions (open-top base, saddle caps, SHT31, sensing plate, screen pegs)
 
-Status: these steps were replayed on the CAD meshes by `cad/install_test.py` and `cad/install_test_display.py` and by separate agent runs whose findings were applied (design 09 sections 31 and 32, design 10). Display board facts are in `docs/DISPLAY_BOARD.md`. Nothing here has been printed or assembled for real. Items marked **verify** were not checked against a real part. The previous instructions (the arm-based build) are kept in `docs/archive/build-instructions-arm-v1.md`.
+Status: these steps were replayed on the CAD meshes by `cad/verticalbuddy/src/install_test.py` and `cad/verticalbuddy/src/install_test_display.py` and by separate agent runs whose findings were applied (design 09 sections 31 and 32, design 10). Display board facts are in `docs/DISPLAY_BOARD.md`. Nothing here has been printed or assembled for real. Items marked **verify** were not checked against a real part. The previous instructions (the arm-based build) are kept in `docs/archive/build-instructions-arm-v1.md`.
 
 Order: wiring and soldering on the bench (Part A), print and prepare the parts (Part B), assemble (Part C), first power-up (Part D). Wiring comes first because the harness is finished and tested before it goes in, and nothing is soldered after a part is installed (owner's rule, design 05). The pre-built harness was checked against the CAD for length, for later parts dropping onto it and for the display run (design 13).
 
@@ -39,7 +39,7 @@ Check the cell's own wire colors before soldering. The seller's kit was not chec
 | HX711 out, 4 wires | 24 mm from the HX711 to the mouth | 280 mm | HX711 pads at one end, bare tinned at the other |
 | Load cell pigtail | 28 mm from the cell's end to the HX711 edge, of which 12.7 mm is in the lane (the kit wire is 53 to 91 mm) | 45 mm from the cell end: trim the HX711 end before soldering, so no slack is left to stow | soldered to the HX711 E+, E-, A-, A+ pads |
 
-The run from the base mouth to the display sockets was routed on the CAD (`cad/harness.py`, voxel shortest path with 1.8 mm clearance, 2 mm grid): about 70 mm from the mouth up the open rear of the pillar to just behind the divider notch, then about 14 mm more to P4 (about 84 mm in all) or about 34 mm more to the second socket (about 104 mm in all; the second figure includes a fixed 20 mm estimate along the chamber, not routed geometry, which is **assumed** to be Expand, see `docs/DISPLAY_BOARD.md`). Both cables pass through the one divider notch (x -19.5 to -9, 10.5 mm wide). Add 40 to 50 mm of slack at each end for the plug. The cuts (300 mm PN532, 280 mm HX711) are generous on purpose; trim after a dry fit. **Verify** against the real case. The cell pigtail is trimmed to 45 mm so its slack is about 17 mm.
+The run from the base mouth to the display sockets was routed on the CAD (`cad/verticalbuddy/src/harness.py`, voxel shortest path with 1.8 mm clearance, 2 mm grid): about 70 mm from the mouth up the open rear of the pillar to just behind the divider notch, then about 14 mm more to P4 (about 84 mm in all) or about 34 mm more to the second socket (about 104 mm in all; the second figure includes a fixed 20 mm estimate along the chamber, not routed geometry, which is **assumed** to be Expand, see `docs/DISPLAY_BOARD.md`). Both cables pass through the one divider notch (x -19.5 to -9, 10.5 mm wide). Add 40 to 50 mm of slack at each end for the plug. The cuts (300 mm PN532, 280 mm HX711) are generous on purpose; trim after a dry fit. **Verify** against the real case. The cell pigtail is trimmed to 45 mm so its slack is about 17 mm.
 
 Twist each bundle loosely (about one twist per 15 mm). A bundle of four 28 AWG silicone wires is modeled as 1.8 mm across, and the lanes are sized for that, so add no sleeving along the length. Tin the bare ends.
 
@@ -74,7 +74,7 @@ Twist each bundle loosely (about one twist per 15 mm). A bundle of four 28 AWG s
 
 ## Part B. Print and prepare the parts
 
-1. Print from `cad/stl/` (or the four-plate `cad/3mf/VerticalBuddy.3mf`, which is not opened in Bambu Studio):
+1. Print from `cad/verticalbuddy/stl/` (or the four-plate `cad/verticalbuddy/3mf/VerticalBuddy.3mf`, which is not opened in Bambu Studio):
    - `Body_Merged`: the display body from the repo's `build_case.py`, trimmed at y = 68.0 and fused with the base, with the four screen pegs and the snap grooves. It prints as one part, floor down. `Base.stl` is already inside it, so do not print that separately. The owner mesh `Case_Body_assembled.stl` has no snap grooves and is not used (see `docs/DISPLAY_BOARD.md`).
    - `Cap_Front` and `Cap_Rear`, each on its side (the x axis up).
    - `Side_Plate_R` and `Side_Plate_L`, outer face down.
@@ -90,7 +90,7 @@ Twist each bundle loosely (about one twist per 15 mm). A bundle of four 28 AWG s
 
 | Step | Action |
 |---|---|
-| 1 | Before anything else, plug the PN532 harness pigtail into P4 and the HX711 harness pigtail into the Expand socket, with its power on the I2C socket's 3V3 and GND (A7). The display must not be on its pegs yet. The pillar cable route was computed in `cad/harness.py`. |
+| 1 | Before anything else, plug the PN532 harness pigtail into P4 and the HX711 harness pigtail into the Expand socket, with its power on the I2C socket's 3V3 and GND (A7). The display must not be on its pegs yet. The pillar cable route was computed in `cad/verticalbuddy/src/harness.py`. |
 | 2 | Put the heat-set inserts in (B2). |
 | 3 | Set `Body_Merged` on the bench. Put the right plate (card pocket) and the left plate against the sides. Fit the base screws (M3 x 12, y 115.5 z 18 and y 198 z 14, one per side per position). The cap screws come later. |
 | 4 | Lower the HX711 into the left trough from above (x -35.5 to -14.9, y 76.6 to 110.6), pin header toward the front. Press its two corner holes onto the two printed pins until the slit heads snap through; the board then lies on the floor held by the pins. The holes are about 3.0 mm, read from a blurry photo and not measured, so **verify** the pin fit on the real board. |
@@ -106,7 +106,7 @@ Twist each bundle loosely (about one twist per 15 mm). A bundle of four 28 AWG s
 
 ## Illustrated steps
 
-Rendered from the CAD meshes by `cad/steps.sh` (center position). These are six stages, not the 13 steps of Part C: the plates are fitted at step 3 and the caps at step 10, and the images show the caps first only so the interior stays visible. The renders predate the screen pegs, the faceplate, the display and the designed sensing plate (open item VB-16), and there is none for steps 12 and 13. The sensing plate, spacers, cell, boards and wires are simplified stand-ins, not final geometry.
+Rendered from the CAD meshes by `cad/verticalbuddy/src/steps.sh` (center position). These are six stages, not the 13 steps of Part C: the plates are fitted at step 3 and the caps at step 10, and the images show the caps first only so the interior stays visible. The renders predate the screen pegs, the faceplate, the display and the designed sensing plate (open item VB-16), and there is none for steps 12 and 13. The sensing plate, spacers, cell, boards and wires are simplified stand-ins, not final geometry.
 
 ![Stage 1: Body_Merged on the bench, open top.](images/s1_base.png)
 
@@ -156,7 +156,7 @@ Rendered from the CAD meshes by `cad/steps.sh` (center position). These are six 
 - The HX711 board is held only by two printed 2.6 mm pins with slit heads. The hole size (about 3.0 mm), spacing (14.7 mm) and 4.4 mm offset from the header edge were scaled from one blurry photo against the 34 x 20.5 mm board size, not measured with calipers. If the board does not fit on the pins, adjust `HX_HOLES`, `HX_HOLE_Y` and `HX_PIN_D` in `build_model.py` and reprint (a test fit on the first print is enough, no calipers needed).
 - The 0.2 mm clearance between the HX711 board's front edge and the lane wall, and the plates touching the owner body at y = 68.0 with no gap (tolerance risk).
 
-## Print settings (baked into `cad/3mf/VerticalBuddy.3mf`)
+## Print settings (baked into `cad/verticalbuddy/3mf/VerticalBuddy.3mf`)
 
 Open the 3MF in Bambu Studio. It has four plates and no supports anywhere, and it was built on the saved project settings template. It has not been opened in Bambu Studio or sliced, so the plate fit is checked only by extents (largest part 125.8 x 215.0 mm). The filament preset in the file is the owner's saved "Polymaker PLA Pro Black @Bambu Lab X2D 0.4 nozzle". Change the color there if the spool is not black.
 
@@ -169,6 +169,6 @@ Open the 3MF in Bambu Studio. It has four plates and no supports anywhere, and i
 | Plate 3, Side plates | Side_Plate_R, Side_Plate_L (outer face down): 4 walls, 30% infill | same |
 | Plate 4, Plate, rings, faceplate, cover | Sensing_Plate: 4 walls, 40% infill, 6 top layers, 0.12 mm layers with top ironing (design 10). Spacer_Ring, Faceplate and Plate_Cover: 3 walls, 100% infill | same |
 
-The 3MF also carries this BOM, the assembly guide and the wiring guide as PDFs (Project tab: Bill of Materials, Assembly Guide, Others). `cad/build_attachments.py` builds them from `docs/` into `cad/attach/`, and `cad/make3mf.py` packs them into the 3MF, so run both after a change to those documents. That the Project tab shows the attachments was not checked in Bambu Studio.
+The 3MF also carries this BOM, the assembly guide and the wiring guide as PDFs (Project tab: Bill of Materials, Assembly Guide, Others). `cad/verticalbuddy/src/build_attachments.py` builds them from `docs/` into `cad/verticalbuddy/attach/`, and `cad/verticalbuddy/src/make3mf.py` packs them into the 3MF, so run both after a change to those documents. That the Project tab shows the attachments was not checked in Bambu Studio.
 
 The values are starting points for the first print, not tested results. The caps stand 72 mm tall on a small footprint, because that is the only orientation without supports, so they get a 5 mm brim. The body is a large flat part, so use the auto brim already in the project and keep the door closed.

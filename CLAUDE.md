@@ -6,7 +6,7 @@ ESP32-S3 touchscreen with a PN532 NFC reader: shows the Bambu AMS slots and assi
 - `docs/PROJECT_OVERVIEW.md`: the whole picture and reading order. `docs/OPEN_ITEMS.md`: **live status** of everything open. `docs/TASK_LEDGER.md`: **history** of finished work.
 - `docs/ENGINEERING_STANDARDS.md`: the rules and the definition of done. `docs/design/`: one design per feature, written before the code.
 - `firmware/filament-selector.yaml` (reader) and `firmware/verticalbuddy.yaml`: the two unit files; `firmware/common/station.yaml` is the shared body, which lists its parts (core, hardware, globals, scripts by concern, timers, NFC, screens) as packages, with one file per screen in `firmware/common/pages/`; `common/scale-sht31.yaml` holds the scale and SHT31 sensors. `firmware/secrets.yaml.example`: secrets template.
-- `hardware/case/`: the reader's printable case. `hardware/verticalbuddy/`: VerticalBuddy's CAD, STLs, 3MF, BOM and build instructions. `docs/BOM.md`, `docs/API.md`, `docs/wiring-diagram.svg`, `docs/wiring-diagram-verticalbuddy.svg`.
+- `cad/reader-case/`: the reader's printable case. `hardware/verticalbuddy/`: VerticalBuddy's CAD, STLs, 3MF, BOM and build instructions. `docs/BOM.md`, `docs/API.md`, `docs/wiring-diagram.svg`, `docs/wiring-diagram-verticalbuddy.svg`.
 - `docs/DOCUMENTATION_GUIDE.md`: which form (diagram, table, list, narrative) and which file each kind of content goes in, what to update when something changes, and the writing rules. **Read it before editing any document.**
 
 ## Hard rules (the owner's, in priority order)

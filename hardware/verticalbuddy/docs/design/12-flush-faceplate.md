@@ -10,7 +10,7 @@ Status: modeled and computed on the CAD; nothing printed. Reverses the part of d
 | The PCB is held by heat-staking each peg tip | The PCB drops onto the four pegs and four printed clamp posts on the faceplate hold it; no staking, no screws, no inserts on the screen face |
 | Mic port on the cap | Mic port in the faceplate, same position as the owner's faceplate |
 
-## 2. Geometry (source: `cad/build_display.py`, `faceplate_local()`; case data from `cad/ref/build_case.py`)
+## 2. Geometry (source: `cad/verticalbuddy/src/build_display.py`, `faceplate_local()`; case data from `cad/verticalbuddy/src/ref/build_case.py`)
 
 - The panel is 1.0 mm thick and sits inside the open pocket, back at w = -1.2 and face at w = -0.2, level with the glass front (`LENS_W`). Both are 0.2 mm below the pocket rim; a face level with the rim would need a deeper module, which changes the body, so the body is unchanged and a printed body stays valid.
 - The panel is 113.0 mm wide in a pocket that is clear for 113.8 mm (probed on the generator body), 0.4 mm per side. The lens reaches the pocket's lower wall, so the window opens through the panel's bottom edge and the body wall is the bottom bezel. The panel is a U-shape: side strips and a top strip.
@@ -24,7 +24,7 @@ Status: modeled and computed on the CAD; nothing printed. Reverses the part of d
 
 Seat the PCB on the standoffs and pegs, then lower the faceplate along the screen normal until the barbs click into the grooves. Remove it with a fingernail or coin in the pry notch.
 
-## 4. Checked (computed on the CAD, `cad/install_test_display.py`)
+## 4. Checked (computed on the CAD, `cad/verticalbuddy/src/install_test_display.py`)
 
 - Faceplate against the body with grooves and pegs: contact of 0.36 mm3 (barbs only).
 - Faceplate against the seated PCB and the glass: zero overlap.

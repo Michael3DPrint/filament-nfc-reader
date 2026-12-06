@@ -4,6 +4,6 @@ secrets.yaml
 .DS_Store
 __pycache__/
 *.pyc
-hardware/verticalbuddy/cad/out/
-hardware/verticalbuddy/cad/logs/
-hardware/verticalbuddy/cad/archive/
+cad/verticalbuddy/out/
+cad/verticalbuddy/logs/
+cad/verticalbuddy/archive/

@@ -483,7 +483,7 @@ Proposed filament cut for the front block (reasoned, not modeled, not sliced): t
 
 ## 28. CAD of the ribbed chassis, thick side plates and the NFC pocket (first model)
 
-How this was established: modeled in `cad/archive/vb4/build_vb4.py` (volumes, overlaps and overhangs computed from the mesh by `check_vb4.py`), rendered, not printed, not sliced. Card size (42.7 x 40.4 mm, 6.0 mm thick at the header) comes from the case notes, not from a caliper. The tag position comes from design 02 (25 mm sticker on the flange face, center 85 mm from the spool center, owner turns the tag to the bottom). The 1.25 kg spool and the 100 mm flange radius are assumptions carried over.
+How this was established: modeled in `cad/verticalbuddy/archive/vb4/build_vb4.py` (volumes, overlaps and overhangs computed from the mesh by `check_vb4.py`), rendered, not printed, not sliced. Card size (42.7 x 40.4 mm, 6.0 mm thick at the header) comes from the case notes, not from a caliper. The tag position comes from design 02 (25 mm sticker on the flange face, center 85 mm from the spool center, owner turns the tag to the bottom). The 1.25 kg spool and the 100 mm flange radius are assumptions carried over.
 
 Parts modeled: `Chassis` (floor, front block, rear block), `Side_Plate_R` (with the NFC pocket), `Side_Plate_L`. The sensing plate, cell, HX711 and card are reference parts only.
 
@@ -507,7 +507,7 @@ Not verified:
 
 ## 29. Wire runs, open-top base and separate saddle caps (replaces the ribbed front block of section 28)
 
-How this was established: modeled in `cad/archive/vb5/build_vb5.py`, checked by `cad/archive/vb5/check_vb5.py` (log in `cad/archive/vb5/check_log.txt`), rendered. Not printed, not sliced. The pillar rear face (y = 67.6) and the open cavity behind it (x +/-14.5, floor at z = 7, open at the rear and top) were measured on the owner's body mesh. The sockets, plug types and the HX711 pad layout come from `docs/BOM.md` and the case notes and are not checked on the hardware.
+How this was established: modeled in `cad/verticalbuddy/archive/vb5/build_vb5.py`, checked by `cad/verticalbuddy/archive/vb5/check_vb5.py` (log in `cad/verticalbuddy/archive/vb5/check_log.txt`), rendered. Not printed, not sliced. The pillar rear face (y = 67.6) and the open cavity behind it (x +/-14.5, floor at z = 7, open at the rear and top) were measured on the owner's body mesh. The sockets, plug types and the HX711 pad layout come from `docs/BOM.md` and the case notes and are not checked on the hardware.
 
 Owner requirements carried into this step (from earlier sections and the owner's messages):
 - Every wire is soldered on the bench and the harness is dropped in; nothing is soldered after a part is installed.
@@ -567,7 +567,7 @@ Decisions and why:
 
 Known limits to state up front: the sensor shares a bus with the touch controller and PN532, so a long spur adds capacitance (about 100 mm of 28 AWG is small against the 400 pF I2C limit, but it was not measured); the reading is air inside the case, not the filament box, and will read warm if the case warms; the board size, pad edge and chip height are assumptions to confirm on the real board.
 
-### 30 results (built in `cad/`, checked by `cad/check.py`, log in `cad/check_log.txt`)
+### 30 results (built in `cad/`, checked by `cad/verticalbuddy/src/check.py`, log in `cad/check_log.txt`)
 
 Changed parts: `Base` (spur lane, two wall notches, pin mount, gap in the right lane wall at y 106.5 to 110.5) and `Side_Plate_R` (three vent slots). `Cap_Front`, `Cap_Rear` and `Side_Plate_L` are unchanged. Lane barbs are now placed about every 30 mm instead of once per segment.
 
@@ -588,11 +588,11 @@ Not verified or not modeled:
 
 ## 31. Fit and install test of the build (computed on the CAD; found and fixed four defects)
 
-How this was established: `cad/install_test.py` replays the install order of sections 29 and 30 as rigid-body sweeps and boolean overlaps on the meshes (collision means more than 0.5 mm3 of overlap), against the owner's body mesh and the reference parts. Log: `cad/install_test_log.txt`. No part was printed or fitted by hand; this is a geometry test, not a physical one.
+How this was established: `cad/verticalbuddy/src/install_test.py` replays the install order of sections 29 and 30 as rigid-body sweeps and boolean overlaps on the meshes (collision means more than 0.5 mm3 of overlap), against the owner's body mesh and the reference parts. Log: `cad/install_test_log.txt`. No part was printed or fitted by hand; this is a geometry test, not a physical one.
 
 Defects found and what was done (five):
 1. Pillar face. The body mesh's pillar reaches y = 68.0, not 67.6 (measured: max y of the pillar vertices at x +/-21.5, z 56.8). The front block overlapped it by 0.4 mm. `YB` is now 68.0 in `build_model.py`; mouth, lanes and plates follow it.
-2. Old shelf. The owner's body has a 4 mm floor shelf (z 0 to 4, x +/-62.9) running back to y 110.6. It overlapped the base by 12.4 cm3 and each plate by 1.5 cm3. Remedy: cut the body at y = 68.0 (a trimmed copy; the owner's original file is untouched). The trimmed body fuses with the base into one solid, 198.3 cm3, watertight, one piece (`cad/stl/Body_Merged.stl`). Three parts (Base, both plates) are checked against the trimmed body with 0 overlap. Not resolved: the owner's decision whether the body and base print as one piece (Body_Merged) or as two glued or screwed parts.
+2. Old shelf. The owner's body has a 4 mm floor shelf (z 0 to 4, x +/-62.9) running back to y 110.6. It overlapped the base by 12.4 cm3 and each plate by 1.5 cm3. Remedy: cut the body at y = 68.0 (a trimmed copy; the owner's original file is untouched). The trimmed body fuses with the base into one solid, 198.3 cm3, watertight, one piece (`cad/verticalbuddy/stl/Body_Merged.stl`). Three parts (Base, both plates) are checked against the trimmed body with 0 overlap. Not resolved: the owner's decision whether the body and base print as one piece (Body_Merged) or as two glued or screwed parts.
 3. Floating barbs. The lane barbs were separate shells 0.0 mm from the wall, so the Base was 9 pieces: the 8 wedges would have printed in the air. The barb root is now buried 0.1 mm in the wall (slope kept at 45 degrees); every printed part is now one solid piece.
 4. Cap side clearance. The caps were exactly as wide as the gap between the plates (0.0 mm per side), so they could not be lowered in. Caps are now 0.3 mm narrower per side (`CG`). The insert holes stay at the cap ends, so each M3x12 screw engages about 5.3 mm of the insert instead of 5.6.
 

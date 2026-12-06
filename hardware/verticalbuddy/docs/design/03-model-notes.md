@@ -13,7 +13,7 @@ Five new printed parts per spool position, fifteen files in all, plus a fit-test
 | Reader_Lid | Cap for the reader pocket, two M3 screws | `Reader_Lid_center/left/right.stl` |
 | Cell_Pad_Plate | 18.2 x 26.4 x 4 mm plate in a seat on the arm floor pad. Carries the fixed-end hole pattern. The cell rests only on this plate | `Cell_Pad_Plate_center/left/right.stl` (same part, moved in x) |
 | Cell_Clamp_Plate | 20 x 24 x 6 mm plate in a recess in the top of the platform. Carries the free-end hole pattern and the head counterbores | `Cell_Clamp_Plate_center/left/right.stl` (same part, moved in x) |
-| Cell_Fit_Test | Not part of the build. A short print that checks the estimated hole pattern against the real cell before the real parts are printed | `Cell_Fit_Test.stl`, made by `cad/fit_test_plate.py` |
+| Cell_Fit_Test | Not part of the build. A short print that checks the estimated hole pattern against the real cell before the real parts are printed | `Cell_Fit_Test.stl`, made by `cad/verticalbuddy/src/fit_test_plate.py` |
 
 So what: the cell's hole pattern is an estimate, and only the two small plates depend on it. If the estimate is wrong, reprint those plates; the arm floor and the platform have windows that clear the bolts wherever the holes turn out to be.
 
@@ -21,7 +21,7 @@ So what: the arm plate is the owner's existing plate geometry, so the proven joi
 
 Results of the checks (section 5): width 125.8 mm in every variant, no part overlaps the spool, the body or another part, the arm slides on from the rear without hitting the body, and a support-chain check finds nothing floating. The first mockup is superseded. Unit size is 258 mm deep and 233.2 mm tall.
 
-The first previews showed the platform with nothing visibly under it, because the load cell was not drawn. The cell, the PN532 board and the HX711 board are now modeled as reference parts (`cad/ref/`, not printed) and the check in section 5 proves each one is supported.
+The first previews showed the platform with nothing visibly under it, because the load cell was not drawn. The cell, the PN532 board and the HX711 board are now modeled as reference parts (`cad/verticalbuddy/src/ref/`, not printed) and the check in section 5 proves each one is supported.
 
 ## 2. Sources and what was not checked
 
@@ -80,7 +80,7 @@ The platform plate is now 84 mm long (was 82), still symmetric about the spool a
 
 ## 5. Checks run
 
-Run 2026-11-27 (after the interface-plate change; every check from the 2026-11-22 run gives the same result) by `cad/verticalbuddy_model.py` (results in `cad/model_report.json`). Overlap is the volume of the boolean intersection in cubic millimeters; 0.1 or less is surface contact, not interference.
+Run 2026-11-27 (after the interface-plate change; every check from the 2026-11-22 run gives the same result) by `cad/verticalbuddy/src/verticalbuddy_model.py` (results in `cad/model_report.json`). Overlap is the volume of the boolean intersection in cubic millimeters; 0.1 or less is surface contact, not interference.
 
 | # | Check | Result, all three variants |
 |---|---|---|

@@ -113,7 +113,7 @@ Verified against the mesh: closest distance from the arm floor to the body is 0.
 
 ## 12. Full assembled-pose validation (cards and wiring in place)
 
-`check_full.py` loads one pose per position: the owner's body, every printed part, the PN532 card, HX711, load cell, spool, bolts and the three wire bundles, from `assembly_model.py`. `render_assembly.py` draws the same model (`cad/render/assembly_hero.png`, `assembly_positions.png`, `assembly_detail.png`). Result: no interference between any two parts and no wire inside a wall, in the left, center and right positions, and the assembly-sequence check (`check_assembly.py`) still reports no failed steps.
+`check_full.py` loads one pose per position: the owner's body, every printed part, the PN532 card, HX711, load cell, spool, bolts and the three wire bundles, from `assembly_model.py`. `render_assembly.py` draws the same model (`cad/verticalbuddy/render/assembly_hero.png`, `assembly_positions.png`, `assembly_detail.png`). Result: no interference between any two parts and no wire inside a wall, in the left, center and right positions, and the assembly-sequence check (`check_assembly.py`) still reports no failed steps.
 
 What the validation found and what changed:
 

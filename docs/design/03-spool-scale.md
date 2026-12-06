@@ -47,7 +47,7 @@ No new outside calls and no writes to Bambuddy or Spoolman. Sending the weight t
 ## 5. Steps (each its own commit, check green between)
 1. Measure the HX711 board, the load cell and the Expand connector, and record them here.
 2. Add the `sensor`, `globals`, `capture_weight` script and confirm-screen line to `firmware/filament-selector.yaml`, with `CHANGE ME` on the calibration pair. Update the README tables, pin table, BOM and wiring SVG.
-3. Add the HX711 pocket and the cable opening in the rear cover to `build_case.py`, update `hardware/case/README.md`, and rerun the case checks.
+3. Add the HX711 pocket and the cable opening in the rear cover to `build_case.py`, update `cad/reader-case/README.md`, and rerun the case checks.
 4. Owner flashes, calibrates and prints.
 
 ## 6. Risks and tests
