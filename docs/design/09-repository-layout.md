@@ -1,5 +1,5 @@
 # 09: Repository layout (OI-32)
-Status: DESIGNED 2026-12-05, from the owner's request to make the directories less confusing. Checked against published conventions the same day. Nothing has been moved yet; the owner approves the layout first.
+Status: BUILT 2026-12-05, approved by the owner the same day. Built in the five steps of section 5, each its own commit with `scripts/check.sh` green. Section 1 describes the layout before the move.
 
 ## 1. Write-up
 

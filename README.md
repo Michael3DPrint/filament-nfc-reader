@@ -43,6 +43,17 @@ flowchart LR
 | Learn the screens and messages | [docs/guides/USING.md](docs/guides/USING.md) |
 | See every call the unit makes | [docs/reference/API.md](docs/reference/API.md) |
 
+## Repository layout
+
+| Folder | Holds |
+|---|---|
+| `docs/` | everything written down: `guides/` (using a unit), `builds/` (building one), `reference/` (API, parts lists, wiring), `design/` (plans), plus status in `OPEN_ITEMS.md` and `TASK_LEDGER.md` |
+| `firmware/` | the ESPHome files for both builds, the shared body and the C++ helpers with their host tests |
+| `cad/` | the printable models: `reader-case/` and `verticalbuddy/`, each with its generator scripts in `src/` and the print files beside them |
+| `scripts/` | the repository's own checks, run by `scripts/check.sh` |
+
+[docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) maps every document.
+
 ## Limitations
 
 - The unit shows one AMS unit (four slots). Multiple units or an AMS HT need more tiles and a different unit index.
