@@ -20,22 +20,22 @@ The unit talks to Bambuddy and Spoolman over plain HTTP, so keep all of them on 
 ## Setup
 
 1. **Build and wire it** from the guide for your build, [READER.md](READER.md) or the [VerticalBuddy guide](../hardware/verticalbuddy/README.md), and power it from a 5 V USB-C supply.
-2. **Create `esphome/secrets.yaml`** from [`secrets.yaml.example`](../esphome/secrets.yaml.example) and fill it in.
+2. **Create `firmware/secrets.yaml`** from [`secrets.yaml.example`](../firmware/secrets.yaml.example) and fill it in.
 3. **Edit the config values** listed in [What to change and where](#what-to-change-and-where).
-4. **Flash** the file for your build, `esphome/filament-selector.yaml` (reader) or `esphome/verticalbuddy.yaml`, as described in [Flashing](#flashing).
+4. **Flash** the file for your build, `firmware/filament-selector.yaml` (reader) or `firmware/verticalbuddy.yaml`, as described in [Flashing](#flashing).
 5. **Check the log.** The I2C scan should list `0x24` (PN532) and `0x38` (touch), and on VerticalBuddy also `0x44` (SHT31).
 6. **Tag your spools.** Each spool needs its tag's UID stored in its Spoolman record, and the unit can store it for you, as [Tagging a spool](#tagging-a-spool) explains.
 7. **Use it.** Tap a slot, scan a tagged spool, check the Confirm screen and tap Confirm, insert the spool into the AMS and tap Loaded into AMS. Then open Bambuddy to see the spool in the slot.
 
 ## What to change and where
 
-The first two tables name values in `esphome/secrets.yaml` or in your build's unit file, `esphome/filament-selector.yaml` or `esphome/verticalbuddy.yaml`, where searching for "CHANGE ME" finds them. The third table names the file for each key. Most of those are in the shared body under `esphome/common/`, so a change there applies to both builds.
+The first two tables name values in `firmware/secrets.yaml` or in your build's unit file, `firmware/filament-selector.yaml` or `firmware/verticalbuddy.yaml`, where searching for "CHANGE ME" finds them. The third table names the file for each key. Most of those are in the shared body under `firmware/common/`, so a change there applies to both builds.
 
 ### Required
 
 | Where | What to change |
 |---|---|
-| `esphome/secrets.yaml` (new file) | Set `wifi_ssid`, `wifi_password`, `api_encryption_key` (generate one with `openssl rand -base64 32`) and `ap_password`. The WiFi must be 2.4 GHz. |
+| `firmware/secrets.yaml` (new file) | Set `wifi_ssid`, `wifi_password`, `api_encryption_key` (generate one with `openssl rand -base64 32`) and `ap_password`. The WiFi must be 2.4 GHz. |
 | `bambuddy_url` | Your Bambuddy address, for example `http://192.168.1.50:8000`. |
 | `spoolman_url` | Your Spoolman address, for example `http://192.168.1.50:7912`. |
 | `printer_id` | Your printer's id in Bambuddy. With one printer it is `1`, which is the default in the file. With several printers, list them with `GET /api/v1/printers/` (see [API.md](API.md)). |
@@ -81,10 +81,10 @@ Bambu Lab spools with their own RFID store a long UUID in the same field. A PN53
 The first flash must go over USB. After that, updates work over WiFi.
 
 1. Install ESPHome as [esphome.io](https://esphome.io) describes. ESPHome 2026.10.2 installed with Python 3.12 but failed to build on Python 3.15, so use a Python version your ESPHome release supports.
-2. Make sure `esphome/secrets.yaml` exists and the CHANGE ME values are filled in.
-3. Check the file with `esphome config esphome/filament-selector.yaml` (or `esphome/verticalbuddy.yaml`). It should end with "Configuration is valid".
+2. Make sure `firmware/secrets.yaml` exists and the CHANGE ME values are filled in.
+3. Check the file with `esphome config firmware/filament-selector.yaml` (or `firmware/verticalbuddy.yaml`). It should end with "Configuration is valid".
 4. Put the board in download mode, using the vendor's procedure: hold the BOOT key while connecting the USB-C cable, then release it. Alternatively, hold BOOT, press and release RESET, then release BOOT.
-5. Flash with `esphome run esphome/filament-selector.yaml` (or `esphome/verticalbuddy.yaml`) and pick the board's serial port when asked. ESPHome needs the `common/` folder and the two `.h` files next to the unit file, so copy the whole `esphome/` folder, not one file.
+5. Flash with `esphome run firmware/filament-selector.yaml` (or `firmware/verticalbuddy.yaml`) and pick the board's serial port when asked. ESPHome needs the `common/` folder and the two `.h` files next to the unit file, so copy the whole `firmware/` folder, not one file.
 
 If you run ESPHome in Docker on macOS, USB cannot be passed into the container. In that case flash and read the serial log from Chrome or Edge, using the ESPHome dashboard at `http://localhost:6052` or web.esphome.io. Serial access needs `localhost` or HTTPS.
 
@@ -93,15 +93,15 @@ If you run ESPHome in Docker on macOS, USB cannot be passed into the container. 
 The Builder web page lists and edits YAML files only. It cannot upload the two C++ helper files, `station.h` and `station_core.h`, so a compile that lacks them stops with "Could not find file '/config/esphome/station_core.h'". Put all of the firmware in the add-on's `esphome` folder first, using the File editor add-on:
 
 1. In Home Assistant, open **Settings, Add-ons, Add-on store**, install **File editor**, start it and turn on **Show in sidebar**.
-2. Open File editor, click the folder icon at the top left, and open `/config/esphome/`. Click the **+** in the file list to create `station.h`, paste in the contents of `esphome/station.h` from this repository, and save. Do the same for `station_core.h`.
-3. If you use the split firmware, create the `common/` and `pages/` folders the same way and copy the files under `esphome/common/` into them, keeping the names. A single merged YAML file needs only the two `.h` files.
-4. Create `secrets.yaml` in `/config/esphome/` from `esphome/secrets.yaml.example`, then open the Builder, choose the unit file and press **Install**.
+2. Open File editor, click the folder icon at the top left, and open `/config/esphome/`. Click the **+** in the file list to create `station.h`, paste in the contents of `firmware/station.h` from this repository, and save. Do the same for `station_core.h`.
+3. If you use the split firmware, create the `common/` and `pages/` folders the same way and copy the files under `firmware/common/` into them, keeping the names. A single merged YAML file needs only the two `.h` files.
+4. Create `secrets.yaml` in `/config/esphome/` from `firmware/secrets.yaml.example`, then open the Builder, choose the unit file and press **Install**.
 
 The File editor can create and edit files in `/config` but cannot upload binary files; these are all text. If you use the Samba share add-on instead, copy the same files into the `config` share's `esphome` folder from Finder or Explorer. The names must match exactly because the YAML lists them under `includes:`. This procedure was not run end to end; the add-on menus are described from the add-on's documented behavior.
 
 ## Without Home Assistant
 
-The assign flow does not need Home Assistant. Delete the `homeassistant.tag_scanned` line in `esphome/common/nfc.yaml`, and either keep the `api:` block in `esphome/common/core.yaml` or remove it if you do not use ESPHome's native API.
+The assign flow does not need Home Assistant. Delete the `homeassistant.tag_scanned` line in `firmware/common/nfc.yaml`, and either keep the `api:` block in `firmware/common/core.yaml` or remove it if you do not use ESPHome's native API.
 
 ## Troubleshooting
 

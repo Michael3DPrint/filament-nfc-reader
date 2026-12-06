@@ -67,7 +67,7 @@ Twist each bundle loosely (about one twist per 15 mm). A bundle of four 28 AWG s
 ### A8. Bench test before anything goes in
 
 1. Connect the card, the HX711, the cell and the SHT31 to the display board and power it.
-2. Flash `esphome/verticalbuddy.yaml` from the repository root yourself (design 06). The I2C scan in the log should find the PN532 (0x24) and the SHT31 (0x44), and holding a tag on the card should show a read.
+2. Flash `firmware/verticalbuddy.yaml` from the repository root yourself (design 06). The I2C scan in the log should find the PN532 (0x24) and the SHT31 (0x44), and holding a tag on the card should show a read.
 3. Read the HX711 raw value and press the free end of the cell: it should change and return. The scale reads `Scale not calibrated` until it is calibrated in Part D.
 4. Wiggle every joint during the test. A power LED can stay on with a broken data line.
 5. Only after this passes, heat-shrink the joints, dress the bundles and label each end.

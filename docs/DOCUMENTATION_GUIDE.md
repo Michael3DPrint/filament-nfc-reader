@@ -31,7 +31,7 @@ Keep each diagram and picture to one subject: one flow per diagram, one screen p
 | Rules for working here | `CLAUDE.md`, `docs/ENGINEERING_STANDARDS.md` |
 | A plan for a change, written before the code | `docs/design/NN-name.md` |
 | Open work, finished work | `docs/OPEN_ITEMS.md`, `docs/TASK_LEDGER.md` |
-| The secrets template | `esphome/secrets.yaml.example` |
+| The secrets template | `firmware/secrets.yaml.example` |
 
 Other files link to the home instead of repeating the fact.
 
@@ -42,7 +42,7 @@ Other files link to the home instead of repeating the fact.
 | A key or default in the firmware that a user may edit | The "What to change and where" tables in `docs/SETUP.md` (or the VerticalBuddy guide for its own keys) and the `CHANGE ME` comment in the YAML |
 | An outside call (path, header, body, timing) | `docs/API.md`, and the architecture diagram in `README.md` if the flow changes |
 | A screen or a message the unit shows (and its mock picture in `docs/images/screens/`, one file per screen) | The screen-flow diagram, the result-message table and the behavior bullets in `docs/USING.md`, or the "On the screen" section of the build's guide if only one build shows it |
-| The look: a color, a font size, the header, a bottom-row button or the slot card | The substitutions at the top of `esphome/common/station.yaml` (`c_` colors, `f_` font roles) or the shared pieces in `esphome/common/parts/`, the three colors repeated in `esphome/station.h`, and the screen mocks (`python3 scripts/mock_screens.py`). `scripts/check_patterns.py` fails when a screen goes around them. |
+| The look: a color, a font size, the header, a bottom-row button or the slot card | The substitutions at the top of `firmware/common/station.yaml` (`c_` colors, `f_` font roles) or the shared pieces in `firmware/common/parts/`, the three colors repeated in `firmware/station.h`, and the screen mocks (`python3 scripts/mock_screens.py`). `scripts/check_patterns.py` fails when a screen goes around them. |
 | Wiring, a pin or a socket | The SVG, the build's pin table, the BOM if parts change, and the troubleshooting rows |
 | A part or a quantity | `docs/BOM.md`, and `hardware/case/README.md` if it is a printed part or a fastener |
 | A printed file or a print setting | The tables in `hardware/case/README.md`, and the BOM if fastener sizes change |
@@ -61,7 +61,7 @@ VerticalBuddy (`hardware/verticalbuddy/`) builds its printed parts and its Bambu
 | Parts, quantities, screws | `docs/BOM.md` | `docs/build-instructions.md`, `cad/attach/BOM.pdf`, the 3MF |
 | Steps | `docs/build-instructions.md` | `cad/attach/Assembly.pdf`, the 3MF, `docs/images/` |
 | Project tab of the 3MF (title, description, pictures) | `cad/make3mf.py` and `cad/attach/description.html` | the documents it is built from |
-| Wiring, pins | the repository's `docs/wiring-diagram-verticalbuddy.svg`, `docs/DISPLAY_BOARD.md`, `esphome/common/scale-sht31.yaml` | `docs/build-instructions.md` Part A, `cad/attach/Wiring.pdf`, the 3MF |
+| Wiring, pins | the repository's `docs/wiring-diagram-verticalbuddy.svg`, `docs/DISPLAY_BOARD.md`, `firmware/common/scale-sht31.yaml` | `docs/build-instructions.md` Part A, `cad/attach/Wiring.pdf`, the 3MF |
 | Print settings | `cad/make3mf.py` | the print settings table in `docs/build-instructions.md` |
 
 Paths in the first two columns are inside `hardware/verticalbuddy/` unless they say otherwise. After a change:
@@ -92,7 +92,7 @@ Generated files go to their folder (STLs to `cad/stl/`, the project to `cad/3mf/
 - a `/api/v1/` path in the firmware is missing from `docs/API.md`;
 - a result message in the firmware is missing from the message table in `docs/USING.md`;
 - a `CHANGE ME` key in the firmware is missing from `docs/SETUP.md` and the VerticalBuddy guide;
-- `esphome/secrets.yaml` is tracked, or either unit fails `esphome config`;
+- `firmware/secrets.yaml` is tracked, or either unit fails `esphome config`;
 - `scripts/vb_sync_check.py` finds VerticalBuddy's STLs, attachments or 3MF out of step with their sources.
 
 Everything else in this guide is checked in review.

@@ -37,7 +37,7 @@ SHT31 -> I2C 0x44 -> Case Temperature, Case Humidity (Home Assistant)
 ```
 
 ## 5. Steps
-1. Add the sensors, globals and substitutions to `esphome/filament-selector.yaml`. Update the README tables, pin table, BOM, wiring SVG and the overview map. (Done, `esphome config` valid.)
+1. Add the sensors, globals and substitutions to `firmware/filament-selector.yaml`. Update the README tables, pin table, BOM, wiring SVG and the overview map. (Done, `esphome config` valid.)
 2. The owner flashes, reads the raw value with nothing on the scale and with a known weight, enters the three calibration values, sets `scale_enabled` to `"true"` and flashes again.
 
 ## 6. Risks and tests

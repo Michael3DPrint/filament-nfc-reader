@@ -7,7 +7,7 @@ Status: AUDITED 2026-12-05; the owner approved the plan and the order the same d
 Find where the firmware repeats itself, where one job is done in two ways, and where screens do not follow a common pattern, then plan fixes the owner can approve before any code changes. The owner also asked for a redesign of the Main slot cards (full filament type, smaller percent, reorganized labels, an intentional font scale), which is planned here as one of the fixes.
 
 ### How the audit was done
-Every file under `esphome/common/` and `esphome/common/pages/`, plus `esphome/station.h`, `esphome/station_core.h`, the two unit files and the docs that describe screens, was read or searched on 2026-12-05. Counts below come from `grep` over those files. A secret inside a substitution was tested with `esphome config` and resolves correctly. Nothing was flashed or run on the device.
+Every file under `firmware/common/` and `firmware/common/pages/`, plus `firmware/station.h`, `firmware/station_core.h`, the two unit files and the docs that describe screens, was read or searched on 2026-12-05. Counts below come from `grep` over those files. A secret inside a substitution was tested with `esphome config` and resolves correctly. Nothing was flashed or run on the device.
 
 ### Not checked
 - How any screen looks or behaves on the device. The audit reads code, not the display.
@@ -31,7 +31,7 @@ Every file under `esphome/common/` and `esphome/common/pages/`, plus `esphome/st
 | F11 | Font sizes are not tied to roles. | On a slot card the percent is the largest text (size 24) and the filament name is smaller (20). Sizes 14, 16, 20 and 24 are all used, 12 times, 23 times and so on, with no stated rule. | The eye lands on the least useful number. |
 | F12 | The Pick slot screen draws its own four slot cards. | Four 226 x 124 buttons in `pick.yaml`, filled by text lambdas in `spool.yaml`. | The same slot looks different on two screens. |
 | F13 | Screen pictures are not reproducible and are incomplete. | The mock generator is not in the repository. There is no mock for Confirm, Scan, Insert into AMS on the reader's flow beyond `reader-04-load`, or Config. The Spool mocks (`vb-02`, `vb-03`) predate the "Next:" line. | The docs can disagree with the screen without any check noticing. |
-| F14 | Tests cover the logic only. | `tests/station_core_test.cpp` tests `station_core.h`. No check covers the screen lambdas, the routing or the geometry. | Overlaps and off-screen widgets reach the device. |
+| F14 | Tests cover the logic only. | `firmware/tests/station_core_test.cpp` tests `station_core.h`. No check covers the screen lambdas, the routing or the geometry. | Overlaps and off-screen widgets reach the device. |
 
 What is already consistent: base URLs come from substitutions; the "no connection to <service>" wording is the same in all six places; the palette is small (13 colors, 5 of them carrying meaning: grey, blue, green, amber, red); every assignment now goes through one screen and one caller of `assign` (design 07); host tests cover the pure logic.
 

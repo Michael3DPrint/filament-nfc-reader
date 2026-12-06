@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "images" / "screens"
-subs = dict(re.findall(r'^\s+([cf]_\w+):\s*"?([^"\s#]+)"?', (ROOT / "esphome/common/station.yaml").read_text(), re.M))
+subs = dict(re.findall(r'^\s+([cf]_\w+):\s*"?([^"\s#]+)"?', (ROOT / "firmware/common/station.yaml").read_text(), re.M))
 C = {k: "#%06X" % int(v, 16) for k, v in subs.items() if k.startswith("c_")}
 F = {k: int(v.split("_")[1]) for k, v in subs.items() if k.startswith("f_")}
 S = 2  # supersampling

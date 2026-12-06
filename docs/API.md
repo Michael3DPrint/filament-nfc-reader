@@ -37,7 +37,7 @@ For spools kept in Bambuddy's own inventory, the unit file carries a commented a
 
 The firmware allows each request 10 s and accepts up to 65536 bytes in the status and spool-list replies, 32768 in call 8, 16384 in calls 4, 5, 7 and 9, and 4096 in calls 3 and 6. It polls the NFC reader every second.
 
-The bodies of calls 4, 5, 6 and 9 come from functions in `esphome/station_core.h`. Their exact output was validated against Bambuddy's `SpoolWeightUpdate` and `SpoolTagLinkRequest` and Spoolman's `SpoolUpdateParameters` and `VendorUpdateParameters` models, taken from source, on 2026-11-29. None was sent to a live server.
+The bodies of calls 4, 5, 6 and 9 come from functions in `firmware/station_core.h`. Their exact output was validated against Bambuddy's `SpoolWeightUpdate` and `SpoolTagLinkRequest` and Spoolman's `SpoolUpdateParameters` and `VendorUpdateParameters` models, taken from source, on 2026-11-29. None was sent to a live server.
 
 ## What the unit writes on a tag
 

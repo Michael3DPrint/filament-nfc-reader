@@ -1,6 +1,6 @@
 # Board, boot, network and HTTP. Part of the shared body; listed in common/station.yaml.
 esphome:
-  # Station logic (tested on a PC by tests/station_core_test.cpp) and the ESPHome glue.
+  # Station logic (tested on a PC by firmware/tests/station_core_test.cpp) and the ESPHome glue.
   includes:
     - station_core.h
     - station.h

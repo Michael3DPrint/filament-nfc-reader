@@ -1,6 +1,6 @@
 # The reader
 
-The reader is the display board and the PN532 in a small printed case, with no scale and no shelf sensor, and its firmware is `esphome/filament-selector.yaml`. The services, configuration, flashing and troubleshooting are in [SETUP.md](SETUP.md), and the screens in [USING.md](USING.md).
+The reader is the display board and the PN532 in a small printed case, with no scale and no shelf sensor, and its firmware is `firmware/filament-selector.yaml`. The services, configuration, flashing and troubleshooting are in [SETUP.md](SETUP.md), and the screens in [USING.md](USING.md).
 
 ## Parts and case
 

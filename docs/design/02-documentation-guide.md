@@ -33,7 +33,7 @@ change made
 
 ## 4. Data flow
 ```
-esphome/filament-selector.yaml --paths--> docs/API.md
+firmware/filament-selector.yaml --paths--> docs/API.md
                                --messages, CHANGE ME keys--> README.md
 scripts/check.sh reads all three and fails on a mismatch
 ```

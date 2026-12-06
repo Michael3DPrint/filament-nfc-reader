@@ -22,7 +22,7 @@ Each point says where it was read. "Vendor page" is the display board's product 
 - Latest stable releases on 2026-11-14: ESPHome 2026.10.2 (PyPI), Bambuddy v1.3.1, Spoolman v0.27.1 (GitHub releases).
 
 **Read from the firmware, not from any outside source**
-- Poll every 5 s for status and every 1 s for NFC, 10 s HTTP timeout, 65536-byte buffer for status and for the spool list, 4096 bytes for the assignment reply. Source: `esphome/filament-selector.yaml`.
+- Poll every 5 s for status and every 1 s for NFC, 10 s HTTP timeout, 65536-byte buffer for status and for the spool list, 4096 bytes for the assignment reply. Source: `firmware/filament-selector.yaml`.
 - The lookup skips archived spools, takes the first spool whose `extra.tag` matches, and shows these messages: "Lookup failed: HTTP <code>", "Lookup failed: no connection to Spoolman", "Lookup failed: bad reply", "Unknown tag" plus the UID, "Assigned to slot N", "Assign failed: HTTP <code>", "Assign failed: no connection to Bambuddy". Source: same file.
 
 **Not found, so not to be claimed**

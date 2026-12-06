@@ -1,6 +1,6 @@
 # VerticalBuddy
 
-VerticalBuddy is the option with the spool scale and the shelf temperature and humidity sensor: the same display board and PN532 as the reader, in a printed body that holds one spool upright on a load cell. Flash `esphome/verticalbuddy.yaml` from the repository root. Nothing here has been printed, assembled or flashed (see the VB rows in the repository's `docs/OPEN_ITEMS.md`). The services, the shared configuration, flashing and troubleshooting are in [SETUP.md](../../docs/SETUP.md), and the screens both builds share in [USING.md](../../docs/USING.md).
+VerticalBuddy is the option with the spool scale and the shelf temperature and humidity sensor: the same display board and PN532 as the reader, in a printed body that holds one spool upright on a load cell. Flash `firmware/verticalbuddy.yaml` from the repository root. Nothing here has been printed, assembled or flashed (see the VB rows in the repository's `docs/OPEN_ITEMS.md`). The services, the shared configuration, flashing and troubleshooting are in [SETUP.md](../../docs/SETUP.md), and the screens both builds share in [USING.md](../../docs/USING.md).
 
 ## Parts, build and wiring
 
@@ -10,7 +10,7 @@ Parts are in [docs/BOM.md](docs/BOM.md) and the build in [docs/build-instruction
 
 ## Configuration
 
-The keys every build needs (server addresses, printer, API key) are in [SETUP.md](../../docs/SETUP.md#what-to-change-and-where). VerticalBuddy adds one key in `esphome/verticalbuddy.yaml`:
+The keys every build needs (server addresses, printer, API key) are in [SETUP.md](../../docs/SETUP.md#what-to-change-and-where). VerticalBuddy adds one key in `firmware/verticalbuddy.yaml`:
 
 | Where | What to change |
 |---|---|

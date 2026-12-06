@@ -1,7 +1,7 @@
-// Host tests for esphome/station_core.h. Run by scripts/check.sh.
+// Host tests for firmware/station_core.h. Run by scripts/check.sh.
 // The OpenTag3D expectations are mybambuddy's OpenTag3dTest.kt, whose hex came from Bambuddy's encoder.
 #include "vendor/ArduinoJson.h"
-#include "../esphome/station_core.h"
+#include "../station_core.h"
 #include <cstdio>
 #include <cstdlib>
 

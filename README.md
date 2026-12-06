@@ -7,7 +7,7 @@ The unit is a bench station, and it comes in two builds that run the same firmwa
 | | Reader | VerticalBuddy |
 |---|---|---|
 | What it is | The display and the NFC reader in a small case | The same, built into a stand that holds one spool upright on a load cell, with a shelf temperature and humidity sensor (SHT31) |
-| Firmware file to flash | `esphome/filament-selector.yaml` | `esphome/verticalbuddy.yaml` |
+| Firmware file to flash | `firmware/filament-selector.yaml` | `firmware/verticalbuddy.yaml` |
 | Build guide (parts, wiring, case) | [docs/READER.md](docs/READER.md) | [hardware/verticalbuddy](hardware/verticalbuddy/README.md) |
 | Spool weight | Read from Spoolman | Weighed on the scale and saved |
 | Shelf climate | Not shown | Shown next to the AMS climate |

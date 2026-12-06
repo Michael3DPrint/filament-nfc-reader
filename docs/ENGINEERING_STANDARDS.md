@@ -25,7 +25,7 @@ One device, three outside services (Bambuddy, Spoolman, optional Home Assistant)
 - Log failures with a tag and a reason, never secrets.
 
 ## 4. Security and privacy
-- Secrets only in `esphome/secrets.yaml` (git-ignored), referenced with `!secret`. **[build: check_standards.py, check.sh]**
+- Secrets only in `firmware/secrets.yaml` (git-ignored), referenced with `!secret`. **[build: check_standards.py, check.sh]**
 - Server addresses, WiFi names and serial numbers of the owner's setup never appear in the repository; use `YOUR-...-HOST` placeholders. **[build: pii-guard commit hook]**
 - Plain HTTP on a trusted LAN only; do not expose the services to the internet. **[review]**
 - Writes to the owner's systems are never sent as a "test": use `esphome config` or a local mock server and ask the owner to flash and try.

@@ -22,7 +22,7 @@ Recommended concept (section 5): a low scale base behind the body, joined by the
 |---|---|---|
 | `8199709a-SpoolBuddy.3mf` (owner upload) | SpoolBuddy part sizes and plate names | Mesh bounding boxes read from the 3MF; item heights cross-checked against plate placement |
 | `filament-selector-case_rigid-parts.3mf` and `hardware/case/README.md` | Existing case part sizes, joints, screws | Mesh bounding boxes; README text |
-| `esphome/filament-selector.yaml`, `docs/BOM.md`, `CLAUDE.md` | Pins in use, hard rules, parts | Read in full where cited |
+| `firmware/filament-selector.yaml`, `docs/BOM.md`, `CLAUDE.md` | Pins in use, hard rules, parts | Read in full where cited |
 | Bambuddy wiki, SpoolBuddy assembly page | How the original scale mounts | Read; it gives no dimensions |
 | MakerWorld SpoolBuddy listing and README mirror | Original BOM (5 kg cell, NAU7802, PN5180) | Search excerpts |
 | Bambu forum and 3D-Fuel support page | Spool size: about 200 mm OD, 67 to 68 mm wide, 52 to 55 mm bore | Search excerpts |

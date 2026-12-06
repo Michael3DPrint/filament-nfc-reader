@@ -1,5 +1,5 @@
 // Station logic with no ESPHome dependency, so it can be built and tested on a PC
-// (tests/station_core_test.cpp). Design 05. Include ArduinoJson before this file.
+// (firmware/tests/station_core_test.cpp). Design 05. Include ArduinoJson before this file.
 #pragma once
 
 #include <algorithm>

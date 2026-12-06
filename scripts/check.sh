@@ -29,17 +29,17 @@ if [ -z "$CXX" ]; then
   echo "FAIL: no C++ compiler found (install g++, or set CXX). Not run is not clean."; exit 1
 fi
 testbin=$(mktemp)
-"$CXX" -std=c++20 -Wall -Wextra -Werror -o "$testbin" tests/station_core_test.cpp
+"$CXX" -std=c++20 -Wall -Wextra -Werror -o "$testbin" firmware/tests/station_core_test.cpp
 "$testbin"
 rm -f "$testbin"
 
 echo "== every result message is in docs/USING.md and every CHANGE ME key in a guide"
 python3 -I - <<'PY'
 import re, sys
-units = open("esphome/filament-selector.yaml").read() + open("esphome/verticalbuddy.yaml").read()
+units = open("firmware/filament-selector.yaml").read() + open("firmware/verticalbuddy.yaml").read()
 yaml = units
 import glob
-code = units + "".join(open(f).read() for f in sorted(glob.glob("esphome/common/**/*.yaml", recursive=True))) + open("esphome/station_core.h").read()
+code = units + "".join(open(f).read() for f in sorted(glob.glob("firmware/common/**/*.yaml", recursive=True))) + open("firmware/station_core.h").read()
 readme = open("docs/USING.md").read()
 guides = open("docs/SETUP.md").read() + open("hardware/verticalbuddy/README.md").read()
 problems = []
@@ -63,8 +63,8 @@ if problems:
 PY
 
 echo "== secrets.yaml is not tracked"
-if git ls-files --error-unmatch esphome/secrets.yaml >/dev/null 2>&1; then
-  echo "FAIL: esphome/secrets.yaml is tracked"; exit 1
+if git ls-files --error-unmatch firmware/secrets.yaml >/dev/null 2>&1; then
+  echo "FAIL: firmware/secrets.yaml is tracked"; exit 1
 fi
 
 echo "== VerticalBuddy CAD, attachments and 3MF in step (scripts/vb_sync_check.py)"
@@ -77,8 +77,8 @@ if [ -z "$ESPHOME_CMD" ]; then
 fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-cp esphome/filament-selector.yaml esphome/verticalbuddy.yaml esphome/station_core.h esphome/station.h "$tmp/"
-cp -r esphome/common "$tmp/common"
+cp firmware/filament-selector.yaml firmware/verticalbuddy.yaml firmware/station_core.h firmware/station.h "$tmp/"
+cp -r firmware/common "$tmp/common"
 cat > "$tmp/secrets.yaml" <<SEC
 wifi_ssid: "dummy-network"
 wifi_password: "dummy-password-123"

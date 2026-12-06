@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-root = Path(__file__).resolve().parent.parent / "esphome"
+root = Path(__file__).resolve().parent.parent / "firmware"
 common = root / "common"
 problems = []
 

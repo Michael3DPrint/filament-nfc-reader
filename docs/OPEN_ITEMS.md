@@ -83,7 +83,7 @@ Type: test. Priority: high. The 3MF was built from the saved template and checke
 Type: check. Priority: medium. Size, hole and pad positions are assumed. Done when the real board sits on its pin and the pads reach the wires.
 
 ## VB-11 Flash the scale and SHT31 firmware and calibrate  `[ ]`
-The same work as OI-26, which holds its status and closes it. The firmware is `esphome/verticalbuddy.yaml` (design 06); the Expand pins it assumes are VB-06.
+The same work as OI-26, which holds its status and closes it. The firmware is `firmware/verticalbuddy.yaml` (design 06); the Expand pins it assumes are VB-06.
 
 ## VB-12 NFC read and card insertion  `[ ]`
 Type: test. Priority: medium. The card read window through the plate and the 1 mm low, 20 degree insertion path are computed only. Done when a tag reads at the intended spool position.

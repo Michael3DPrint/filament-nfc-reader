@@ -18,7 +18,7 @@ Five decisions follow from the facts below:
 
 | Source | Used for | Checked how |
 |---|---|---|
-| `esphome/filament-selector.yaml` in `filament-nfc-reader` | Pins in use, existing flow, buffer sizes, status parsing | Read in full where cited |
+| `firmware/filament-selector.yaml` in `filament-nfc-reader` | Pins in use, existing flow, buffer sizes, status parsing | Read in full where cited |
 | LCDWiki ES3C40P specification and user manual (PDF) | Resolution, pixel pitch, free GPIOs | Read through a text summary; the manual names IO2, IO3, IO14 and IO21 as idle but gives no pin order on the socket and contradicts itself about the I2C pins |
 | Spoolman `spoolman/api/v1/spool.py` (GitHub) | `measure`, `use` and `PATCH` routes and bodies | Read; the page was cut off before the code that subtracts the spool weight |
 | Spoolman API reference page | Vendor and filament weight fields (`empty_spool_weight`, `spool_weight`) | Search excerpt |
