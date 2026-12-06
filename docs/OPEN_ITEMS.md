@@ -8,9 +8,11 @@ This file is the live list of open work. Finished work moves to `docs/TASK_LEDGE
 | OI-26 | Spool scale and SHT31: flash, calibrate, check on the device | feature | owner | medium | 03, 04 |
 | OI-28 | Station UI: climate, weigh and save, link tag, assign from a scan | feature | owner | medium | 05 |
 | OI-29 | One repository, two options: reader without the scale, VerticalBuddy with it; BOM check | feature | Claude, then owner | medium | 06 |
+| OI-30 | Home screen with Scan spool and Config buttons | feature | owner, then Claude | medium | 07 |
+| OI-31 | Pattern audit fixes and the slot card redesign | feature | owner, then Claude | medium | 08 |
 
 ## OI-07 Confirm the PN532 header order  `[ ]`
-Type: docs. Priority: low. The diagram currently uses VCC, SDA, SCL, GND, taken from the owner's prototype wiring drawing. Done when the owner has checked that order on the real module.
+Type: docs. Priority: low. The diagram uses VCC, SDA, SCL, GND, taken from the owner's prototype wiring drawing. On 2026-12-05 the owner reported that the reader worked only after the two I2C data wires were reversed, and the diagram now shows the crossing. Still open: whether the module's labels or the socket's are the swapped ones. Done when the owner has compared both against the silkscreen.
 
 ## OI-09 Write assembly instructions for the case  `[ ]`
 Type: docs. Priority: medium. The documents list the parts, the screws and the print settings, but nothing says in what order to assemble the case, where the PN532 sits, or how the spine cover fits. Done when a builder can assemble the unit from the case README alone. The owner knows the order, so it needs their input.
@@ -102,3 +104,9 @@ Type: test. Priority: high. The harness fit was computed with rigid tubes (desig
 
 ## VB-16 Re-render illustrated stages 1 to 6  `[ ]`
 Type: docs. Priority: low. The six stage images in `hardware/verticalbuddy/docs/images/` predate the screen pegs, faceplate, display and designed sensing plate. Done when the six images are re-rendered (Blender scene in `hardware/verticalbuddy/cad/export_scene.py` and `render_scene.py`) and `hardware/verticalbuddy/docs/images/` agrees with the steps.
+
+## OI-30 Home screen with Scan spool and Config buttons  `[ ]`
+Built from `docs/design/07-home-screen.md`; `scripts/check.sh` is green. The owner flashes it and tries Scan spool, Config, tapping a slot and the "Next:" line, and checks that long material names fit the slot cards.
+
+## OI-31 Pattern audit fixes and the slot card redesign  `[ ]`
+Approved by the owner on 2026-12-05 and built in the order of the plan in `docs/design/08-pattern-audit-and-fix-plan.md`; `scripts/check.sh` is green, which proves only that the config is valid and the host tests pass. Not done: the layout lint (no widget off screen or overlapping), mocks for the Config screen and a refresh of the older Spool and Scale mocks, and the spool, scale and empty-weight bottom buttons still declare their own geometry rather than using `parts/button.yaml` (they match the same row). The owner flashes and checks: card names (two lines, the `AMS data:` line), the Pick slot cards, the Insert screen, every Cancel button position, the Result OK button, and that the slot names appear. The reply shape of Bambuddy's slot-assignments call is unverified (`docs/API.md`, Not verified).

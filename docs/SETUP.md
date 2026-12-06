@@ -9,7 +9,7 @@ Bambuddy and Spoolman must be running, ESPHome must be installed on the machine 
 | What | Why | Notes |
 |---|---|---|
 | ESPHome | Builds and flashes the firmware | Needs the `mipi_spi` display, `ft63x6` touchscreen and LVGL (with `rotation`) components, which a current release provides. |
-| Bambuddy 1.3.0 or newer | Reports the AMS slots and assigns spools to them | Version 1.3.0 added the `move` option that the firmware sends on Confirm. Your printer must already be added to Bambuddy, and Spoolman must be connected in Bambuddy's settings. |
+| Bambuddy 1.3.0 or newer | Reports the AMS slots and assigns spools to them | Version 1.3.0 added the `move` option that the firmware sends when you tap Loaded into AMS. Your printer must already be added to Bambuddy, and Spoolman must be connected in Bambuddy's settings. |
 | Spoolman | Holds your spool records and tags | Needs a `tag` extra field (see [Tagging a spool](#tagging-a-spool)). Spoolman 0.27 and newer also keep tags as native tags. Bambuddy writes both kinds, and the firmware reads the `tag` extra field. |
 | Home Assistant (optional) | Receives a `tag_scanned` event | Used only for scans made outside the assign flow. See [Without Home Assistant](#without-home-assistant). |
 
@@ -25,7 +25,7 @@ The unit talks to Bambuddy and Spoolman over plain HTTP, so keep all of them on 
 4. **Flash** the file for your build, `esphome/filament-selector.yaml` (reader) or `esphome/verticalbuddy.yaml`, as described in [Flashing](#flashing).
 5. **Check the log.** The I2C scan should list `0x24` (PN532) and `0x38` (touch), and on VerticalBuddy also `0x44` (SHT31).
 6. **Tag your spools.** Each spool needs its tag's UID stored in its Spoolman record, and the unit can store it for you, as [Tagging a spool](#tagging-a-spool) explains.
-7. **Use it.** Tap a slot, scan a tagged spool, check the Confirm screen and tap Confirm. Then open Bambuddy to see the spool in the slot.
+7. **Use it.** Tap a slot, scan a tagged spool, check the Confirm screen and tap Confirm, insert the spool into the AMS and tap Loaded into AMS. Then open Bambuddy to see the spool in the slot.
 
 ## What to change and where
 
@@ -88,6 +88,17 @@ The first flash must go over USB. After that, updates work over WiFi.
 
 If you run ESPHome in Docker on macOS, USB cannot be passed into the container. In that case flash and read the serial log from Chrome or Edge, using the ESPHome dashboard at `http://localhost:6052` or web.esphome.io. Serial access needs `localhost` or HTTPS.
 
+### Flashing from the ESPHome Builder (Home Assistant add-on)
+
+The Builder web page lists and edits YAML files only. It cannot upload the two C++ helper files, `station.h` and `station_core.h`, so a compile that lacks them stops with "Could not find file '/config/esphome/station_core.h'". Put all of the firmware in the add-on's `esphome` folder first, using the File editor add-on:
+
+1. In Home Assistant, open **Settings, Add-ons, Add-on store**, install **File editor**, start it and turn on **Show in sidebar**.
+2. Open File editor, click the folder icon at the top left, and open `/config/esphome/`. Click the **+** in the file list to create `station.h`, paste in the contents of `esphome/station.h` from this repository, and save. Do the same for `station_core.h`.
+3. If you use the split firmware, create the `common/` and `pages/` folders the same way and copy the files under `esphome/common/` into them, keeping the names. A single merged YAML file needs only the two `.h` files.
+4. Create `secrets.yaml` in `/config/esphome/` from `esphome/secrets.yaml.example`, then open the Builder, choose the unit file and press **Install**.
+
+The File editor can create and edit files in `/config` but cannot upload binary files; these are all text. If you use the Samba share add-on instead, copy the same files into the `config` share's `esphome` folder from Finder or Explorer. The names must match exactly because the YAML lists them under `includes:`. This procedure was not run end to end; the add-on menus are described from the add-on's documented behavior.
+
 ## Without Home Assistant
 
 The assign flow does not need Home Assistant. Delete the `homeassistant.tag_scanned` line in `esphome/common/nfc.yaml`, and either keep the `api:` block in `esphome/common/core.yaml` or remove it if you do not use ESPHome's native API.
@@ -98,7 +109,7 @@ This table covers both builds. Problems with VerticalBuddy's scale and shelf sen
 
 | Symptom | Likely cause and fix |
 |---|---|
-| "Found no devices" on the I2C scan, or the PN532 is marked FAILED | Poor solder joints (the module's power LED can be on while the data lines are broken), PN532 not in I2C mode, or SDA and SCL swapped. Check the switches, reflow the joints, then swap SDA and SCL at the connector. |
+| "Found no devices" on the I2C scan, or the PN532 is marked FAILED | Poor solder joints (the module's power LED can be on while the data lines are broken), PN532 not in I2C mode, or SDA and SCL wired the wrong way round. The author's PN532 worked only with them crossed, as the wiring diagram draws. Check the switches, reflow the joints, then swap SDA and SCL at the connector. |
 | `0x38` missing from the scan | The touch controller did not answer. Confirm `sda: GPIO16` and `scl: GPIO15`, then disconnect the PN532. If `0x38` returns, recheck the PN532 wiring. |
 | Screen colors are inverted | Add or remove `invert_colors: true`. |
 | Taps land in the wrong place | See the `touchscreen:` row in [What to change and where](#what-to-change-and-where). Log raw taps with `on_touch` and compare them with the screen size (480 x 320 in landscape). |
@@ -109,6 +120,7 @@ This table covers both builds. Problems with VerticalBuddy's scale and shelf sen
 | `Assign failed: HTTP 404` | Bambuddy could not find the printer or the Spoolman spool. Check `printer_id` and that Spoolman is connected in Bambuddy. |
 | Slot tiles stay empty | The status call failed. Check `bambuddy_url` and `printer_id`, and look for "no ams array in status" in the log. |
 | Bambu Studio shows the printer offline in LAN-only mode, although `ping` works | A stale Bambu Studio network-plugin file, not this firmware. See [Printer offline in LAN-only mode](#printer-offline-in-lan-only-mode). |
+| Build stops with `Could not find file '/config/esphome/station_core.h'` (or `station.h`) | The two helper files are not next to the unit file. See [Flashing from the ESPHome Builder](#flashing-from-the-esphome-builder-home-assistant-add-on). |
 | WiFi will not connect | Use a 2.4 GHz network, spell the SSID exactly as broadcast, and use WPA2 on channels 1 to 11. |
 
 ### Printer offline in LAN-only mode

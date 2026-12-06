@@ -4,24 +4,30 @@ This page covers the screens, the result messages and the behavior both builds s
 
 ## Screens
 
-The unit sends a change only when you tap a button, and each change is one request. Nothing is retried, except a tag write, which is checked and tried once more (see [Writing a tag](#writing-a-tag)). To go back, tap the header bar at the top of the Scale, Spool and Pick slot screens, or the Cancel button on the Scan, Confirm and tag-writing screens.
+The unit sends a change only when you tap a button, and each change is one request. Nothing is retried, except a tag write, which is checked and tried once more (see [Writing a tag](#writing-a-tag)). To go back, tap the header bar at the top of the Scale, Spool and Pick slot screens, or the Cancel button on the Scan, Confirm and tag-writing screens. The Scan screen is the one Scan spool opens too, so Cancel there returns to Main.
 
 ### From the Main screen
 
-Main shows the four AMS slots. What happens next depends on whether you tapped a slot first and whether the tag is known:
+Main shows the four AMS slots with two buttons below them, Scan spool and Config (VerticalBuddy only; the reader has Scan spool across the full width). Tap Scan spool, then hold a spool tag to the reader. What happens next depends on whether you tapped a slot first and whether the tag is known:
 
 ```mermaid
 %%{init: {"flowchart": {"useMaxWidth": false}}}%%
 flowchart TD
   M["Main<br/>four slots, refreshed every 5 s"]
   M -- "tap a slot,<br/>then hold a tag" --> C["Confirm<br/>spool, color, slot"]
-  C -- "Confirm" --> R["Result"]
-  M -- "hold a known tag,<br/>no slot tapped" --> SP["Spool screen<br/>(next diagram)"]
+  C -- "Confirm" --> IN["Insert into AMS<br/>insert the spool, tap Loaded into AMS"]
+  IN -- "Loaded into AMS" --> R["Result"]
+  IN -- "Cancel" --> SPX["Spool screen"]
+  M -- "Scan spool, or just hold a known tag,<br/>no slot tapped" --> SP["Spool screen<br/>(next diagram)"]
   M -- "hold an unknown tag,<br/>no slot tapped" --> LK["Link<br/>spools without a tag"]
   LK -- "pick a spool, confirm" --> WR["Write the tag"]
   WR --> R
-  M -- "Scale<br/>(VerticalBuddy)" --> SC["Scale<br/>zero and calibrate"]
+  M -- "Config<br/>(VerticalBuddy)" --> SC["Scale<br/>live weight, zero and calibrate"]
 ```
+
+Each slot card shows the slot number and the remaining percent on the first line, then the filament's full name, then a small grey `AMS data:` line with what the printer's AMS reports (type and sub-brand, for example `PLA, PLA Basic`). When Bambuddy has a Spoolman spool assigned to the slot, the full name is that spool's vendor and filament name from Spoolman; otherwise the name line shows the AMS sub-brand. Bambuddy and Spoolman are asked every 30 s, so a slot you just loaded shows its name within about 30 s of tapping OK, or at once after the result.
+
+<img src="images/screens/vb-16-scan.png" width="360" alt="Scan screen: hold a tag on the reader"> <img src="images/screens/vb-15-confirm.png" width="360" alt="Confirm screen with the Spoolman remaining weight and the scale reading">
 
 A failed lookup, or an unknown tag after a tapped slot, goes straight to the Result screen. OK on the Result screen returns to Main.
 
@@ -43,8 +49,8 @@ flowchart LR
   SP -- "Set empty weight" --> EW["Empty weight<br/>type it, or New spool<br/>on VerticalBuddy"]
   EW -. "Save, back to Spool" .-> SP
   SP -- "Assign" --> PS["Pick slot"]
-  PS --> LD["Load<br/>load the spool, tap Loaded"]
-  LD -- "Loaded" --> R
+  PS --> LD["Insert into AMS<br/>insert the spool, tap Loaded into AMS"]
+  LD -- "Loaded into AMS" --> R
   SP -- "Write tag<br/>(asks twice)" --> WR["Write the tag"]
   WR --> R
 ```
@@ -64,6 +70,8 @@ The unit writes the spool's data to the tag in the OpenTag3D format, the same by
 ## Result messages
 
 The Result screen shows one of these messages:
+
+Every request counts any 2xx answer as success. Any other answer shows the same wording, `<action>: HTTP <code>`.
 
 | Message | Meaning |
 |---|---|
@@ -109,7 +117,7 @@ A button that cannot be used yet says why, in the line below it. These notes com
 ## Behavior you will notice
 
 - The empty spool weight is taken from the spool, then its filament, then its brand, and the Spool screen names which one it used. Setting it on the device writes it to the spool only, unless you tick Also save as the brand default, which Spoolman then gives to new spools of that brand.
-- Assign from the Spool screen sends nothing until you tap Loaded, so you can load the spool first (on VerticalBuddy, after taking it off the scale). Assign from a tapped slot still sends on Confirm.
+- Both ways of assigning end on the Insert into AMS screen and send nothing until you tap Loaded into AMS, so you can insert the spool first (on VerticalBuddy, after taking it off the scale). From a tapped slot the order is: scan, Confirm, Insert into AMS, Loaded into AMS.
 - Confirming an assignment changes Bambuddy only: nothing is sent to the printer, and Spoolman's location field stays as it was.
 - Assigning a spool to a slot removes it from any other slot it was in.
 - Archived spools are ignored, and when two spools share a tag the first one in Spoolman's list wins.

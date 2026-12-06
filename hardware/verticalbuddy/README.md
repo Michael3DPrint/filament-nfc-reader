@@ -21,20 +21,20 @@ Calibrate on the device: tap Scale on the Main screen, tap Empty with nothing on
 ## On the screen
 
 - The Main screen header shows the AMS temperature and humidity from Bambuddy on the left and the shelf temperature and humidity from the SHT31 on the right. The AMS values turn grey when Bambuddy has not answered for 30 s, and the shelf shows `Shelf --` until the SHT31 has a reading.
-- The bar under the slot cards shows the scale weight once a second, marked `stable` when the last five readings are within 2 g, or `Scale not calibrated` until the Scale screen has been used.
+- The live scale weight is on the Scale screen (tap Config), once a second, marked `stable` when the last five readings are within 2 g, or `Not calibrated` until the Scale screen has been used.
 - Save weight sends the gross weight on the scale. Bambuddy subtracts the spool's empty weight and passes the remaining filament to Spoolman.
 - New spool on the Empty weight screen also sets the spool's starting weight to the label weight and marks it unused, because a new spool is full.
-- After a tapped slot, the Confirm screen adds a `Weight: <n> g` line below the slot question when the scale has a reading.
+- After a tapped slot, the Confirm screen adds a `Spoolman: <n> g left` line below the slot question, and `On scale: <n> g` when a spool is on the scale. Confirm leads to the Insert into AMS screen.
 
 These pictures are design mocks with sample data, like every screen picture in these guides.
 
-<img src="../../docs/images/screens/vb-01-main.png" width="360" alt="Main screen with shelf climate and scale weight"> <img src="../../docs/images/screens/vb-02-spool.png" width="360" alt="Spool screen with gross, empty and net weight">
+<img src="../../docs/images/screens/vb-01-main.png" width="360" alt="Main screen with shelf climate, four slots, and the Scan spool and Config buttons"> <img src="../../docs/images/screens/vb-02-spool.png" width="360" alt="Spool screen with gross, empty and net weight">
 
 <img src="../../docs/images/screens/vb-03-spool-save-blocked.png" width="360" alt="Spool screen with Save blocked: no empty spool weight"> <img src="../../docs/images/screens/vb-06-scale.png" width="360" alt="Scale screen: zero and two-point calibration">
 
 <img src="../../docs/images/screens/vb-09-empty-weight-new-spool.png" width="360" alt="Empty weight screen, New spool"> <img src="../../docs/images/screens/vb-10-empty-weight-type-it.png" width="360" alt="Empty weight screen, Type it">
 
-<img src="../../docs/images/screens/vb-12-load.png" width="360" alt="Load screen: take the spool off the scale, load it, tap Loaded">
+<img src="../../docs/images/screens/vb-12-load.png" width="360" alt="Insert into AMS screen: take the spool off the scale, insert it, tap Loaded into AMS">
 
 ## Troubleshooting
 
