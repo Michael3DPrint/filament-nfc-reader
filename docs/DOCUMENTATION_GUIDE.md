@@ -42,6 +42,7 @@ Other files link to the home instead of repeating the fact.
 | A key or default in the firmware that a user may edit | The "What to change and where" tables in `docs/SETUP.md` (or the VerticalBuddy guide for its own keys) and the `CHANGE ME` comment in the YAML |
 | An outside call (path, header, body, timing) | `docs/API.md`, and the architecture diagram in `README.md` if the flow changes |
 | A screen or a message the unit shows (and its mock picture in `docs/images/screens/`, one file per screen) | The screen-flow diagram, the result-message table and the behavior bullets in `docs/USING.md`, or the "On the screen" section of the build's guide if only one build shows it |
+| The look: a color, a font size, the header, a bottom-row button or the slot card | The substitutions at the top of `esphome/common/station.yaml` (`c_` colors, `f_` font roles) or the shared pieces in `esphome/common/parts/`, the three colors repeated in `esphome/station.h`, and the screen mocks (`python3 scripts/mock_screens.py`). `scripts/check_patterns.py` fails when a screen goes around them. |
 | Wiring, a pin or a socket | The SVG, the build's pin table, the BOM if parts change, and the troubleshooting rows |
 | A part or a quantity | `docs/BOM.md`, and `hardware/case/README.md` if it is a printed part or a fastener |
 | A printed file or a print setting | The tables in `hardware/case/README.md`, and the BOM if fastener sizes change |
