@@ -1,0 +1,25 @@
+# The one button every screen uses. Include with vars:
+#   btn_id, lbl_id  ids of the button and its label (scripts that retitle a button use them)
+#   x, w            left edge and width; the two-button row is x 8 / w 224 and x 248 / w 224, a lone button x 128 / w 224
+#   text, color     starting label and a color substitution such as ${c_btn}
+#   script          script to run when tapped
+# Every bottom-row button is 56 high at y 256, with the f_main font (the same row Main, Spool and Scale use).
+button:
+  id: ${btn_id}
+  x: ${x}
+  y: 256
+  width: ${w}
+  height: 56
+  radius: 14
+  bg_color: ${color}
+  border_width: 0
+  shadow_width: 0
+  on_short_click:
+    - script.execute: ${script}
+  widgets:
+    - label:
+        id: ${lbl_id}
+        text: "${text}"
+        text_font: ${f_main}
+        text_color: ${c_white}
+        align: CENTER

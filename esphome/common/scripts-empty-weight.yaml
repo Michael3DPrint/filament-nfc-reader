@@ -31,8 +31,8 @@ script:
           bool tab_new = id(ew_tab) == 0;
           set_hidden(id(ew_new), !tab_new);
           set_hidden(id(ew_type), tab_new);
-          lv_obj_set_style_bg_color(id(ew_tab_new), lv_color_hex(tab_new ? 0x2F81F7 : 0x30363D), 0);
-          lv_obj_set_style_bg_color(id(ew_tab_type), lv_color_hex(tab_new ? 0x30363D : 0x2F81F7), 0);
+          lv_obj_set_style_bg_color(id(ew_tab_new), lv_color_hex(tab_new ? ${c_blue} : ${c_btn}), 0);
+          lv_obj_set_style_bg_color(id(ew_tab_type), lv_color_hex(tab_new ? ${c_btn} : ${c_blue}), 0);
           bool cal = calibrated(id(cal_raw_empty), id(cal_raw_known));
           float g = id(sc_gross);
           bool st = id(scale_stable);
@@ -57,7 +57,7 @@ script:
             lv_label_set_text(id(ew_save_new_lbl), "Save");
             set_hidden(id(ew_vendor), true);
           }
-          set_enabled(id(ew_save_new), c == NewSpoolCheck::OK, 0x238636);
+          set_enabled(id(ew_save_new), c == NewSpoolCheck::OK, ${c_green});
           // Type it: whole grams, 1 to 1,000.
           int n = id(typed).empty() ? 0 : atoi(id(typed).c_str());
           std::string tv = id(typed).empty() ? "-- g" : id(typed) + " g";
@@ -65,4 +65,4 @@ script:
           bool ok = n > 0 && n <= 1000;
           std::string ts = ok ? "Save: empty " + std::to_string(n) + " g" : std::string(n > 1000 ? "Over 1,000 g" : "Save");
           lv_label_set_text(id(ew_save_type_lbl), ts.c_str());
-          set_enabled(id(ew_save_type), ok, 0x238636);
+          set_enabled(id(ew_save_type), ok, ${c_green});

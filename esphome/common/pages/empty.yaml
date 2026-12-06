@@ -1,25 +1,9 @@
 # Empty spool weight editor: New spool works it out, or Type it (US-12, US-13).
 id: empty_page
+on_load:
+  - lambda: station::st().screen = station::Screen::EMPTY;
 widgets:
-  - button:
-      x: 0
-      y: 0
-      width: 480
-      height: 40
-      radius: 0
-      bg_color: 0x161B22
-      border_width: 0
-      shadow_width: 0
-      on_short_click:
-        - script.execute: open_spool
-      widgets:
-        - label:
-            id: ew_hdr
-            text: ""
-            text_font: montserrat_16
-            text_color: 0xE6EDF3
-            x: 6
-            y: 2
+  - !include {file: ../parts/header.yaml, vars: {back: open_spool, title_id: ew_hdr, title: ""}}
   - button:
       id: ew_tab_new
       x: 8
@@ -27,7 +11,7 @@ widgets:
       width: 150
       height: 36
       radius: 10
-      bg_color: 0x2F81F7
+      bg_color: ${c_blue}
       border_width: 0
       shadow_width: 0
       on_short_click:
@@ -36,8 +20,8 @@ widgets:
       widgets:
         - label:
             text: "New spool"
-            text_font: montserrat_16
-            text_color: 0xFFFFFF
+            text_font: ${f_support}
+            text_color: ${c_white}
             align: CENTER
   - button:
       id: ew_tab_type
@@ -46,7 +30,7 @@ widgets:
       width: 150
       height: 36
       radius: 10
-      bg_color: 0x30363D
+      bg_color: ${c_btn}
       border_width: 0
       shadow_width: 0
       on_short_click:
@@ -55,8 +39,8 @@ widgets:
       widgets:
         - label:
             text: "Type it"
-            text_font: montserrat_16
-            text_color: 0xFFFFFF
+            text_font: ${f_support}
+            text_color: ${c_white}
             align: CENTER
   - obj:
       id: ew_new
@@ -73,14 +57,14 @@ widgets:
         - label:
             id: ew_gross
             text: ""
-            text_font: montserrat_16
-            text_color: 0xE6EDF3
+            text_font: ${f_support}
+            text_color: ${c_text}
             x: 16
             y: 2
         - label:
             text: "Filament on the label"
-            text_font: montserrat_14
-            text_color: 0x8B949E
+            text_font: ${f_caption}
+            text_color: ${c_muted}
             x: 16
             y: 28
         - obj:
@@ -97,16 +81,16 @@ widgets:
         - label:
             id: ew_result
             text: ""
-            text_font: montserrat_16
-            text_color: 0xE6EDF3
+            text_font: ${f_support}
+            text_color: ${c_text}
             x: 16
             y: 98
             width: 448
         - checkbox:
             id: ew_vendor
             text: "Also save as the brand default"
-            text_font: montserrat_14
-            text_color: 0xE6EDF3
+            text_font: ${f_caption}
+            text_color: ${c_text}
             x: 16
             y: 128
         - button:
@@ -116,7 +100,7 @@ widgets:
             width: 464
             height: 48
             radius: 14
-            bg_color: 0x30363D
+            bg_color: ${c_btn}
             border_width: 0
             shadow_width: 0
             on_short_click:
@@ -135,8 +119,8 @@ widgets:
               - label:
                   id: ew_save_new_lbl
                   text: "Save"
-                  text_font: montserrat_16
-                  text_color: 0xFFFFFF
+                  text_font: ${f_support}
+                  text_color: ${c_white}
                   align: CENTER
   - obj:
       id: ew_type
@@ -154,15 +138,15 @@ widgets:
         - label:
             id: ew_typed
             text: "-- g"
-            text_font: montserrat_24
-            text_color: 0xE6EDF3
+            text_font: ${f_value}
+            text_color: ${c_text}
             x: 16
             y: 2
         - label:
             id: ew_hint_title
             text: ""
-            text_font: montserrat_14
-            text_color: 0x8B949E
+            text_font: ${f_caption}
+            text_color: ${c_muted}
             x: 16
             y: 36
         - obj:
@@ -183,7 +167,7 @@ widgets:
             width: 228
             height: 44
             radius: 14
-            bg_color: 0x30363D
+            bg_color: ${c_btn}
             border_width: 0
             shadow_width: 0
             on_short_click:
@@ -199,8 +183,8 @@ widgets:
               - label:
                   id: ew_save_type_lbl
                   text: "Save"
-                  text_font: montserrat_16
-                  text_color: 0xFFFFFF
+                  text_font: ${f_support}
+                  text_color: ${c_white}
                   align: CENTER
         - obj:
             id: ew_pad

@@ -14,15 +14,39 @@ namespace station {
 
 // State whose types come from station_core.h. ESPHome places `includes:`
 // after the generated globals, so these cannot be `globals:` entries.
+// These three repeat c_white, c_blue and c_btn in common/station.yaml (a header cannot read substitutions).
+// scripts/check.sh fails if they differ.
+constexpr uint32_t kWhite = 0xFFFFFF;
+constexpr uint32_t kBlue = 0x2F81F7;
+constexpr uint32_t kBtn = 0x30363D;
+
+// The five parts of a slot card (common/parts/slot_card.yaml).
+struct CardObjs { lv_obj_t *swatch, *pct, *lbl, *det, *fill; };
+
 struct State {
   Spool cur;                        // the spool on screen
   std::vector<Spool> link_spools;   // Link screen rows
   WriteJob wjob;                    // write, check, retry once (decision 10)
   std::vector<CatalogHint> hints;   // brand weights for the empty-weight editor
+  int slot_spool[4] = {0, 0, 0, 0};            // Spoolman spool id assigned to each AMS slot (0 none)
+  std::string slot_title[4];                   // its vendor and filament name, "" until fetched
+  uint32_t slot_rgb[4] = {0x30363D, 0x30363D, 0x30363D, 0x30363D};  // swatch and bar color the poll last set
+  int slot_fill_w[4] = {0, 0, 0, 0};                                // bar width it last set
+  Screen screen = Screen::NONE;     // set by each page's on_load
 };
 inline State &st() {
   static State s;
   return s;
+}
+
+// Copies what the poll put on Main's slot card i (0 to 3) onto Pick slot's card.
+inline void copy_card(int i, const CardObjs &s, const CardObjs &d) {
+  lv_label_set_text(d.lbl, lv_label_get_text(s.lbl));
+  lv_label_set_text(d.pct, lv_label_get_text(s.pct));
+  lv_label_set_text(d.det, lv_label_get_text(s.det));
+  lv_obj_set_style_bg_color(d.swatch, lv_color_hex(st().slot_rgb[i]), 0);
+  lv_obj_set_style_bg_color(d.fill, lv_color_hex(st().slot_rgb[i]), 0);
+  lv_obj_set_width(d.fill, st().slot_fill_w[i]);
 }
 
 // The PN532 component keeps the last UID it saw in a protected field and skips that tag until it is
@@ -81,7 +105,7 @@ inline lv_obj_t *add_button(lv_obj_t *parent, const std::string &text, int x, in
   lv_label_set_long_mode(l, LV_LABEL_LONG_MODE_DOTS);
   lv_obj_set_width(l, w - 16);
   lv_obj_set_style_text_font(l, font, 0);
-  lv_obj_set_style_text_color(l, lv_color_hex(0xFFFFFF), 0);
+  lv_obj_set_style_text_color(l, lv_color_hex(kWhite), 0);
   lv_obj_center(l);
   lv_obj_add_event_cb(b, on_click_, LV_EVENT_SHORT_CLICKED, (void *) (intptr_t) (group * 1000 + index));
   return b;
@@ -91,14 +115,14 @@ inline lv_obj_t *add_button(lv_obj_t *parent, const std::string &text, int x, in
 inline void select_child(lv_obj_t *parent, int chosen) {
   uint32_t n = lv_obj_get_child_count(parent);
   for (uint32_t i = 0; i < n; i++)
-    lv_obj_set_style_bg_color(lv_obj_get_child(parent, i), lv_color_hex((int) i == chosen ? 0x2F81F7 : 0x30363D), 0);
+    lv_obj_set_style_bg_color(lv_obj_get_child(parent, i), lv_color_hex((int) i == chosen ? kBlue : kBtn), 0);
 }
 
 inline void set_enabled(lv_obj_t *btn, bool on, uint32_t color) {
   if (on) lv_obj_remove_state(btn, LV_STATE_DISABLED);
   else lv_obj_add_state(btn, LV_STATE_DISABLED);
-  lv_obj_set_style_bg_color(btn, lv_color_hex(on ? color : 0x30363D), 0);
-  lv_obj_set_style_bg_color(btn, lv_color_hex(0x30363D), LV_STATE_DISABLED);
+  lv_obj_set_style_bg_color(btn, lv_color_hex(on ? color : kBtn), 0);
+  lv_obj_set_style_bg_color(btn, lv_color_hex(kBtn), LV_STATE_DISABLED);
 }
 
 inline void set_hidden(lv_obj_t *o, bool hidden) {

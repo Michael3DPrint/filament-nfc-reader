@@ -1,77 +1,62 @@
 # Waiting for a tag after a slot was tapped.
 id: scan_page
+on_load:
+  - lambda: station::st().screen = station::Screen::SCAN;
 widgets:
   - obj:
       align: CENTER
-      y: -35
+      y: -60
       width: 180
       height: 180
       radius: 90
       bg_opa: TRANSP
       border_width: 3
-      border_color: 0x1B3F73
+      border_color: ${c_ring2}
       clickable: false
       scrollable: false
   - obj:
       align: CENTER
-      y: -35
+      y: -60
       width: 124
       height: 124
       radius: 62
       bg_opa: TRANSP
       border_width: 3
-      border_color: 0x2563B0
+      border_color: ${c_ring1}
       clickable: false
       scrollable: false
   - obj:
       align: CENTER
-      y: -35
+      y: -60
       width: 68
       height: 68
       radius: 34
       bg_opa: TRANSP
       border_width: 3
-      border_color: 0x2F81F7
+      border_color: ${c_blue}
       clickable: false
       scrollable: false
   - obj:
       align: CENTER
-      y: -35
+      y: -60
       width: 20
       height: 20
       radius: 10
-      bg_color: 0x2F81F7
+      bg_color: ${c_blue}
       border_width: 0
       clickable: false
       scrollable: false
   - label:
       id: scan_text
       text: "Assigning to Slot"
-      text_font: montserrat_20
-      text_color: 0xE6EDF3
+      text_font: ${f_main}
+      text_color: ${c_text}
       align: CENTER
-      y: 78
+      y: 46
   - label:
       text: "Hold a spool tag on the reader"
-      text_font: montserrat_14
-      text_color: 0x8B949E
+      text_font: ${f_caption}
+      text_color: ${c_muted}
       align: CENTER
-      y: 104
-  - button:
-      x: 170
-      y: 268
-      width: 140
-      height: 44
-      radius: 14
-      bg_color: 0x30363D
-      border_width: 0
-      shadow_width: 0
-      on_short_click:
-        - lambda: 'id(selected_slot) = 0;'
-        - lvgl.page.show: main_page
-      widgets:
-        - label:
-            text: "Cancel"
-            text_font: montserrat_20
-            text_color: 0xFFFFFF
-            align: CENTER
+      y: 72
+  - !include {file: ../parts/button.yaml, vars: {btn_id: scan_cancel, lbl_id: scan_cancel_l, x: 128, w: 224, text: "Cancel", color: "${c_btn}", script: go_main}}

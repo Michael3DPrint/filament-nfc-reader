@@ -1,31 +1,9 @@
 # Spool: after an idle scan of a known tag (US-5 to US-7, US-9, US-14).
 id: spool_page
+on_load:
+  - lambda: station::st().screen = station::Screen::SPOOL;
 widgets:
-  - button:
-      x: 0
-      y: 0
-      width: 480
-      height: 40
-      radius: 0
-      bg_color: 0x161B22
-      border_width: 0
-      shadow_width: 0
-      on_short_click:
-        - script.execute: go_main
-      widgets:
-        - label:
-            text: "<"
-            text_font: montserrat_16
-            text_color: 0xE6EDF3
-            x: 6
-            y: 2
-        - label:
-            id: sp_hdr
-            text: ""
-            text_font: montserrat_16
-            text_color: 0xE6EDF3
-            x: 30
-            y: 2
+  - !include {file: ../parts/header.yaml, vars: {back: go_main, title_id: sp_hdr, title: ""}}
   - obj:
       id: sp_swatch
       x: 16
@@ -33,16 +11,16 @@ widgets:
       width: 96
       height: 96
       radius: 48
-      bg_color: 0x30363D
+      bg_color: ${c_btn}
       border_width: 3
-      border_color: 0x8B949E
+      border_color: ${c_muted}
       clickable: false
       scrollable: false
   - label:
       id: sp_mat
       text: ""
-      text_font: montserrat_14
-      text_color: 0x8B949E
+      text_font: ${f_caption}
+      text_color: ${c_muted}
       x: 16
       y: 158
       width: 96
@@ -50,8 +28,8 @@ widgets:
   - label:
       id: sp_name
       text: ""
-      text_font: montserrat_20
-      text_color: 0xE6EDF3
+      text_font: ${f_main}
+      text_color: ${c_text}
       x: 130
       y: 50
       width: 340
@@ -59,8 +37,8 @@ widgets:
   - label:
       id: sp_gross
       text: ""
-      text_font: montserrat_16
-      text_color: 0xE6EDF3
+      text_font: ${f_support}
+      text_color: ${c_text}
       x: 130
       y: 82
   # Tapping the empty spool line opens the editor (US-12).
@@ -80,29 +58,29 @@ widgets:
         - label:
             id: sp_empty_lbl
             text: ""
-            text_font: montserrat_16
-            text_color: 0xE6EDF3
+            text_font: ${f_support}
+            text_color: ${c_text}
             x: 6
             y: 5
   - label:
       id: sp_net
       text: ""
-      text_font: montserrat_24
-      text_color: 0xE6EDF3
+      text_font: ${f_value}
+      text_color: ${c_text}
       x: 130
       y: 138
   - label:
       id: sp_now
       text: ""
-      text_font: montserrat_14
-      text_color: 0x8B949E
+      text_font: ${f_caption}
+      text_color: ${c_muted}
       x: 130
       y: 172
   - label:
       id: sp_block
       text: ""
-      text_font: montserrat_14
-      text_color: 0xF0B429
+      text_font: ${f_caption}
+      text_color: ${c_warn}
       x: 130
       y: 196
       width: 170
@@ -113,7 +91,7 @@ widgets:
       width: 172
       height: 44
       radius: 12
-      bg_color: 0x9E6A03
+      bg_color: ${c_amber}
       border_width: 0
       shadow_width: 0
       on_short_click:
@@ -121,8 +99,8 @@ widgets:
       widgets:
         - label:
             text: "Set empty weight"
-            text_font: montserrat_16
-            text_color: 0xFFFFFF
+            text_font: ${f_support}
+            text_color: ${c_white}
             align: CENTER
   - button:
       id: sp_zero
@@ -131,7 +109,7 @@ widgets:
       width: 104
       height: 52
       radius: 14
-      bg_color: 0x30363D
+      bg_color: ${c_btn}
       border_width: 0
       shadow_width: 0
       on_short_click:
@@ -140,8 +118,8 @@ widgets:
       widgets:
         - label:
             text: "Zero"
-            text_font: montserrat_20
-            text_color: 0xFFFFFF
+            text_font: ${f_main}
+            text_color: ${c_white}
             align: CENTER
   - button:
       id: sp_save
@@ -150,7 +128,7 @@ widgets:
       width: 124
       height: 52
       radius: 14
-      bg_color: 0x30363D
+      bg_color: ${c_btn}
       border_width: 0
       shadow_width: 0
       on_short_click:
@@ -159,8 +137,8 @@ widgets:
       widgets:
         - label:
             text: "Save weight"
-            text_font: montserrat_16
-            text_color: 0xFFFFFF
+            text_font: ${f_support}
+            text_color: ${c_white}
             align: CENTER
   - button:
       id: sp_write
@@ -169,7 +147,7 @@ widgets:
       width: 104
       height: 52
       radius: 14
-      bg_color: 0x30363D
+      bg_color: ${c_btn}
       border_width: 0
       shadow_width: 0
       on_short_click:
@@ -178,8 +156,8 @@ widgets:
       widgets:
         - label:
             text: "Write tag"
-            text_font: montserrat_16
-            text_color: 0xFFFFFF
+            text_font: ${f_support}
+            text_color: ${c_white}
             align: CENTER
   - button:
       id: sp_assign
@@ -188,7 +166,7 @@ widgets:
       width: 108
       height: 52
       radius: 14
-      bg_color: 0x2F81F7
+      bg_color: ${c_blue}
       border_width: 0
       shadow_width: 0
       on_short_click:
@@ -198,18 +176,20 @@ widgets:
               id(cached_weight) = id(sc_gross);
               id(cached_weight_spool) = station::st().cur.id;
             }
-            lv_obj_t *src[4] = {id(slot1_lbl), id(slot2_lbl), id(slot3_lbl), id(slot4_lbl)};
-            lv_obj_t *dst[4] = {id(pk1), id(pk2), id(pk3), id(pk4)};
-            for (int i = 0; i < 4; i++) {
-              std::string t = "Slot " + std::to_string(i + 1) + "\n" + lv_label_get_text(src[i]);
-              lv_label_set_text(dst[i], t.c_str());
-            }
+            station::copy_card(0, {id(slot1_swatch), id(slot1_pct), id(slot1_lbl), id(slot1_det), id(slot1_fill)},
+                                  {id(pk1_swatch), id(pk1_pct), id(pk1_lbl), id(pk1_det), id(pk1_fill)});
+            station::copy_card(1, {id(slot2_swatch), id(slot2_pct), id(slot2_lbl), id(slot2_det), id(slot2_fill)},
+                                  {id(pk2_swatch), id(pk2_pct), id(pk2_lbl), id(pk2_det), id(pk2_fill)});
+            station::copy_card(2, {id(slot3_swatch), id(slot3_pct), id(slot3_lbl), id(slot3_det), id(slot3_fill)},
+                                  {id(pk3_swatch), id(pk3_pct), id(pk3_lbl), id(pk3_det), id(pk3_fill)});
+            station::copy_card(3, {id(slot4_swatch), id(slot4_pct), id(slot4_lbl), id(slot4_det), id(slot4_fill)},
+                                  {id(pk4_swatch), id(pk4_pct), id(pk4_lbl), id(pk4_det), id(pk4_fill)});
             std::string h = "Assign spool #" + std::to_string(station::st().cur.id) + " to which slot?";
             lv_label_set_text(id(pk_hdr), h.c_str());
         - lvgl.page.show: pick_page
       widgets:
         - label:
             text: "Assign"
-            text_font: montserrat_20
-            text_color: 0xFFFFFF
+            text_font: ${f_main}
+            text_color: ${c_white}
             align: CENTER

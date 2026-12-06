@@ -1,0 +1,27 @@
+# The header bar every sub-screen shares: a "<" and a title, one tap returns to the screen it came from.
+# Include with vars: back (script to run), title_id (id of the title label), title (starting text).
+button:
+  x: 0
+  y: 0
+  width: 480
+  height: 40
+  radius: 0
+  bg_color: ${c_panel}
+  border_width: 0
+  shadow_width: 0
+  on_short_click:
+    - script.execute: ${back}
+  widgets:
+    - label:
+        text: "<"
+        text_font: ${f_support}
+        text_color: ${c_text}
+        x: 6
+        y: 2
+    - label:
+        id: ${title_id}
+        text: "${title}"
+        text_font: ${f_support}
+        text_color: ${c_text}
+        x: 30
+        y: 2

@@ -10,19 +10,20 @@ script:
             - http_request.get:
                 url: ${bambuddy_url}/api/v1/printers/${printer_id}/status
                 request_headers:
-                  X-API-Key: !secret bambuddy_api_key
+                  X-API-Key: ${bambuddy_key}
                 capture_response: true
                 max_response_buffer_size: 65536
                 on_response:
                   then:
                     - lambda: |-
-                        if (response->status_code != 200) {
+                        if (!station::http_ok(response->status_code)) {
                           ESP_LOGW("ams", "status HTTP %d", response->status_code);
                           return;
                         }
                         lv_obj_t *sw[4] = {id(slot1_swatch), id(slot2_swatch), id(slot3_swatch), id(slot4_swatch)};
                         lv_obj_t *lb[4] = {id(slot1_lbl), id(slot2_lbl), id(slot3_lbl), id(slot4_lbl)};
                         lv_obj_t *pc[4] = {id(slot1_pct), id(slot2_pct), id(slot3_pct), id(slot4_pct)};
+                        lv_obj_t *dt[4] = {id(slot1_det), id(slot2_det), id(slot3_det), id(slot4_det)};
                         lv_obj_t *fl[4] = {id(slot1_fill), id(slot2_fill), id(slot3_fill), id(slot4_fill)};
                         json::parse_json(body, [&](JsonObject root) -> bool {
                           JsonArray ams = root["ams"];
@@ -35,7 +36,7 @@ script:
                           char info[48];
                           snprintf(info, sizeof(info), "AMS  %.0f C  %d%%", temp, hum);
                           lv_label_set_text(id(hdr_info), info);
-                          lv_obj_set_style_text_color(id(hdr_info), lv_color_hex(0xE6EDF3), 0);
+                          lv_obj_set_style_text_color(id(hdr_info), lv_color_hex(${c_text}), 0);
                           id(ams_ok_ms) = millis();
                           JsonArray trays = ams[0]["tray"];
                           for (JsonObject t : trays) {
@@ -48,20 +49,27 @@ script:
                             int remain = t["remain"] | -1;
                             std::string text = "Empty";
                             std::string pct = "";
+                            std::string detail = "";
                             if (exists) {
-                              text = sub.empty() ? type : sub;
+                              // Main line: the Spoolman name when the slot is assigned to a spool, else what the AMS reports.
+                              text = station::st().slot_title[i];
+                              if (text.empty()) text = sub.empty() ? type : sub;
                               if (text.empty()) text = "Unknown";
+                              detail = station::ams_data_text(type, sub);
                               if (remain >= 0) pct = std::to_string(remain) + "%";
                             }
-                            uint32_t rgb = 0x30363D;
+                            uint32_t rgb = ${c_btn};
                             if (exists && color.size() >= 6) rgb = strtol(color.substr(0, 6).c_str(), nullptr, 16);
                             int w = 0;
                             if (exists && remain > 0) {
                               w = 202 * remain / 100;
                               if (w < 4) w = 4;
                             }
+                            station::st().slot_rgb[i] = rgb;
+                            station::st().slot_fill_w[i] = w;
                             lv_label_set_text(lb[i], text.c_str());
                             lv_label_set_text(pc[i], pct.c_str());
+                            lv_label_set_text(dt[i], detail.c_str());
                             lv_obj_set_style_bg_color(sw[i], lv_color_hex(rgb), 0);
                             lv_obj_set_style_bg_color(fl[i], lv_color_hex(rgb), 0);
                             lv_obj_set_width(fl[i], w);
@@ -71,6 +79,82 @@ script:
                 on_error:
                   then:
                     - logger.log: "AMS status request failed"
+  # ----- Which Spoolman spool is in each AMS slot (Bambuddy), then its full name (Spoolman) -----
+  - id: poll_slots
+    then:
+      - http_request.get:
+          url: ${bambuddy_url}/api/v1/spoolman/inventory/slot-assignments/all?printer_id=${printer_id}
+          request_headers:
+            X-API-Key: ${bambuddy_key}
+          capture_response: true
+          max_response_buffer_size: 16384
+          on_response:
+            then:
+              - lambda: |-
+                  using namespace station;
+                  if (!http_ok(response->status_code)) {
+                    ESP_LOGW("slots", "HTTP %d: %s", response->status_code, body.c_str());
+                    return;
+                  }
+                  std::string wrapped = wrap_array(body);
+                  json::parse_json(wrapped, [&](JsonObject root) -> bool {
+                    int ids[4];
+                    slot_spool_ids(root["a"].as<JsonArray>(), ${printer_id}, ids);
+                    for (int i = 0; i < 4; i++) {
+                      if (ids[i] != station::st().slot_spool[i]) station::st().slot_title[i].clear();
+                      station::st().slot_spool[i] = ids[i];
+                      if (ids[i] == 0) station::st().slot_title[i].clear();
+                    }
+                    return true;
+                  });
+              - script.execute: fetch_name
+          on_error:
+            then:
+              - logger.log: "Slot assignments request failed"
+  # One Spoolman spool per run, for the first slot that has a spool id and no title yet. A failure
+  # leaves "Spool #N" as the title, so the chain always ends.
+  - id: fetch_name
+    mode: queued
+    max_runs: 6
+    then:
+      - lambda: |-
+          id(fetch_id) = 0;
+          for (int i = 0; i < 4; i++) {
+            if (station::st().slot_spool[i] > 0 && station::st().slot_title[i].empty()) {
+              id(fetch_id) = station::st().slot_spool[i];
+              break;
+            }
+          }
+      - if:
+          condition:
+            lambda: 'return id(fetch_id) > 0;'
+          then:
+            - http_request.get:
+                url: !lambda 'return "${spoolman_url}/api/v1/spool/" + std::to_string(id(fetch_id));'
+                capture_response: true
+                max_response_buffer_size: 8192
+                on_response:
+                  then:
+                    - lambda: |-
+                        using namespace station;
+                        std::string title = "Spool #" + std::to_string(id(fetch_id));
+                        if (http_ok(response->status_code)) {
+                          json::parse_json(body, [&](JsonObject root) -> bool {
+                            std::string t = full_name(spool_from_json(root));
+                            if (!t.empty()) title = t;
+                            return true;
+                          });
+                        }
+                        for (int i = 0; i < 4; i++)
+                          if (station::st().slot_spool[i] == id(fetch_id)) station::st().slot_title[i] = title;
+                    - script.execute: fetch_name
+                on_error:
+                  then:
+                    - lambda: |-
+                        for (int i = 0; i < 4; i++)
+                          if (station::st().slot_spool[i] == id(fetch_id))
+                            station::st().slot_title[i] = "Spool #" + std::to_string(id(fetch_id));
+                    - script.execute: fetch_name
   # ----- Spoolman lookup of a scanned tag -----
   - id: lookup
     then:
@@ -83,13 +167,13 @@ script:
               - lambda: |-
                   using namespace station;
                   int code = response->status_code;
-                  if (code != 200) {
+                  if (!http_ok(code)) {
                     id(selected_slot) = 0;
-                    id(show_result).execute(("Lookup failed: HTTP " + std::to_string(code)).c_str());
+                    id(show_result).execute(fail_text("Lookup failed", code).c_str());
                     return;
                   }
                   // The reply is a JSON array, so wrap it in an object for the parser.
-                  std::string wrapped = "{\"a\":" + body + "}";
+                  std::string wrapped = wrap_array(body);
                   Spool found;
                   std::vector<Spool> free_spools;
                   bool ok = json::parse_json(wrapped, [&](JsonObject root) -> bool {
@@ -111,15 +195,17 @@ script:
                       return;
                     }
                     id(found_spool_id) = found.id;
+                    station::st().cur = found;   // the Insert into AMS screen reads the spool from here
                     std::string msg = "Assign spool #" + std::to_string(found.id);
                     if (!found.material.empty()) msg += " (" + found.material + ")";
                     msg += "\nto slot " + std::to_string(id(selected_slot)) + "?";
-                    // Weigh the spool (smoothed value, read after the lookup so the NFC read delay is not in it).
-                    if (!std::isnan(id(sc_gross))) {
+                    // What Spoolman says is left (design 07, US-27), then the scale reading only when a spool is on it.
+                    msg += "\nSpoolman: " + grams(found.remaining) + " left";
+                    if (!std::isnan(id(sc_gross)) && id(sc_gross) > 20) {
                       float w = id(sc_gross);
                       id(cached_weight) = w;
                       id(cached_weight_spool) = found.id;
-                      msg += "\nWeight: " + std::to_string((int) roundf(w)) + " g";
+                      msg += "   On scale: " + std::to_string((int) roundf(w)) + " g";
                     }
                     lv_obj_set_style_bg_color(id(confirm_swatch), lv_color_hex(rgb_of(found.color_hex)), 0);
                     id(show_confirm).execute(msg);
@@ -136,10 +222,10 @@ script:
                   for (size_t i = 0; i < free_spools.size(); i++) {
                     const Spool &s = free_spools[i];
                     std::string row = "#" + std::to_string(s.id) + "  " + s.vendor + "  " + s.name;
-                    lv_obj_t *b = add_button(id(link_list), row, 0, (int) i * 54, 448, 48, 0x161B22,
+                    lv_obj_t *b = add_button(id(link_list), row, 0, (int) i * 54, 448, 48, ${c_panel},
                                              &lv_font_montserrat_16, G_LINK, (int) i);
                     lv_obj_set_style_border_width(b, 1, 0);
-                    lv_obj_set_style_border_color(b, lv_color_hex(0x30363D), 0);
+                    lv_obj_set_style_border_color(b, lv_color_hex(${c_btn}), 0);
                   }
                   std::string head = "Unknown tag  " + id(scan_uid);
                   lv_label_set_text(id(link_hdr), head.c_str());
@@ -165,7 +251,7 @@ script:
       - http_request.post:
           url: ${bambuddy_url}${assign_path}
           request_headers:
-            X-API-Key: !secret bambuddy_api_key
+            X-API-Key: ${bambuddy_key}
             Content-Type: application/json
           json: !lambda |-
             root["${assign_id_field}"] = id(found_spool_id);
@@ -178,12 +264,13 @@ script:
           on_response:
             then:
               - lambda: |-
+                  using namespace station;
                   int code = response->status_code;
                   std::string msg;
-                  if (code >= 200 && code < 300) {
+                  if (http_ok(code)) {
                     msg = "Assigned to slot " + std::to_string(id(selected_slot));
                   } else {
-                    msg = "Assign failed: HTTP " + std::to_string(code);
+                    msg = fail_text("Assign failed", code);
                     ESP_LOGW("assign", "HTTP %d: %s", code, body.c_str());
                   }
                   id(selected_slot) = 0;
@@ -203,7 +290,7 @@ script:
             int sid = id(tagdata_mode) == 1 ? station::st().link_spools[id(link_index)].id : station::st().cur.id;
             return "${bambuddy_url}/api/v1/spoolman/inventory/spools/" + std::to_string(sid);
           request_headers:
-            X-API-Key: !secret bambuddy_api_key
+            X-API-Key: ${bambuddy_key}
           capture_response: true
           max_response_buffer_size: 32768
           on_response:
@@ -211,8 +298,8 @@ script:
               - lambda: |-
                   using namespace station;
                   int code = response->status_code;
-                  if (code != 200) {
-                    id(show_result).execute(("Tag data not loaded: HTTP " + std::to_string(code)).c_str());
+                  if (!http_ok(code)) {
+                    id(show_result).execute(fail_text("Tag data not loaded", code).c_str());
                     return;
                   }
                   Ot3d d;
@@ -234,13 +321,13 @@ script:
                     }
                     std::string b = "Write OpenTag3D to tag " + id(scan_uid) + "\nand link it to #" + std::to_string(s.id) +
                                     " " + s.name + "?\n\n" + id(pending_summary);
-                    id(ask).execute(1, "Write and link this tag?", b, "Write", 0x238636, "Cancel", 0x30363D);
+                    id(ask).execute(station::ASK_LINK, "Write and link this tag?", b, "Write", ${c_green}, "Cancel", ${c_btn});
                   } else {
                     Ot3d now;
                     std::string was = ot3d_decode(id(scan_record), now) ? ot3d_summary(now) : "No OpenTag3D data";
                     std::string b = "On the tag now\n" + was + "\n\nWill be written\n" + id(pending_summary);
-                    id(ask).execute(2, "Rewrite the tag on spool #" + std::to_string(station::st().cur.id) + "?", b,
-                                    "Cancel", 0x30363D, "Continue", 0x2F81F7);
+                    id(ask).execute(station::ASK_REWRITE_FIRST, "Rewrite the tag on spool #" + std::to_string(station::st().cur.id) + "?", b,
+                                    "Cancel", ${c_btn}, "Continue", ${c_blue});
                   }
           on_error:
             then:
@@ -253,7 +340,7 @@ script:
           method: PATCH
           url: !lambda 'return "${bambuddy_url}/api/v1/spoolman/inventory/spools/" + std::to_string(station::st().wjob.spool_id()) + "/tag";'
           request_headers:
-            X-API-Key: !secret bambuddy_api_key
+            X-API-Key: ${bambuddy_key}
             Content-Type: application/json
           body: !lambda 'return station::body_tag(station::st().wjob.uid());'
           capture_response: true
@@ -263,7 +350,7 @@ script:
               - lambda: |-
                   int code = response->status_code;
                   const station::Spool &s = station::st().link_spools[id(link_index)];
-                  if (code >= 200 && code < 300) {
+                  if (station::http_ok(code)) {
                     id(show_result).execute("Tag written and linked to\n#" + std::to_string(s.id) + " " + s.name);
                     return;
                   }

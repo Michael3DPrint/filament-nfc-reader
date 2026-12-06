@@ -1,0 +1,89 @@
+# One AMS slot card, used on Main (pfx slot, tap slot_scan) and on Pick slot (pfx pk, tap slot_load).
+# Vars: n (1 to 4), x, y, pfx, tap (a script that takes `slot`). Cards are 226 x 98.
+# Ids: <pfx><n>_swatch, _pct, _lbl, _det and _fill. Main's are filled by poll_status (common/scripts-requests.yaml)
+# and copied to Pick slot's when the page opens (station::copy_card).
+button:
+  id: ${pfx}card${n}
+  x: ${x}
+  y: ${y}
+  width: 226
+  height: 98
+  radius: 14
+  bg_color: ${c_panel}
+  border_width: 1
+  border_color: ${c_btn}
+  shadow_width: 0
+  pad_all: 0
+  on_short_click:
+    - script.execute:
+        id: ${tap}
+        slot: ${n}
+  widgets:
+    - obj:
+        id: ${pfx}${n}_swatch
+        x: 10
+        y: 7
+        width: 14
+        height: 14
+        radius: 7
+        bg_color: ${c_btn}
+        border_width: 1
+        border_color: ${c_muted}
+        clickable: false
+        scrollable: false
+    - label:
+        text: "SLOT ${n}"
+        text_font: ${f_caption}
+        text_color: ${c_muted}
+        x: 30
+        y: 6
+    - label:
+        id: ${pfx}${n}_pct
+        text: ""
+        text_font: ${f_support}
+        text_color: ${c_text}
+        text_align: RIGHT
+        width: 70
+        x: 146
+        y: 4
+    - label:
+        id: ${pfx}${n}_lbl
+        text: "-"
+        text_font: ${f_main}
+        text_color: ${c_text}
+        long_mode: DOT
+        width: 206
+        height: 46
+        x: 10
+        y: 24
+    - label:
+        id: ${pfx}${n}_det
+        text: ""
+        text_font: ${f_caption}
+        text_color: ${c_muted}
+        long_mode: DOT
+        width: 206
+        x: 10
+        y: 72
+    - obj:
+        x: 12
+        y: 90
+        width: 202
+        height: 6
+        radius: 3
+        bg_color: ${c_btn}
+        border_width: 0
+        clickable: false
+        scrollable: false
+        widgets:
+          - obj:
+              id: ${pfx}${n}_fill
+              x: 0
+              y: 0
+              width: 0
+              height: 6
+              radius: 3
+              bg_color: ${c_blue}
+              border_width: 0
+              clickable: false
+              scrollable: false

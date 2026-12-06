@@ -151,6 +151,22 @@ static void rules_and_bodies() {
   CHECK(std::string(save_block_reason(true, false, 900, 200)) == "Settling");
   CHECK(std::string(save_block_reason(true, true, 100, 200)).rfind("Lighter than the empty spool", 0) == 0);
   CHECK(std::string(save_block_reason(true, true, 900, 200)).empty());
+  CHECK(http_ok(200) && http_ok(201) && http_ok(204) && http_ok(299));
+  CHECK(!http_ok(199) && !http_ok(300) && !http_ok(404) && !http_ok(-1) && !http_ok(0));
+  CHECK(fail_text("Save failed", 403) == "Save failed: HTTP 403");
+  CHECK(wrap_array("[1,2]") == "{\"a\":[1,2]}");
+  CHECK(wrap_array("") == "{\"a\":}");
+  {
+    std::string big(70000, 'x');
+    std::string w = wrap_array(big);
+    CHECK(w.size() == big.size() + 6);
+    CHECK(w.capacity() < big.size() * 2);
+  }
+  CHECK(next_step("") == "Next: tap Save weight");
+  CHECK(next_step("Calibrate the scale first").rfind("Next: tap Back, then Config", 0) == 0);
+  CHECK(next_step("No empty spool weight") == "Next: tap Set empty weight");
+  CHECK(next_step("Settling") == "Next: wait until the reading is stable");
+  CHECK(next_step(save_block_reason(true, true, 100, 200)).rfind("Next: take the spool off", 0) == 0);
   CHECK(valid_tag_uid("8948E0E6") && valid_tag_uid("04A1B2C3D4E5F6"));
   CHECK(!valid_tag_uid("0000000000") && !valid_tag_uid("ABC") && !valid_tag_uid("04a1b2c3"));
   CHECK(clean_hex("\"04:a1-b2\"") == "04A1B2");
@@ -221,12 +237,38 @@ static void write_job() {
   CHECK(j.tick(0x00002800u) == Act::READ_FORGET);
 }
 
+static void slot_names() {
+  Spool a; a.id = 14; a.vendor = "Bambu Lab"; a.name = "PLA Basic Black";
+  CHECK(full_name(a) == "Bambu Lab PLA Basic Black");
+  a.name = "Bambu Lab PLA Basic"; CHECK(full_name(a) == "Bambu Lab PLA Basic");
+  a.vendor = ""; CHECK(full_name(a) == "Bambu Lab PLA Basic");
+  a.vendor = "Polymaker"; a.name = ""; CHECK(full_name(a) == "Polymaker");
+  a.vendor = ""; CHECK(full_name(a) == "Spool #14");
+  CHECK(ams_data_text("PLA", "PLA Basic") == "AMS data: PLA, PLA Basic");
+  CHECK(ams_data_text("PLA", "") == "AMS data: PLA");
+  CHECK(ams_data_text("", "PLA Basic") == "AMS data: PLA Basic");
+  CHECK(ams_data_text("", "") == "AMS data: none");
+
+  JsonDocument doc;
+  const char *json = "[{\"printer_id\":1,\"ams_id\":0,\"tray_id\":2,\"spoolman_spool_id\":14},"
+                     "{\"printer_id\":1,\"ams_id\":0,\"tray_id\":0,\"spool_id\":7},"
+                     "{\"printer_id\":2,\"ams_id\":0,\"tray_id\":1,\"spoolman_spool_id\":99},"
+                     "{\"printer_id\":1,\"ams_id\":1,\"tray_id\":3,\"spoolman_spool_id\":98},"
+                     "{\"printer_id\":1,\"ams_id\":0,\"tray_id\":9,\"spoolman_spool_id\":97},"
+                     "{\"printer_id\":1,\"ams_id\":0,\"tray_id\":3}]";
+  CHECK(deserializeJson(doc, json) == DeserializationError::Ok);
+  int ids[4];
+  slot_spool_ids(doc.as<JsonArray>(), 1, ids);
+  CHECK(ids[0] == 7 && ids[1] == 0 && ids[2] == 14 && ids[3] == 0);
+}
+
 int main() {
   opentag3d();
   spools();
   bambuddy_tag_data();
   rules_and_bodies();
   write_job();
+  slot_names();
   if (fails) { printf("%d check(s) failed\n", fails); return 1; }
   printf("station_core: all checks passed\n");
   return 0;
