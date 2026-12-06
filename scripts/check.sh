@@ -8,6 +8,8 @@ echo "== standards (docs, ledger, line limit, secrets)"
 python3 -I scripts/check_standards.py
 echo "== firmware patterns (shared colors, fonts, headers, buttons, screens)"
 python3 -I scripts/check_patterns.py
+echo "== every relative Markdown link and image resolves"
+python3 -I scripts/check_links.py
 
 echo "== guides name keys, not line numbers"
 if grep -nEi '\blines? [0-9]' README.md hardware/case/README.md hardware/verticalbuddy/README.md docs/*.md; then
