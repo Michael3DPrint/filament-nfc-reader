@@ -66,20 +66,20 @@ VerticalBuddy's printed parts and its Bambu Studio project are built from script
 
 | Fact | Home | Must also agree |
 |---|---|---|
-| Part list, dimensions | `cad/verticalbuddy/src/build_model.py` and `cad/verticalbuddy/stl/` | `cad/verticalbuddy/3mf/`, `docs/reference/bom-verticalbuddy.md`, `docs/builds/verticalbuddy-assembly.md`, the images in `docs/images/verticalbuddy/` |
-| Parts, quantities, screws | `docs/reference/bom-verticalbuddy.md` | `docs/builds/verticalbuddy-assembly.md`, `cad/verticalbuddy/attach/BOM.pdf`, the 3MF |
-| Steps | `docs/builds/verticalbuddy-assembly.md` | `cad/verticalbuddy/attach/Assembly.pdf`, the 3MF, `docs/images/verticalbuddy/` |
-| Project tab of the 3MF (title, description, pictures) | `cad/verticalbuddy/src/make3mf.py` and `cad/verticalbuddy/attach/description.html` | the documents it is built from |
-| Wiring, pins | `docs/reference/wiring-verticalbuddy.svg`, `docs/builds/verticalbuddy-display-board.md`, `firmware/common/scale-sht31.yaml` | `docs/builds/verticalbuddy-assembly.md` Part A, `cad/verticalbuddy/attach/Wiring.pdf`, the 3MF |
+| Part list, dimensions | `cad/verticalbuddy/src/build_model.py` and `cad/verticalbuddy/print/stl/` | `cad/verticalbuddy/print/3mf/`, `docs/reference/bom-verticalbuddy.md`, `docs/builds/verticalbuddy-assembly.md`, the images in `docs/images/verticalbuddy/` |
+| Parts, quantities, screws | `docs/reference/bom-verticalbuddy.md` | `docs/builds/verticalbuddy-assembly.md`, `cad/verticalbuddy/print/attach/BOM.pdf`, the 3MF |
+| Steps | `docs/builds/verticalbuddy-assembly.md` | `cad/verticalbuddy/print/attach/Assembly.pdf`, the 3MF, `docs/images/verticalbuddy/` |
+| Project tab of the 3MF (title, description, pictures) | `cad/verticalbuddy/src/make3mf.py` and `cad/verticalbuddy/print/attach/description.html` | the documents it is built from |
+| Wiring, pins | `docs/reference/wiring-verticalbuddy.svg`, `docs/builds/verticalbuddy-display-board.md`, `firmware/common/scale-sht31.yaml` | `docs/builds/verticalbuddy-assembly.md` Part A, `cad/verticalbuddy/print/attach/Wiring.pdf`, the 3MF |
 | Print settings | `cad/verticalbuddy/src/make3mf.py` | the print settings table in `docs/builds/verticalbuddy-assembly.md` |
 
 After a change:
 1. A CAD change: re-run the install tests, regenerate the STLs, then the images, then the 3MF.
 2. A document change: rebuild the attachments with `python3 cad/verticalbuddy/src/build_attachments.py` (needs pandoc and wkhtmltopdf), then the 3MF with `python3 cad/verticalbuddy/src/make3mf.py` (needs trimesh and numpy).
-3. A change to the stage images: `bash cad/verticalbuddy/src/steps.sh` (needs trimesh, numpy and manifold3d; run `python3 cad/verticalbuddy/src/check.py` and `harness.py` first, they write `out/wire_paths.npy` and `out/harness_path.npy`), then copy `out/steps/*.png` to `docs/images/verticalbuddy/`. A change to the finished-build render: `cad/verticalbuddy/src/export_scene.py`, `cad/verticalbuddy/src/make_screen_ui.py`, then `cad/verticalbuddy/src/render_scene.py` (needs bpy), and copy `assembled.png` to `docs/images/verticalbuddy/s7_assembled.png`.
+3. A change to the stage images: `bash cad/verticalbuddy/src/steps.sh` (needs trimesh, numpy and manifold3d; run `python3 cad/verticalbuddy/src/check.py` and `harness.py` first, they write `out/wire_paths.npy` and `out/harness_path.npy`), then copy `out/steps/*.png` to `docs/images/verticalbuddy/`. A change to the finished-build render: `cad/verticalbuddy/src/export_scene.py`, `cad/verticalbuddy/src/make_screen_ui.py`, then `cad/verticalbuddy/src/render_scene.py` (needs bpy),. `render/assembled.png` is the one copy, used by the 3MF and by the assembly guide.
 4. Record the rebuild with `python3 scripts/vb_sync_check.py write`, then run it without `write` and read every line. A SKIP is not a pass; fix the failure, not the checker.
 
-Generated files go to their folder (STLs to `cad/verticalbuddy/stl/`, the project to `cad/verticalbuddy/3mf/`), never next to the source, and scripts use paths relative to their own folder. A CAD dimension is a design value, and a CAD claim says it was computed, until the owner records a measured or fitted result. The owner has no calipers: never ask for a caliper measurement.
+Printable output (STLs, the 3MF, the embedded documents) lives under `cad/<build>/print/`, apart from the generators in `src/`. `*.3mf` files are stored with Git LFS (`.gitattributes`): run `git lfs install` once after cloning, and note that GitHub's "Download ZIP" holds pointer files for them, so download a 3MF from its file page. Generated files go to their folder (STLs to `cad/verticalbuddy/print/stl/`, the project to `cad/verticalbuddy/print/3mf/`), never next to the source, and scripts use paths relative to their own folder. A CAD dimension is a design value, and a CAD claim says it was computed, until the owner records a measured or fitted result. The owner has no calipers: never ask for a caliper measurement.
 
 ## Writing rules
 - Open each section and paragraph with the point the reader needs; support follows.

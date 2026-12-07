@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Language-neutral standards checks. Exit 1 with a list of problems, 0 when clean.
 
-Checks (each can be tuned in `standards.json` next to this script's project root, see CONFIG below):
+Checks (each can be tuned in `scripts/standards.json`, see CONFIG below):
   1. a finished open item ("[x]" heading in docs/OPEN_ITEMS.md) has a row in docs/TASK_LEDGER.md that names it
   2. every docs/design/*.md file is named in docs/PROJECT_OVERVIEW.md (the document map)
   3. live documents carry no test counts, commit hashes or `File.ext:123` line citations (status goes stale)
@@ -15,7 +15,7 @@ Checks (each can be tuned in `standards.json` next to this script's project root
 Run from the project root:  python3 scripts/check_standards.py
 Language-specific rules (formatter, linter, forbidden constructs) belong in the project's own build.
 
-CONFIG: optional `standards.json` in the project root:
+CONFIG: optional `scripts/standards.json`:
   {"max_lines": 400, "source_ext": [".py", ".kt"], "skip_dirs": ["build", "node_modules"],
    "line_limit_allowlist": {"path/to/file.py": "reason"}, "line_limit_skip_globs": ["*Test.*"], "ledger_id_pattern": "OI-\\d+",
    "live_docs": ["CLAUDE.md", "docs/design/*.md"]}
@@ -38,7 +38,7 @@ CFG = {
     # Only live documents are checked for stale facts; historical write-ups and generated artifacts are left alone.
     "live_docs": ["CLAUDE.md", "README.md", "docs/OPEN_ITEMS.md", "docs/PROJECT_OVERVIEW.md", "docs/ENGINEERING_STANDARDS.md", "docs/design/*.md"],
 }
-cfg_path = os.path.join(ROOT, "standards.json")
+cfg_path = os.path.join(ROOT, "scripts", "standards.json")
 if os.path.exists(cfg_path):
     CFG.update(json.load(open(cfg_path)))
 

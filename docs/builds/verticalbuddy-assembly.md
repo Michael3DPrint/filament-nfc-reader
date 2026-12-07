@@ -74,7 +74,7 @@ Twist each bundle loosely (about one twist per 15 mm). A bundle of four 28 AWG s
 
 ## Part B. Print and prepare the parts
 
-1. Print from `cad/verticalbuddy/stl/` (or the four-plate `cad/verticalbuddy/3mf/VerticalBuddy.3mf`, which this repository checks by extents only, see Print settings):
+1. Print from `cad/verticalbuddy/print/stl/` (or the four-plate `cad/verticalbuddy/print/3mf/VerticalBuddy.3mf`, which this repository checks by extents only, see Print settings):
    - `Body_Merged`: the display body from the repo's `build_case.py`, trimmed at y = 68.0 and fused with the base, with the four screen pegs and the snap grooves. It prints as one part, floor down. `Base.stl` is already inside it, so do not print that separately. The owner mesh `Case_Body_assembled.stl` has no snap grooves and is not used (see `docs/builds/verticalbuddy-display-board.md`).
    - `Cap_Front` and `Cap_Rear`, each on its side (the x axis up).
    - `Side_Plate_R` and `Side_Plate_L`, outer face down.
@@ -136,7 +136,7 @@ Rendered from the CAD meshes by `cad/verticalbuddy/src/steps.sh` (center positio
 
 *Stage 7: display on its four pegs and the faceplate.*
 
-![Finished build: computed render with the display, faceplate, spool and all printed parts.](../images/verticalbuddy/s7_assembled.png)
+![Finished build: computed render with the display, faceplate, spool and all printed parts.](../../cad/verticalbuddy/render/assembled.png)
 
 *The finished build, as a computed render of the CAD in Blender rather than a photo. The picture on the screen is a sample drawing, not the firmware screen, and the colors and materials are illustrative.*
 
@@ -162,7 +162,7 @@ The owner reported on 2026-12-06 that the build was assembled and tested. The li
 - The HX711 board is held only by two printed 2.6 mm pins with slit heads. The hole size (about 3.0 mm), spacing (14.7 mm) and 4.4 mm offset from the header edge were scaled from one blurry photo against the 34 x 20.5 mm board size, not measured. The owner reported on 2026-12-06 that the HX711 fit the printed pins perfectly, so the three values stand. If another board does not fit, adjust `HX_HOLES`, `HX_HOLE_Y` and `HX_PIN_D` in `cad/verticalbuddy/src/build_model.py` and reprint.
 - The 0.2 mm clearance between the HX711 board's front edge and the lane wall, and the plates touching the owner body at y = 68.0 with no gap (tolerance risk).
 
-## Print settings (baked into `cad/verticalbuddy/3mf/VerticalBuddy.3mf`)
+## Print settings (baked into `cad/verticalbuddy/print/3mf/VerticalBuddy.3mf`)
 
 Open the 3MF in Bambu Studio. It has four plates and no supports anywhere, and it was built on the saved project settings template. The owner reported on 2026-12-06 that the build was printed, from this file or from the two-plate copy beside it (`VerticalBuddy-condensed.3mf`); which was not recorded, and no slicing or plate-fit results were recorded. The repository's own check is by extents only (largest part 125.8 x 215.0 mm). The filament preset in the file is the owner's saved "Polymaker PLA Pro Black @Bambu Lab X2D 0.4 nozzle". Change the color there if the spool is not black.
 
@@ -175,6 +175,6 @@ Open the 3MF in Bambu Studio. It has four plates and no supports anywhere, and i
 | Plate 3, Side plates | Side_Plate_R, Side_Plate_L (outer face down): 4 walls, 30% infill | same |
 | Plate 4, Plate, rings, faceplate, cover | Sensing_Plate: 4 walls, 40% infill, 6 top layers, 0.12 mm layers with top ironing (design 11). Spacer_Ring, Faceplate and Plate_Cover: 3 walls, 100% infill | same |
 
-The 3MF also carries this BOM, the assembly guide and the wiring guide as PDFs (Project tab: Bill of Materials, Assembly Guide, Others). `cad/verticalbuddy/src/build_attachments.py` builds them from `docs/` into `cad/verticalbuddy/attach/`, and `cad/verticalbuddy/src/make3mf.py` packs them into the 3MF, so run both after a change to those documents. That the Project tab shows the attachments was not checked in Bambu Studio.
+The 3MF also carries this BOM, the assembly guide and the wiring guide as PDFs (Project tab: Bill of Materials, Assembly Guide, Others). `cad/verticalbuddy/src/build_attachments.py` builds them from `docs/` into `cad/verticalbuddy/print/attach/`, and `cad/verticalbuddy/src/make3mf.py` packs them into the 3MF, so run both after a change to those documents. That the Project tab shows the attachments was not checked in Bambu Studio.
 
 The values are the design values for the first print; the owner reports the build works, but no results were recorded. The caps stand 72 mm tall on a small footprint, because that is the only orientation without supports, so they get a 5 mm brim. The body is a large flat part, so use the auto brim already in the project and keep the door closed.

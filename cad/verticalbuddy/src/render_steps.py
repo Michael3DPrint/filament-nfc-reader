@@ -25,13 +25,13 @@ import build_model as B
 PP,WP=B.build_all()
 ZC=138.2
 chassis=PP['Base']; sideL=PP['Side_Plate_L']; sideR=PP['Side_Plate_R']
-plate=trimesh.load('stl/Sensing_Plate.stl')   # the designed plate, world frame
+plate=trimesh.load('print/stl/Sensing_Plate.stl')   # the designed plate, world frame
 body=parts['Case body']   # stl/Body_Merged.stl: body, base and screen pegs fused
 cell=parts['Load cell'].copy(); cell.apply_translation([0,-27.5,0])
 hx=trimesh.creation.box(bounds=[[-35.5,76.6,5.0],[-14.9,110.6,8.0]])
 bolts=[];spac=[]
 for yy in (94.8,105.2): bolts.append(cylz(0,yy,7.0,10.5,5.5))
-ring=trimesh.load('stl/Spacer_Ring.stl')
+ring=trimesh.load('print/stl/Spacer_Ring.stl')
 for yy in (149.8,160.2):
     r_=ring.copy(); r_.apply_translation([0,yy,23.2]); spac.append(r_); bolts.append(cylz(0,yy,7.0,10.5,5.5))
 keep={'Case body':body,'Plate':plate,'Load cell':cell,'HX711':hx,

@@ -470,9 +470,9 @@ CAD for length, for later parts dropping onto it and for the display run
 <h2 id="part-b.-print-and-prepare-the-parts">Part B. Print and prepare
 the parts</h2>
 <ol type="1">
-<li>Print from <code>cad/verticalbuddy/stl/</code> (or the four-plate
-<code>cad/verticalbuddy/3mf/VerticalBuddy.3mf</code>, which this
-repository checks by extents only, see Print settings):
+<li>Print from <code>cad/verticalbuddy/print/stl/</code> (or the
+four-plate <code>cad/verticalbuddy/print/3mf/VerticalBuddy.3mf</code>,
+which this repository checks by extents only, see Print settings):
 <ul>
 <li><code>Body_Merged</code>: the display body from the repo’s
 <code>build_case.py</code>, trimmed at y = 68.0 and fused with the base,
@@ -737,9 +737,9 @@ lane wall, and the plates touching the owner body at y = 68.0 with no
 gap (tolerance risk).</li>
 </ul>
 <h2
-id="print-settings-baked-into-cadverticalbuddy3mfverticalbuddy.3mf">Print
+id="print-settings-baked-into-cadverticalbuddyprint3mfverticalbuddy.3mf">Print
 settings (baked into
-<code>cad/verticalbuddy/3mf/VerticalBuddy.3mf</code>)</h2>
+<code>cad/verticalbuddy/print/3mf/VerticalBuddy.3mf</code>)</h2>
 <p>Open the 3MF in Bambu Studio. It has four plates and no supports
 anywhere, and it was built on the saved project settings template. The
 owner reported on 2026-12-06 that the build was printed, from this file
@@ -811,9 +811,9 @@ walls, 100% infill</td>
 <p>The 3MF also carries this BOM, the assembly guide and the wiring
 guide as PDFs (Project tab: Bill of Materials, Assembly Guide, Others).
 <code>cad/verticalbuddy/src/build_attachments.py</code> builds them from
-<code>docs/</code> into <code>cad/verticalbuddy/attach/</code>, and
-<code>cad/verticalbuddy/src/make3mf.py</code> packs them into the 3MF,
-so run both after a change to those documents. That the Project tab
+<code>docs/</code> into <code>cad/verticalbuddy/print/attach/</code>,
+and <code>cad/verticalbuddy/src/make3mf.py</code> packs them into the
+3MF, so run both after a change to those documents. That the Project tab
 shows the attachments was not checked in Bambu Studio.</p>
 <p>The values are the design values for the first print; the owner
 reports the build works, but no results were recorded. The caps stand 72

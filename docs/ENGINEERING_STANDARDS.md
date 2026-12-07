@@ -11,7 +11,7 @@ Applies to every change by every contributor, human or AI. **[build]** means `sc
 
 ## 2. Code
 - `esphome config` passes for both units. A warning is fixed or named in the ledger row. **[build]**
-- Source files (YAML, Python, shell, headers) stay within 400 lines. The only exception is `firmware/station_core.h`, listed with its reason in `standards.json`. **[build]**
+- Source files (YAML, Python, shell, headers) stay within 400 lines. The only exception is `firmware/station_core.h`, listed with its reason in `scripts/standards.json`. **[build]**
 - Decisions (tag-UID normalization, response parsing, save blocking) go in small testable blocks. Logic that can leave the YAML for `firmware/station_core.h` does, with a host test. **[review]**
 - Screens use the shared colors, fonts, header, buttons and slot card, and no widget lies off the 480 x 320 screen or overlaps another button partly. **[build]**
 - A value the user must change is marked `CHANGE ME` and is a placeholder. **[review]**
@@ -33,8 +33,8 @@ The guide `docs/DOCUMENTATION_GUIDE.md` has the file map, the change table and t
 - One home per fact; other files link to it. A repeated sentence of 70 or more characters fails. **[build]**
 - Status lives only in `docs/OPEN_ITEMS.md` and `docs/TASK_LEDGER.md`. Other documents carry no test counts, commit hashes or line numbers; name the YAML key instead. **[build]**
 - A finished item has a ledger row. Every design is in the overview's document map. **[build]**
-- One name per thing. When a name changes, add the old one to `retired_terms` in `standards.json` in the same change. **[build]**
-- A cited file path or code name must exist, or be listed under `doc_token_ok` in `standards.json` with a reason. **[build]**
+- One name per thing. When a name changes, add the old one to `retired_terms` in `scripts/standards.json` in the same change. **[build]**
+- A cited file path or code name must exist, or be listed under `doc_token_ok` in `scripts/standards.json` with a reason. **[build]**
 - Every API path, result message and `CHANGE ME` key in the firmware appears in the documentation. **[build]**
 - A claim that something is untested, unprinted or unverified lives in one "Not verified" list that names the open item that would settle it. When the owner reports a result, update every document that carried the claim in the same commit. **[review]**
 - No em dash in any text file. **[build]**

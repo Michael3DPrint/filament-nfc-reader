@@ -3,7 +3,7 @@
 (the Project tab description). Needs pandoc and wkhtmltopdf. Set BV_DOCS to override the repository's docs/ folder, BV_WIRING for the wiring diagram (default: the repository's docs/reference/wiring-verticalbuddy.svg)."""
 import os, re, subprocess, tempfile, shutil
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)   # ROOT is cad/verticalbuddy
-DOCS=os.environ.get('BV_DOCS',os.path.join(ROOT,'..','..','docs')); WIRING=os.environ.get('BV_WIRING',os.path.join(DOCS,'reference','wiring-verticalbuddy.svg')); OUT=os.path.join(ROOT,'attach')
+DOCS=os.environ.get('BV_DOCS',os.path.join(ROOT,'..','..','docs')); WIRING=os.environ.get('BV_WIRING',os.path.join(DOCS,'reference','wiring-verticalbuddy.svg')); OUT=os.path.join(ROOT,'print','attach')
 CSS="body{font-family:Helvetica,Arial,sans-serif;font-size:11pt;margin:0 10px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:3px 5px;font-size:9.5pt;vertical-align:top}img{max-width:100%}code{font-size:9pt}h1{font-size:20pt}h2{font-size:15pt;margin-top:18px}"
 s=open(os.path.join(DOCS,'builds','verticalbuddy-assembly.md')).read()
 i=s.index('## Part A'); j=s.index('## Part B')

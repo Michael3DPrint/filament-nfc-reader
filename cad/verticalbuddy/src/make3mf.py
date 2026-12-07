@@ -3,7 +3,7 @@
 import sys, json, zipfile, numpy as np, trimesh
 import os
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)   # ROOT is cad/verticalbuddy
-TPL=os.path.join(ROOT,'template'); STL=os.path.join(ROOT,'stl'); OUT=os.path.join(ROOT,'3mf','VerticalBuddy.3mf'); ATT=os.path.join(ROOT,'attach')
+TPL=os.path.join(ROOT,'template'); STL=os.path.join(ROOT,'print','stl'); OUT=os.path.join(ROOT,'print','3mf','VerticalBuddy.3mf'); ATT=os.path.join(ROOT,'print','attach')
 # Documents shown in Bambu Studio's Project tab (Auxiliaries folders)
 AUX=[('Bill of Materials','BOM.pdf'),('Assembly Guide','Assembly.pdf'),('Others','Wiring.pdf')]
 DOCS=os.environ.get('BV_DOCS',os.path.join(ROOT,'..','..','docs'))

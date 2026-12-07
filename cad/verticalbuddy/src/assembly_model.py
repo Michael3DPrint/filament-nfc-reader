@@ -54,5 +54,5 @@ def densify(p, step=1.0):
     return np.array(out)
 def load(v='center'):
     cell = trimesh.creation.box(bounds=[[-6.35, 117.5, 10.5], [6.35, 192.5, 23.2]])
-    body = trimesh.load(os.path.join(CAD, 'stl', 'Body_Merged.stl'))
+    body = trimesh.load(os.path.join(CAD, 'print', 'stl', 'Body_Merged.stl'))
     return {'Load cell': cell, 'Case body': body}, {}, {}

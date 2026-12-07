@@ -7,7 +7,7 @@ import display_ref as R, build_display as BD
 C=R.C
 O=os.environ.get('BV_SCENE','out/scene'); os.makedirs(O,exist_ok=True)
 def put(name,m): m.export(f'{O}/{name}.stl'); print(name, len(m.faces))
-S=lambda n: trimesh.load(f'stl/{n}.stl')
+S=lambda n: trimesh.load(f'print/stl/{n}.stl')
 for n in ['Body_Merged','Cap_Front','Cap_Rear','Side_Plate_R','Side_Plate_L','Sensing_Plate']: put(n,S(n))
 ring=S('Spacer_Ring'); rr=[]
 for yy in (149.8,160.2):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Documentation drift checks. Exit 1 with one line per problem.
 
-  1. retired names: a name the firmware no longer uses (standards.json, "retired_terms") appears in a document
+  1. retired names: a name the firmware no longer uses (scripts/standards.json, "retired_terms") appears in a document
   2. one home per fact: no sentence of 70 or more characters appears in two documents ("duplicate_ok" lists exceptions)
   3. a design with Status BUILT carries no flowchart; the screen flow has one home, docs/guides/USING.md
   4. names that documents cite exist: a file path or a snake_case code name in backticks is found in the repository
@@ -20,7 +20,7 @@ import sys
 
 ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.getcwd()
 os.chdir(ROOT)
-CFG = json.load(open("standards.json"))
+CFG = json.load(open("scripts/standards.json"))
 problems = []
 
 tracked = [f for f in subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard"], text=True).split("\n") if f and os.path.exists(f)]

@@ -43,7 +43,7 @@ The plain reader (display board, PN532, printed case in `cad/reader-case`) gets 
 | VerticalBuddy BOM | Build instructions list tools the BOM does not: a heat-set insert tip, a 2.5 mm hex key, flux, flush cutters, wire strippers, a multimeter, thin CA glue. | Add a Tools table. |
 | VerticalBuddy BOM | The SHT31 row is TBD. | The owner has the board (Q4): status Have. |
 | VerticalBuddy BOM | The heat-set insert count (12) matches build step B2 (2 pedestal, 4 base posts, 2 per cap, 2 sensing plate). The plate screw count (8) matches B3. | No change. |
-| VerticalBuddy `cad/verticalbuddy/attach/BOM.pdf` | Built from `docs/reference/bom-reader.md`, so it goes stale when the BOM changes. | Rebuild with `cad/verticalbuddy/src/build_attachments.py` after the BOM edit, per VerticalBuddy's checklist. |
+| VerticalBuddy `cad/verticalbuddy/print/attach/BOM.pdf` | Built from `docs/reference/bom-reader.md`, so it goes stale when the BOM changes. | Rebuild with `cad/verticalbuddy/src/build_attachments.py` after the BOM edit, per VerticalBuddy's checklist. |
 
 ### Alternatives rejected
 - One file with every scale entry kept and the sensors marked `disabled_by_default`: the HX711 would still be read on two GPIOs the reader does not wire, and the screens would still need switching.

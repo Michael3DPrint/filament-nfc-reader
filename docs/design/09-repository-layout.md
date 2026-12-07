@@ -108,3 +108,7 @@ Done when: `scripts/check.sh` passes, including the new link check, and a search
 5. Remove the empty `hardware/` directory; update `CLAUDE.md`, `README.md`, the overview, the documentation guide, the standards documents and `.gitignore`; search for every old path.
 
 Not checked: whether GitHub's rendering of the moved Markdown still resolves relative image paths (checked after step 4 by opening the pages).
+
+## Amendment: print folder, LFS and config (2026-12-06)
+
+The owner asked for three layout changes after a review against common practice for 3D-model repositories. Printable output moved to `cad/<build>/print/` (`stl/`, `3mf/`, `attach/`), apart from `src/`. `*.3mf` files are stored with Git LFS from this change on; earlier commits keep the plain files, because history was not rewritten. The VerticalBuddy finished-build render has one copy, `cad/verticalbuddy/render/assembled.png`, which the 3MF and the assembly guide both use. The check configuration moved from the root to `scripts/standards.json`.
