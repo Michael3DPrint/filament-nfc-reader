@@ -45,7 +45,7 @@ All of this was computed on the CAD, with rigid bodies and wire as a 1.8 mm tube
 On 2026-12-06 the owner reported that VerticalBuddy is printed, assembled and tested, that it works, and that the HX711 fit the printed pins perfectly. No measurements or fit results were reported, so every dimension above is still a design value, and the assembly guide's Not verified list keeps its entries until a result is recorded.
 
 ## 5. Steps
-Built: the CAD, the install and harness checks, the 3MF with its attachments, and the assembly guide (`docs/builds/verticalbuddy-assembly.md`), the BOM (`docs/reference/bom-verticalbuddy.md`) and the display board data (`docs/builds/verticalbuddy-display-board.md`). Open work is in `docs/OPEN_ITEMS.md` (VB-15 and VB-16).
+Built: the CAD, the install and harness checks, the 3MF with its attachments, and the assembly guide (`docs/builds/verticalbuddy-assembly.md`), the BOM (`docs/reference/bom-verticalbuddy.md`) and the display board data (`docs/builds/verticalbuddy-display-board.md`). The VerticalBuddy items are closed; see `docs/TASK_LEDGER.md`.
 
 ## 6. Risks and tests
 | Risk | Mitigation |
