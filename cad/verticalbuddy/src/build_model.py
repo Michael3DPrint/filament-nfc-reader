@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VerticalBuddy chassis v6 (design 09, sections 29 and 30: v5 plus the SHT31 pocket, spur lane and plate vent): open-top base with lay-in wire lanes, separate saddle caps (printed on their side),
+"""VerticalBuddy chassis v6 (design 11: v5 plus the SHT31 pocket, spur lane and plate vent): open-top base with lay-in wire lanes, separate saddle caps (printed on their side),
 9 mm side plates with the NFC pocket. Frame (mm): x lateral, y depth from the body front, z height.
 Usage: build_vb5.py [outdir]  writes STLs and prints volumes. Not printed, not tested."""
 import sys, os, numpy as np, trimesh
@@ -93,7 +93,7 @@ def build_base():
     for yy in FIX_Y: base = base - Manifold.cylinder(INS_L+0.01, INS_D/2, INS_D/2, 40).translate([0, yy, 10.5-INS_L])
     for yy in FREE_Y: base = base - Manifold.cylinder(FL+0.02, ACC_D/2, ACC_D/2, 40).translate([0, yy, -0.01])
     for p in postsF + postsR: base = base + p
-    # retention channel for the NFC bundle on the front face of the right front post (design 14): open to the front and at the top, same 3.4 mm channel and 1.5 mm lip opening as the lanes; vertical, so it prints without supports
+    # retention channel for the NFC bundle on the front face of the right front post (design 11): open to the front and at the top, same 3.4 mm channel and 1.5 mm lip opening as the lanes; vertical, so it prints without supports
     cx, y0, z0 = CLIP_X, 111.5, CLIP_Z0
     for sgn in (-1, 1):
         wx0 = cx + sgn*LANE_W/2; wx1 = cx + sgn*(LANE_W/2 + LANE_WALL)
@@ -163,12 +163,12 @@ def build_caps():
     capR = capR - xcylz(INS_D, S-CG-INS_L, S+0.01, 207.0, 38.0) - xcylz(INS_D, -S-0.01, -S+CG+INS_L, 207.0, 38.0)
     return capF, capR
 
-COVER_T, COVER_GAP = 1.0, 0.2     # NFC cover: 1.0 mm thick, flush with the plate inner face, 0.2 mm clearance per side in its seat (design 15)
+COVER_T, COVER_GAP = 1.0, 0.2     # NFC cover: 1.0 mm thick, flush with the plate inner face, 0.2 mm clearance per side in its seat (design 11)
 def cover_box():
     """Seat rectangle of the NFC cover on the right plate inner face: y 119 to the card end plus 3, z around the card plus 3 (covers the pocket and the wire groove, leaves the wire exit open)."""
     y0, y1 = YC-NW/2-NPLAY, YC+NW/2+NPLAY; z0, z1 = NZ-NH/2-NPLAY, NZ+NH/2+NPLAY
     return 119.0, y1+3.0, z0-3.0, z1+3.0
-LIP, BARB_H, ARM_W, SLOT_W = 0.4, 0.5, 1.2, 0.8   # snap hooks (design 15): seat lip 0.4 mm thick, barb 0.5 mm tall, arm 1.2 mm wide, 0.8 mm slot behind the arm
+LIP, BARB_H, ARM_W, SLOT_W = 0.4, 0.5, 1.2, 0.8   # snap hooks (design 11): seat lip 0.4 mm thick, barb 0.5 mm tall, arm 1.2 mm wide, 0.8 mm slot behind the arm
 def barb_spans():
     cy0, cy1, cz0, cz1 = cover_box()
     return [(cy0+2.0, cy0+6.0), (cy1-6.0, cy1-2.0)]

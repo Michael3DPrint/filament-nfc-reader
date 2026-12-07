@@ -43,9 +43,9 @@ L = lambda p: A.length(p)
 nfc = L(W['NFC']); p4 = L(RUN['P4 run']); ex = L(RUN['Expand run']); sht = L(W['SHT']); hx = L(W['HX']); cell_l = L(W['CELL'])
 for nm, need, cut in (('PN532 bundle, card to P4', nfc + p4 + 45, 300), ('HX711 bundle, board to Expand', hx + ex + 45, 280), ('SHT31 spur', sht, 120)):
     report('1', f'{nm}: route {need:.0f} mm including slack, cut {cut} mm', need <= cut, f'margin {cut-need:.0f} mm')
-PIG = 45.0   # the cell pigtail is cut to 45 mm from the cell end before it is soldered (design 14); the cell kit wire is 53 to 91 mm
+PIG = 45.0   # the cell pigtail is cut to 45 mm from the cell end before it is soldered (design 11); the cell kit wire is 53 to 91 mm
 report('1', f'cell pigtail cut to {PIG:.0f} mm: modeled route {cell_l:.0f} mm, slack {PIG-cell_l:.0f} mm (no stowage needed)', cell_l + 5.0 <= PIG <= cell_l + 25.0, f'{PIG-cell_l:.0f} mm slack')
-# NFC bundle retention channel on the post face (design 14): how much of the drop lies between the lips
+# NFC bundle retention channel on the post face (design 11): how much of the drop lies between the lips
 nf = dens(W['NFC'], 0.5); cx = B.CLIP_X
 inside_ch = (np.abs(nf[:, 0]-cx) <= B.LANE_W/2-0.9+0.3) & (nf[:, 1] >= 111.5-B.CLIP_D+0.8+0.9-0.3) & (nf[:, 1] <= 111.5-0.9+0.3) & (nf[:, 2] >= B.CLIP_Z0) & (nf[:, 2] <= B.ZSF)
 span = 0.5*int(inside_ch.sum())

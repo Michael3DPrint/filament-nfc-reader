@@ -14,7 +14,7 @@ Approved by the owner on 2026-12-05 and built in the order of the plan in `docs/
 
 ## VerticalBuddy hardware (VB items)
 
-These items came with VerticalBuddy when it moved into this repository (design 06). Their Design column names VerticalBuddy's own designs in `docs/design/verticalbuddy/` ("VB 09 s33" is design 09, section 33). The owner reported on 2026-12-06 that VerticalBuddy is printed, assembled and tested, so the hardware items that needed the real parts are closed (see the ledger). The two that remain are Claude's.
+These items came with VerticalBuddy when it moved into this repository (design 06). Their Design column names design 11 (VerticalBuddy hardware). The owner reported on 2026-12-06 that VerticalBuddy is printed, assembled and tested, so the hardware items that needed the real parts are closed (see the ledger). The two that remain are Claude's.
 
 | ID | Item | Type | Who | Priority | Design |
 |---|---|---|---|---|---|

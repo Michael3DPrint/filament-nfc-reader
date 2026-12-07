@@ -1,4 +1,4 @@
-"""Fit and install checks for the parts added in design 10: screen pegs, PCB, Faceplate, sensing plate, spacer rings, overload stops, plate bolts. Computed on the CAD only."""
+"""Fit and install checks for the parts added in design 11: screen pegs, PCB, Faceplate, sensing plate, spacer rings, overload stops, plate bolts. Computed on the CAD only."""
 import numpy as np, trimesh
 from manifold3d import Manifold
 import build_model as B, build_display as D, display_ref as R, assembly_model as A
@@ -77,7 +77,7 @@ for L, nm in ((20, 'M3x20'), (22, 'M3x22'), (25, 'M3x25')):
     report('10c', f'{nm}: engagement in the plate insert {eng:.1f} mm (hole 7.0, insert about 5.7 mm)', (3.0 <= eng <= 6.5) if L < 25 else None, 'bottoms out, do not use' if eng > 7 else '')
 top_over = 138.2 - 100.0
 report('10c', 'plate material above the insert holes at x = 0', (138.2 - np.sqrt(100**2 - 5.2**2) - 26.2 - 7.0) >= 4.0, f'{138.2 - np.sqrt(100**2 - 5.2**2) - 26.2 - 7.0:.1f} mm')
-print('=== 10d. NFC cover (design 15): closes the card pocket and the wire groove, flush with the inner face ===')
+print('=== 10d. NFC cover (design 11): closes the card pocket and the wire groove, flush with the inner face ===')
 from build_vb4 import mbox as _mb
 cover = P['Plate_Cover']; plateR = P['Side_Plate_R']
 S_ = B.S

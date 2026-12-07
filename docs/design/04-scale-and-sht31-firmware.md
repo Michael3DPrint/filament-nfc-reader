@@ -44,6 +44,6 @@ SHT31 -> I2C 0x44 -> Case Temperature, Case Humidity (Home Assistant)
 | Risk | Mitigation |
 |---|---|
 | Expand pins or power are not as assumed | Check with a multimeter before connecting the HX711; 3V3 and GND come from the I2C socket |
-| SHT31 not found on the bus | Swap SDA and SCL at the SHT31 pads (design 09, section 30); look at the I2C scan in the log |
+| SHT31 not found on the bus | Swap SDA and SCL at the SHT31 pads (design 11, decision 9); look at the I2C scan in the log |
 | Calibration is wrong | `scale_enabled` stays `"false"` until the owner has calibrated |
 | The extra 60 s and 500 ms polling slows the screen | Untested on the device; the HX711 read is fast and the SHT31 runs once a minute |

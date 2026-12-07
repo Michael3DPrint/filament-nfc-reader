@@ -53,7 +53,7 @@ These come from the tool list at the start of `docs/builds/verticalbuddy-assembl
 | Body_Merged | 199.7 cm3 | Display body from `build_case.py` fused with the base, four screen pegs, overload stops, SHT31 pin, HX711 pins, NFC bundle retaining channel. Floor down. |
 | Cap_Front, Cap_Rear | 39.9, 25.4 cm3 | On their sides. |
 | Side_Plate_R, Side_Plate_L | 87.3, 102.6 cm3 | Solid walls (no open hollow on the inner face), outer face down. Infill lightens them in the slicer. |
-| Plate_Cover | 2.8 cm3 | Flat, 1.0 mm thick, with four snap arms; closes the card pocket and wire groove on the right plate (design 15). Print a spare. |
+| Plate_Cover | 2.8 cm3 | Flat, 1.0 mm thick, with four snap arms; closes the card pocket and wire groove on the right plate (design 11, decision 11). Print a spare. |
 | Sensing_Plate | 69.8 cm3 | Flat underside down. |
 | Spacer_Ring (print 2) | 0.1 cm3 each | Steel washers are the fallback if the PLA creeps. |
 | Faceplate | 6.0 cm3 | Front face down, posts and fingers up. |

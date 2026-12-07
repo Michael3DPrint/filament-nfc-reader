@@ -1,14 +1,14 @@
 {
- "3mf": "aed9d86b5aedc2ff82c4f01bb40a9aa31afa78ce5be0ffe607c46da2132ceb69",
+ "3mf": "1f63ec21204274a7988f8dbc18932cf976a2b49e95b80187162609587723c846",
  "attach": {
-  "Assembly.pdf": "ea8ada1ea571a0fd16c383e012ae89ac32944cfa18564e8b2585959c7034b666",
-  "BOM.pdf": "c81ccadcb15262ff836304cfc254f55f6e4b1c4fffb70b4f086cab45e358e32f",
-  "Wiring.pdf": "cddb4e34ad5eb4d5dd4b4eb919a50b67f5270e77c871cc858a8196b0a6a67108"
+  "Assembly.pdf": "7d1bc80d1b092095417eb55a243474c3a367ccc64d9c494551349ba7df6e6608",
+  "BOM.pdf": "f964b3928e1c46dd2028bfe66d21996d0be0ab86d3da676af04350ace2f080a4",
+  "Wiring.pdf": "29b6a6a7ee143e4307735e8770231e196d2aaa12779a6f1e96d78747a8935b33"
  },
  "docs": {
-  "docs/builds/verticalbuddy-assembly.md": "8120541cd43234fb023b61366410ed34c1decd6ff69b21194ce2d6c6f65e8f6a",
+  "docs/builds/verticalbuddy-assembly.md": "ddec333ca3b1f48fb017f4840ccbca1be54c17b878b869e12ea44ae5088583b4",
   "docs/builds/verticalbuddy-display-board.md": "4ebdb5c17953c471dc5b13ead6b6f57ebf20aaef890f651998f11d9912b1036e",
-  "docs/reference/bom-verticalbuddy.md": "b64b952cc70a8cb9f9ef5014800af4615be61d9fd5c3b492ba73df4ef8d1e10b",
+  "docs/reference/bom-verticalbuddy.md": "22f8d6c001272dc06986066bffabbd8556845ddcab32d3203e98566626c4fa63",
   "docs/reference/wiring-verticalbuddy.svg": "392f2c934fedec6300037168c479ca542b5d094ca8c492085fe51d8b002f5dc4"
  },
  "stl": {
