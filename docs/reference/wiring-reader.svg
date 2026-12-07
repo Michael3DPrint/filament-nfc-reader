@@ -38,8 +38,8 @@
   <g fill="none" stroke-width="4" stroke-linecap="round">
     <path d="M306 216 C 430 216, 470 216, 594 216" stroke="#d1242f"/>
     <path d="M306 248 C 430 248, 470 312, 594 312" stroke="#1f2328"/>
-    <path d="M306 280 C 430 280, 470 260, 594 248" stroke="#bf8700"/>
-    <path d="M306 312 C 430 312, 470 296, 594 280" stroke="#1a7f37"/>
+    <path d="M306 280 C 430 280, 470 280, 594 280" stroke="#bf8700"/>
+    <path d="M306 312 C 430 312, 470 248, 594 248" stroke="#1a7f37"/>
   </g>
   <g font-size="12" fill="#57606a" text-anchor="middle">
     <text x="450" y="206">3.3 V power</text>
@@ -49,7 +49,7 @@
   <rect x="40" y="374" width="820" height="72" rx="10" fill="#fff8e6" stroke="#bf8700" stroke-width="1.2"/>
   <text x="56" y="396" font-size="13" font-weight="bold" fill="#1f2328">Pin order</text>
   <text x="56" y="416" font-size="12" fill="#1f2328">Socket pins 1 to 4 are 3V3, GND, SCL, SDA (vendor schematic, socket P4); find pin 1 there. Wire colors are only for reading this diagram.</text>
-  <text x="56" y="434" font-size="12" fill="#1f2328">Data wires cross: socket SCL to the PN532 SDA pad, socket SDA to its SCL pad (as the author's build needed).</text>
+  <text x="56" y="434" font-size="12" fill="#1f2328">PN532 order (VCC, SDA, SCL, GND) is from the author's drawing; go by your module's labels.</text>
 
   <!-- Shared bus + internal pins -->
   <rect x="40" y="468" width="400" height="86" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.2"/>

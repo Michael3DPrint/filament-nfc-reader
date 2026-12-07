@@ -21,7 +21,7 @@ The I2C socket is 1.25 mm with 4 pins and is called P4 in the vendor's schematic
 | 3 | SCL | 15 |
 | 4 | SDA | 16 |
 
-The PN532 runs from pin 1, and the author's build works at 3.3 V. Find pin 1 on your board from the vendor's schematic, which the BOM links, and check it against the markings on the board before you wire. On the author's build the PN532 was detected only with the two data wires crossed: the socket's SCL (pin 3) goes to the PN532's SDA pad, and the socket's SDA (pin 4) to its SCL pad. The diagram draws it that way, with the PN532 header as VCC, SDA, SCL, GND. The author did not find out whether the module's labels or the socket's labels are the swapped ones, and VerticalBuddy's card needed the same crossing. If the I2C scan finds nothing, swap those two wires. Go by the labels printed on your module for the power and ground pads. The board also has SPI and UART sockets of the same size, so make sure you plug into the I2C one.
+The PN532 runs from pin 1, and the author's build works at 3.3 V. Find pin 1 on your board from the vendor's schematic, which the BOM links, and check it against the markings on the board before you wire. The PN532 header in the diagram runs VCC, SDA, SCL, GND, so the GND and SDA wires cross over the others. SDA goes to SDA and SCL to SCL, and the author's build was detected that way. If the I2C scan finds nothing, swap the two data wires. Go by the labels printed on your module for the power and ground pads. The board also has SPI and UART sockets of the same size, so make sure you plug into the I2C one.
 
 To set the PN532 to I2C mode, put switch 1 ON and switch 2 OFF, then power-cycle the module, because it reads the switches only at power-up.
 

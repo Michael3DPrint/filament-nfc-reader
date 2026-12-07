@@ -109,7 +109,7 @@ This table covers both builds. Problems with VerticalBuddy's scale and shelf sen
 
 | Symptom | Likely cause and fix |
 |---|---|
-| "Found no devices" on the I2C scan, or the PN532 is marked FAILED | Poor solder joints (the module's power LED can be on while the data lines are broken), PN532 not in I2C mode, or SDA and SCL wired the wrong way round. The author's PN532 worked only with them crossed, as the wiring diagram draws. Check the switches, reflow the joints, then swap SDA and SCL at the connector. |
+| "Found no devices" on the I2C scan, or the PN532 is marked FAILED | Poor solder joints (the module's power LED can be on while the data lines are broken), PN532 not in I2C mode, or SDA and SCL swapped. Check the switches, reflow the joints, then swap SDA and SCL at the connector. |
 | `0x38` missing from the scan | The touch controller did not answer. Confirm `sda: GPIO16` and `scl: GPIO15`, then disconnect the PN532. If `0x38` returns, recheck the PN532 wiring. |
 | Screen colors are inverted | Add or remove `invert_colors: true`. |
 | Taps land in the wrong place | See the `touchscreen:` row in [What to change and where](#what-to-change-and-where). Log raw taps with `on_touch` and compare them with the screen size (480 x 320 in landscape). |

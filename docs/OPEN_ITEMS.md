@@ -12,7 +12,7 @@ This file is the live list of open work. Finished work moves to `docs/TASK_LEDGE
 | OI-31 | Pattern audit fixes and the slot card redesign | feature | owner, then Claude | medium | 08 |
 
 ## OI-07 Confirm the PN532 header order  `[ ]`
-Type: docs. Priority: low. The diagram uses VCC, SDA, SCL, GND, taken from the owner's prototype wiring drawing. On 2026-12-05 the owner reported that the reader worked only after the two I2C data wires were reversed, and the diagram now shows the crossing. Still open: whether the module's labels or the socket's are the swapped ones. Done when the owner has compared both against the silkscreen.
+Type: docs. Priority: low. The diagram uses VCC, SDA, SCL, GND, taken from the owner's prototype wiring drawing. On 2026-12-06 the owner confirmed that SDA to SDA and SCL to SCL works on the reader, so the diagram order stands. Done when the owner has checked the header order against the module's silkscreen.
 
 ## OI-09 Write assembly instructions for the case  `[ ]`
 Type: docs. Priority: medium. The documents list the parts, the screws and the print settings, but nothing says in what order to assemble the case, where the PN532 sits, or how the spine cover fits. Done when a builder can assemble the unit from the case README alone. The owner knows the order, so it needs their input.
