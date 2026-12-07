@@ -20,7 +20,9 @@ fi
 
 echo "== every API path in the firmware is in docs/reference/API.md"
 missing=0
-for path in $(find esphome -name '*.yaml' ! -name secrets.yaml -exec cat {} + | grep -o '/api/v1/[A-Za-z0-9_/-]*' | sed 's:/*$::' | sort -u); do
+paths=$(find firmware -name '*.yaml' ! -name 'secrets.yaml*' -exec cat {} + | grep -o '/api/v1/[A-Za-z0-9_/-]*' | sed 's:/*$::' | sort -u)
+if [ -z "$paths" ]; then echo "FAIL: no /api/v1/ path found in firmware/ (the check would pass for nothing)"; exit 1; fi
+for path in $paths; do
   if ! grep -qF -- "$path" docs/reference/API.md; then echo "FAIL: $path is used by the firmware but not in docs/reference/API.md"; missing=1; fi
 done
 [ "$missing" = 0 ] || exit 1

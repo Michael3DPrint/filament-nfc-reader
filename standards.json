@@ -4,7 +4,10 @@
     ".py",
     ".sh",
     ".yaml",
-    ".yml"
+    ".yml",
+    ".h"
   ],
-  "line_limit_allowlist": {}
+  "line_limit_allowlist": {
+    "firmware/station_core.h": "The tested logic header is one file so that a builder copies two headers into the ESPHome Builder folder; a split would add a third file to that step (owner's flashing procedure, docs/guides/SETUP.md)."
+  }
 }

@@ -30,7 +30,7 @@ texts=[f for f in VBDOCS+glob.glob(C('**','*'),recursive=True) if os.path.isfile
 hits=[(os.path.relpath(f,REPO),i+1) for f in texts for i,l in enumerate(open(f,errors='ignore')) if re.search(r'vb6|_v6\b|VerticalBuddy_v6|out_vb6',l)]
 bad('1 one version only (no vb6/_v6 names outside cad/verticalbuddy/archive)',hits[:5]) if hits else ok('1 one version only')
 # 2 no em dashes in documents (owner preference)
-em=[os.path.relpath(f,REPO) for f in texts if '—' in open(f,errors='ignore').read()]
+em=[os.path.relpath(f,REPO) for f in texts if '\u2014' in open(f,errors='ignore').read()]
 bad('2 no em dashes',em) if em else ok('2 no em dashes')
 # 3 no test counts or line numbers in docs except the ledger
 docs=VBDOCS

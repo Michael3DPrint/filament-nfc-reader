@@ -9,6 +9,9 @@ Checks (each can be tuned in `standards.json` next to this script's project root
   5. no obvious secrets (private keys, long literal api keys or tokens) in text files
   6. every design document (docs/design, including subfolders) opens with `Status: DESIGNED` or `Status: BUILT` and carries no
      test claim in that line ("not printed", "not flashed", "untested"); a superseded design is deleted, not kept
+  7. no private network address of the owner's setup in a text file (the documented example 192.168.1.50 is allowed)
+  8. no em dash in a text file (the owner's writing preference)
+  9. no Bambu account id in a print project: the DesignerUserId and user id fields of every .3mf are empty
 Run from the project root:  python3 scripts/check_standards.py
 Language-specific rules (formatter, linter, forbidden constructs) belong in the project's own build.
 
@@ -135,6 +138,34 @@ for p in walk():
     for rx, what in SECRET:
         if rx.search(text):
             problems.append(f"{rel(p)} looks like it contains {what}")
+
+# 7 and 8: addresses and em dashes in text files
+TEXT = {".md", ".yaml", ".yml", ".py", ".sh", ".h", ".cpp", ".json", ".svg", ".txt", ".html"}
+PRIVATE = re.compile(r"\b(192\.168|10\.\d{1,3}|172\.(1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b")
+for p in walk(TEXT):
+    r = rel(p).replace(os.sep, "/")
+    text = read(p)
+    for m in PRIVATE.finditer(text):
+        if m.group(0) != "192.168.1.50" and not r.startswith("scripts/check_standards.py"):
+            problems.append(f"{r} contains the private address {m.group(0)}; use a YOUR-...-HOST placeholder or the documented example")
+            break
+    if "\u2014" in text and r != "scripts/check_standards.py":
+        problems.append(f"{r} contains an em dash; rewrite the sentence without one")
+
+# 9: print projects carry no account id
+import zipfile
+for p in walk({".3mf"}):
+    try:
+        with zipfile.ZipFile(p) as z:
+            for name in z.namelist():
+                if not name.endswith((".model", ".config", ".xml", ".json")):
+                    continue
+                t = z.read(name).decode("utf-8", "ignore")
+                for rx in (r'DesignerUserId">\s*([^<\s]+)', r'"(?:user_id|designer_user_id|DesignerUserId)"\s*:\s*"([^"]+)"'):
+                    for m in re.finditer(rx, t):
+                        problems.append(f"{rel(p)}: {name} carries an account id ({m.group(1)[:3]}...); blank it before commit")
+    except zipfile.BadZipFile:
+        problems.append(f"{rel(p)} is not a valid 3MF archive")
 
 if problems:
     print("Standards check failed:")

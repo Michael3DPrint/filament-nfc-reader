@@ -28,6 +28,9 @@ Keep each diagram and picture to one subject: one flow per diagram, one screen p
 | Every outside call and its behavior | `docs/reference/API.md` |
 | Wiring | `docs/reference/wiring-reader.svg` (reader) and `docs/reference/wiring-verticalbuddy.svg`, with the pin tables in `docs/builds/reader.md` and `docs/builds/verticalbuddy-assembly.md` |
 | Case files, print settings, fastening | `docs/builds/reader-case.md` |
+| VerticalBuddy assembly: wiring, steps, print settings, what is not verified | `docs/builds/verticalbuddy-assembly.md` |
+| Display module, socket and pocket data with sources | `docs/builds/verticalbuddy-display-board.md` |
+| What the repository contains and in what order to read it | `docs/PROJECT_OVERVIEW.md` |
 | Rules for working here | `CLAUDE.md`, `docs/ENGINEERING_STANDARDS.md` |
 | A plan for a change, written before the code | `docs/design/NN-name.md` |
 | Open work, finished work | `docs/OPEN_ITEMS.md`, `docs/TASK_LEDGER.md` |
@@ -51,6 +54,7 @@ Other files link to the home instead of repeating the fact.
 | A design finished, replaced or duplicated | Its `Status:` word (DESIGNED to BUILT); a superseded design is deleted in the same commit as its replacement; the overview row |
 | The owner reports a test, print or flash result | The open item, the ledger row, and every document that said it was untested, unprinted or unverified (search for the claim) |
 | Anything finished | A ledger row, and remove it from the open-items list |
+| A rule or a check | The rule in `docs/ENGINEERING_STANDARDS.md`, its summary in `CLAUDE.md`, the list under "Enforced by the build" in this guide, and the check script itself, in one commit |
 | A fact that could not be verified | Say so next to the claim, and add an open-items row if the owner can settle it |
 
 ## VerticalBuddy: CAD, attachments and the 3MF
@@ -72,7 +76,7 @@ After a change:
 3. A change to the stage images: `bash cad/verticalbuddy/src/steps.sh` (needs trimesh, numpy and manifold3d; run `python3 cad/verticalbuddy/src/check.py` and `harness.py` first, they write `out/wire_paths.npy` and `out/harness_path.npy`), then copy `out/steps/*.png` to `docs/images/verticalbuddy/`. A change to the finished-build render: `cad/verticalbuddy/src/export_scene.py`, `cad/verticalbuddy/src/make_screen_ui.py`, then `cad/verticalbuddy/src/render_scene.py` (needs bpy), and copy `assembled.png` to `docs/images/verticalbuddy/s7_assembled.png`.
 4. Record the rebuild with `python3 scripts/vb_sync_check.py write`, then run it without `write` and read every line. A SKIP is not a pass; fix the failure, not the checker.
 
-Generated files go to their folder (STLs to `cad/verticalbuddy/stl/`, the project to `cad/verticalbuddy/3mf/`), never next to the source, and scripts use paths relative to their own folder. Nothing in VerticalBuddy has been printed, so a CAD claim says it was computed. The owner has no calipers: never ask for a caliper measurement.
+Generated files go to their folder (STLs to `cad/verticalbuddy/stl/`, the project to `cad/verticalbuddy/3mf/`), never next to the source, and scripts use paths relative to their own folder. A CAD dimension is a design value, and a CAD claim says it was computed, until the owner records a measured or fitted result. The owner has no calipers: never ask for a caliper measurement.
 
 ## Writing rules
 
@@ -83,19 +87,18 @@ Generated files go to their folder (STLs to `cad/verticalbuddy/stl/`, the projec
 - Name YAML keys, never line numbers. Do not put test counts or commit hashes in any document except the ledger.
 - Say how a claim was established ("measured from the mesh", "read from the source", "the owner said") and what was not checked. Do not use first person in repository documents.
 - Avoid stock phrases and filler, such as "robust", "seamless" or "note that".
+- Do not use an em dash; rewrite the sentence.
 - Read the page aloud before you finish, and fix every place you stumble.
 
 ## Enforced by the build
 
-`scripts/check.sh` fails when:
-- a finished open item has no ledger row, or a design document is missing from the overview's document map;
-- a design document has no `Status:` line, starts it with a word other than DESIGNED or BUILT, or puts a test claim in it;
-- a live document carries a stale fact, or a source file passes the line limit;
-- a document cites a line number;
-- a `/api/v1/` path in the firmware is missing from `docs/reference/API.md`;
-- a result message in the firmware is missing from the message table in `docs/guides/USING.md`;
-- a `CHANGE ME` key in the firmware is missing from `docs/guides/SETUP.md` and the VerticalBuddy guide;
-- `firmware/secrets.yaml` is tracked, or either unit fails `esphome config`;
-- `scripts/vb_sync_check.py` finds VerticalBuddy's STLs, attachments or 3MF out of step with their sources.
+`scripts/check.sh` runs these checks and stops on the first failure. A check that cannot run is a failure.
+- `scripts/check_standards.py`: a finished open item has a ledger row; every design document is in the overview's document map and opens with `Status: DESIGNED` or `Status: BUILT` with no test claim in it; live documents carry no test counts, commit hashes or line citations; source files stay within the line limit; no secret, private network address or em dash in a text file; no Bambu account id in a `.3mf`.
+- `scripts/check_patterns.py` and `scripts/check_layout.py`: screens use the shared colors, fonts, header, button and slot-card parts, and no widget lies off the 480 x 320 screen or overlaps another button partly.
+- `scripts/check_links.py`: every relative link and image resolves.
+- A document cites a line number (a search over the guides).
+- A `/api/v1/` path, a result message or a `CHANGE ME` key in the firmware is missing from `docs/reference/API.md`, `docs/guides/USING.md` or the setup guides; the host tests of the station logic fail; `firmware/secrets.yaml` is tracked.
+- `scripts/vb_sync_check.py`: VerticalBuddy's STLs, attachments and 3MF are out of step with their sources.
+- `esphome config` fails for either unit with dummy secrets.
 
 Everything else in this guide is checked in review.

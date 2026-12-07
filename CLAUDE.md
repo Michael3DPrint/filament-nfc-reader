@@ -21,16 +21,15 @@ ESP32-S3 touchscreen with a PN532 NFC reader: shows the Bambu AMS slots and assi
 7. Commit identity is the owner's GitHub login and its no-reply address. Never `--no-verify`; never create or push a repository without the owner's say-so.
 
 ## Before you say a task is done
-`scripts/check.sh` must be green. It runs `scripts/check_standards.py`, `scripts/check_patterns.py` (screens use the shared parts), `scripts/check_layout.py` (widgets on the screen, no partly overlapping buttons), `scripts/check_links.py` (every relative link and image resolves), a no-line-numbers check on the docs, a check that every API path, result message and `CHANGE ME` key in the YAML is documented, a check that `secrets.yaml` is untracked, and `esphome config` against the firmware with dummy secrets (needs `esphome` on PATH or `ESPHOME_BIN`). Update the open-items row, add the ledger row, commit with the co-author line.
+`scripts/check.sh` must be green (needs `esphome` on PATH or `ESPHOME_BIN`; the list of what it checks is under "Enforced by the build" in `docs/DOCUMENTATION_GUIDE.md`). Then update the open-items row, add the ledger row, and commit and push to `main` with the co-author line (`docs/ENGINEERING_STANDARDS.md` section 8).
 
 ## How to write and report here
 - Lead with the point the reader needs, then the support. Write complete sentences, use US spelling, and read the page aloud before you finish.
 - Every factual claim says how it was established (measured, read from a named source, or the owner said so) and what was not checked. Do not use first person in repository documents.
-- Show a design before building any new feature or behavior change, and show sources before the conclusions that rest on them.
-- Commits are small, one concern each, made only when the owner asks, with the co-author line.
+- Show sources before the conclusions that rest on them. The full writing rules are in `docs/DOCUMENTATION_GUIDE.md`.
 
 ## Pitfalls seen here
 - `esphome config` validates syntax and components only. It does not prove the firmware works on the device: display, touch, NFC and the HTTP calls to Bambuddy and Spoolman are **untested by the check** and need the owner to flash and try.
-- The shared firmware body is split across `firmware/common/` so every file stays under the 400-line limit; put new scripts in the file for their concern and a new screen in `common/pages/` with an `!include` line in `common/screens.yaml`. Lambdas in the shared body never name a scale or SHT31 sensor (the reader has none); they read the bridge globals `sc_gross`, `sc_raw`, `shelf_t`, `shelf_h`.
+- The shared firmware body is split across `firmware/common/` so every file stays within the 400-line limit; put new scripts in the file for their concern and a new screen in `common/pages/` with an `!include` line in `common/screens.yaml`. Lambdas in the shared body never name a scale or SHT31 sensor (the reader has none); they read the bridge globals `sc_gross`, `sc_raw`, `shelf_t`, `shelf_h`.
 - VerticalBuddy's CAD, attachments and 3MF are built by scripts; after any change follow the VerticalBuddy section of `docs/DOCUMENTATION_GUIDE.md` (scripts in `cad/verticalbuddy/src/`), or `scripts/vb_sync_check.py` (run by `scripts/check.sh`) fails. The 3MF and attachments need trimesh, numpy, pandoc and wkhtmltopdf. Check any 3MF for a Bambu account id before adding it: the repository is public.
 - `docs/reference/API.md` must list every `/api/v1/` path the YAML uses, `docs/guides/USING.md` must carry every result message, and `docs/guides/SETUP.md` (or, for VerticalBuddy-only keys, `docs/builds/verticalbuddy.md`) every `CHANGE ME` key. The README is a short overview that links to those guides; detail goes in them, not in it. `scripts/check.sh` fails when one is missing.
