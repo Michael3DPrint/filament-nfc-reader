@@ -49,4 +49,4 @@ widgets:
       text_color: ${c_muted}
       align: CENTER
       y: 62
-  - !include {file: ../parts/button.yaml, vars: {btn_id: write_cancel_btn, lbl_id: write_cancel_l, x: 128, w: 224, text: "Cancel", color: "${c_btn}", script: write_cancel}}
+  - !include {file: ../parts/button.yaml, vars: {btn_id: write_cancel_btn, lbl_id: write_cancel_l, x: 128, w: 224, text: "Cancel", color: "${c_btn}", font: "${f_main}", script: write_cancel}}

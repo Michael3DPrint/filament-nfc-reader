@@ -82,9 +82,12 @@ The behavior these calls cause on the screen is listed in [USING.md](../guides/U
 - The status reply can contain an AMS tray whose `exists` value is unknown (null). The firmware treats that as not present and shows "Empty". This comes from reading the code and has not been seen on hardware.
 - A spool list larger than the 65536-byte buffer is most likely cut off, which would show "Lookup failed: bad reply". This is inferred from the buffer size and has not been reproduced.
 
+## Verified by the owner
+
+- Call 10: on 2026-12-06 the owner reported that the slot cards show the Spoolman vendor and spool names, so the reply shape the firmware reads (`printer_id`, `ams_id`, `tray_id`, `spoolman_spool_id`) matches the owner's Bambuddy. The Bambuddy version was not recorded.
+
 ## Not verified
 
-- The reply shape of call 10. The field names `printer_id`, `ams_id`, `tray_id` and `spoolman_spool_id` come from a Bambuddy GitHub issue sample of unknown version, and the wiki's API page does not list the endpoint. The firmware ignores entries it cannot read, so a different shape leaves the cards on the AMS's own names. Check it once against your server with `GET <bambuddy>/api/v1/spoolman/inventory/slot-assignments/all?printer_id=1`.
 - Any of calls 4 to 11 on the device or against a live server. The request bodies were checked against the services' models only; the ESPHome HTTP plumbing (method, headers, buffer sizes) needs the owner to flash and try each.
 - Whether the owner's Bambuddy API key has the inventory-read permission that calls 7 and 8 need.
 - The names Bambuddy's settings page shows for API key permissions. Its source calls them `can_read_status` and `can_manage_inventory`.

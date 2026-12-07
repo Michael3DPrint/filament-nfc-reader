@@ -1,5 +1,5 @@
 # 08: Pattern audit and fix plan (OI-31)
-Status: DESIGNED 2026-12-05; the owner approved the plan and the order the same day. Steps 1 to 6 and the pattern lint of step 7 are built; the layout-overlap lint and the Config and Scan mocks of step 7 are open (OI-31).
+Status: BUILT 2026-12-06. The owner approved the plan and the order on 2026-12-05; all seven steps are built.
 
 ## 1. Write-up
 
@@ -81,4 +81,4 @@ Risks: steps 3 to 6 move working screens. `esphome config` and the host tests ca
 | Caption | 14 | SLOT n, units, small status words |
 
 ## 4. Steps
-Steps 1 to 6 are built, and step 7 is built except the layout-overlap lint and the Config and Scan mocks (OI-31). None of it has been run on a device by the check; the owner flashes and tries.
+All seven steps are built, including `scripts/check_layout.py` and the redrawn mocks. The check does not run the screens; the owner flashes and tries (the row height on Spool and Scale grew from 52 to 56).

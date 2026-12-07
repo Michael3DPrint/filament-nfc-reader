@@ -8,6 +8,8 @@ echo "== standards (docs, ledger, line limit, secrets)"
 python3 -I scripts/check_standards.py
 echo "== firmware patterns (shared colors, fonts, headers, buttons, screens)"
 python3 -I scripts/check_patterns.py
+echo "== screen layout (inside the screen, no partly overlapping buttons)"
+python3 -I scripts/check_layout.py
 echo "== every relative Markdown link and image resolves"
 python3 -I scripts/check_links.py
 

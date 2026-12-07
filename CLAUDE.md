@@ -6,7 +6,7 @@ ESP32-S3 touchscreen with a PN532 NFC reader: shows the Bambu AMS slots and assi
 - `docs/PROJECT_OVERVIEW.md`: the whole picture and reading order. `docs/OPEN_ITEMS.md`: **live status** of everything open. `docs/TASK_LEDGER.md`: **history** of finished work.
 - `docs/ENGINEERING_STANDARDS.md`: the rules and the definition of done. `docs/design/`: one design per feature, written before the code.
 - `firmware/filament-selector.yaml` (reader) and `firmware/verticalbuddy.yaml`: the two unit files; `firmware/common/station.yaml` is the shared body, which lists its parts (core, hardware, globals, scripts by concern, timers, NFC, screens) as packages, with one file per screen in `firmware/common/pages/`; `common/scale-sht31.yaml` holds the scale and SHT31 sensors. `firmware/secrets.yaml.example`: secrets template.
-- `docs/` holds every document: `guides/` (SETUP, USING), `builds/` (reader, reader case, VerticalBuddy and its assembly and display board), `reference/` (API, both BOMs, both wiring SVGs), `design/` (software plans, and `design/verticalbuddy/` for the hardware series), `images/`.
+- `docs/` holds every document: `guides/` (SETUP, USING), `builds/` (reader, reader case, VerticalBuddy and its assembly and display board), `reference/` (API, both BOMs, both wiring SVGs), `design/` (software plans, and `11-verticalbuddy-hardware.md` for the VerticalBuddy hardware), `images/`.
 - `cad/`: the printable models, `reader-case/` and `verticalbuddy/` (generator scripts in `src/`, STLs, 3MF and attachments beside them). `scripts/`: repository tools only (the checks and `mock_screens.py`).
 - `docs/DOCUMENTATION_GUIDE.md`: which form (diagram, table, list, narrative) and which file each kind of content goes in, what to update when something changes, and the writing rules. **Read it before editing any document.**
 
@@ -21,7 +21,7 @@ ESP32-S3 touchscreen with a PN532 NFC reader: shows the Bambu AMS slots and assi
 7. Commit identity is the owner's GitHub login and its no-reply address. Never `--no-verify`; never create or push a repository without the owner's say-so.
 
 ## Before you say a task is done
-`scripts/check.sh` must be green. It runs `scripts/check_standards.py`, `scripts/check_patterns.py` (screens use the shared parts), `scripts/check_links.py` (every relative link and image resolves), a no-line-numbers check on the docs, a check that every API path, result message and `CHANGE ME` key in the YAML is documented, a check that `secrets.yaml` is untracked, and `esphome config` against the firmware with dummy secrets (needs `esphome` on PATH or `ESPHOME_BIN`). Update the open-items row, add the ledger row, commit with the co-author line.
+`scripts/check.sh` must be green. It runs `scripts/check_standards.py`, `scripts/check_patterns.py` (screens use the shared parts), `scripts/check_layout.py` (widgets on the screen, no partly overlapping buttons), `scripts/check_links.py` (every relative link and image resolves), a no-line-numbers check on the docs, a check that every API path, result message and `CHANGE ME` key in the YAML is documented, a check that `secrets.yaml` is untracked, and `esphome config` against the firmware with dummy secrets (needs `esphome` on PATH or `ESPHOME_BIN`). Update the open-items row, add the ledger row, commit with the co-author line.
 
 ## How to write and report here
 - Lead with the point the reader needs, then the support. Write complete sentences, use US spelling, and read the page aloud before you finish.

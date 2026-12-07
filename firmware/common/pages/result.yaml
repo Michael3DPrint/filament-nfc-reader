@@ -11,4 +11,4 @@ widgets:
       text_align: CENTER
       align: CENTER
       y: -30
-  - !include {file: ../parts/button.yaml, vars: {btn_id: result_ok_btn, lbl_id: result_ok_l, x: 128, w: 224, text: "OK", color: "${c_blue}", script: result_ok}}
+  - !include {file: ../parts/button.yaml, vars: {btn_id: result_ok_btn, lbl_id: result_ok_l, x: 128, w: 224, text: "OK", color: "${c_blue}", font: "${f_main}", script: result_ok}}

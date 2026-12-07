@@ -42,6 +42,7 @@ packages:
   hardware: !include hardware.yaml
   globals: !include globals.yaml
   scripts_screens: !include scripts-screens.yaml
+  scripts_buttons: !include scripts-buttons.yaml
   scripts_requests: !include scripts-requests.yaml
   scripts_saves: !include scripts-saves.yaml
   scripts_empty_weight: !include scripts-empty-weight.yaml

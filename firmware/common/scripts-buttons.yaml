@@ -1,0 +1,76 @@
+# What the bottom-row buttons do when tapped, one script each, so the buttons themselves can come from
+# parts/button.yaml. Part of the shared body; listed in common/station.yaml.
+script:
+  - id: main_scan
+    then:
+      - lambda: 'id(selected_slot) = 0;'
+      - lvgl.label.update:
+          id: scan_text
+          text: "Scan a spool"
+      - lvgl.page.show: scan_page
+  - id: main_config
+    then:
+      - lambda: 'id(cal_step) = 0;'
+      - script.execute: show_scale
+      - lvgl.page.show: scale_page
+  - id: spool_zero
+    then:
+      - lambda: |-
+          if (!std::isnan(id(sc_raw))) id(zero_raw) = id(sc_raw);
+  - id: spool_save
+    then:
+      - lambda: 'id(cached_weight) = id(sc_gross);'
+      - script.execute: save_weight
+  - id: spool_write
+    then:
+      - lambda: 'id(tagdata_mode) = 2;'
+      - script.execute: fetch_tagdata
+  - id: spool_assign
+    then:
+      - lambda: |-
+          // Weigh now, while the spool is still on the scale.
+          if (!std::isnan(id(sc_gross))) {
+            id(cached_weight) = id(sc_gross);
+            id(cached_weight_spool) = station::st().cur.id;
+          }
+          station::copy_card(0, {id(slot1_swatch), id(slot1_pct), id(slot1_lbl), id(slot1_det), id(slot1_fill)},
+                                {id(pk1_swatch), id(pk1_pct), id(pk1_lbl), id(pk1_det), id(pk1_fill)});
+          station::copy_card(1, {id(slot2_swatch), id(slot2_pct), id(slot2_lbl), id(slot2_det), id(slot2_fill)},
+                                {id(pk2_swatch), id(pk2_pct), id(pk2_lbl), id(pk2_det), id(pk2_fill)});
+          station::copy_card(2, {id(slot3_swatch), id(slot3_pct), id(slot3_lbl), id(slot3_det), id(slot3_fill)},
+                                {id(pk3_swatch), id(pk3_pct), id(pk3_lbl), id(pk3_det), id(pk3_fill)});
+          station::copy_card(3, {id(slot4_swatch), id(slot4_pct), id(slot4_lbl), id(slot4_det), id(slot4_fill)},
+                                {id(pk4_swatch), id(pk4_pct), id(pk4_lbl), id(pk4_det), id(pk4_fill)});
+          std::string h = "Assign spool #" + std::to_string(station::st().cur.id) + " to which slot?";
+          lv_label_set_text(id(pk_hdr), h.c_str());
+      - lvgl.page.show: pick_page
+  - id: scale_zero
+    then:
+      - lambda: |-
+          if (std::isnan(id(sc_raw))) return;
+          id(zero_raw) = id(sc_raw);
+          lv_label_set_text(id(sc_hint), "Zeroed.");
+  - id: scale_empty
+    then:
+      - lambda: |-
+          if (std::isnan(id(sc_raw))) {
+            lv_label_set_text(id(sc_hint), "No reading from the scale. Check the HX711 wiring.");
+            return;
+          }
+          id(sc_empty_raw_tmp) = id(sc_raw);
+          id(cal_step) = 1;
+  - id: scale_known
+    then:
+      - lambda: |-
+          if (id(cal_step) != 1 || std::isnan(id(sc_raw))) return;
+          float k = id(sc_raw);
+          if (!station::calibrated(id(sc_empty_raw_tmp), k)) {
+            lv_label_set_text(id(sc_hint), "Known reading equals the empty one. Is the weight on the scale? Tap Empty to start again.");
+            id(cal_step) = 0;
+            return;
+          }
+          id(cal_raw_empty) = id(sc_empty_raw_tmp);
+          id(zero_raw) = id(sc_empty_raw_tmp);
+          id(cal_raw_known) = k;
+          id(cal_step) = 0;
+          lv_label_set_text(id(sc_hint), "Calibrated and saved.");

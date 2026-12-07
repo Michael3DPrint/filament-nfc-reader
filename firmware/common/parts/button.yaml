@@ -2,6 +2,7 @@
 #   btn_id, lbl_id  ids of the button and its label (scripts that retitle a button use them)
 #   x, w            left edge and width; the two-button row is x 8 / w 224 and x 248 / w 224, a lone button x 128 / w 224
 #   text, color     starting label and a color substitution such as ${c_btn}
+#   font            label font substitution: ${f_main}, or ${f_support} for a long label
 #   script          script to run when tapped
 # Every bottom-row button is 56 high at y 256, with the f_main font (the same row Main, Spool and Scale use).
 button:
@@ -20,6 +21,6 @@ button:
     - label:
         id: ${lbl_id}
         text: "${text}"
-        text_font: ${f_main}
+        text_font: ${font}
         text_color: ${c_white}
         align: CENTER

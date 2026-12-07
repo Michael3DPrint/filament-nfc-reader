@@ -27,5 +27,5 @@ widgets:
       text_color: ${c_muted}
       x: 16
       y: 206
-  - !include {file: ../parts/button.yaml, vars: {btn_id: ask_lbtn, lbl_id: ask_l, x: 8, w: 224, text: "", color: "${c_btn}", script: ask_left}}
-  - !include {file: ../parts/button.yaml, vars: {btn_id: ask_rbtn, lbl_id: ask_r, x: 248, w: 224, text: "", color: "${c_btn}", script: ask_right}}
+  - !include {file: ../parts/button.yaml, vars: {btn_id: ask_lbtn, lbl_id: ask_l, x: 8, w: 224, text: "", color: "${c_btn}", font: "${f_main}", script: ask_left}}
+  - !include {file: ../parts/button.yaml, vars: {btn_id: ask_rbtn, lbl_id: ask_r, x: 248, w: 224, text: "", color: "${c_btn}", font: "${f_main}", script: ask_right}}

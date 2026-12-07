@@ -59,4 +59,4 @@ widgets:
       text_color: ${c_muted}
       align: CENTER
       y: 72
-  - !include {file: ../parts/button.yaml, vars: {btn_id: scan_cancel, lbl_id: scan_cancel_l, x: 128, w: 224, text: "Cancel", color: "${c_btn}", script: go_main}}
+  - !include {file: ../parts/button.yaml, vars: {btn_id: scan_cancel, lbl_id: scan_cancel_l, x: 128, w: 224, text: "Cancel", color: "${c_btn}", font: "${f_main}", script: go_main}}

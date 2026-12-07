@@ -4,8 +4,10 @@
 These are mocks with invented sample data, not photographs of the device. Colors, font sizes and
 positions come from common/station.yaml and the layout rules in design 08, so a change to the look
 is made there and the mocks are redrawn with:  python3 scripts/mock_screens.py
-Screens drawn: main (both builds), pick slot, confirm, scan, insert into AMS (both builds), result.
-The other screen pictures in docs/images/screens/ are older and are not redrawn by this script.
+Screens drawn: main (both builds), spool (both builds), scale (the Config screen), pick slot, confirm, scan,
+insert into AMS (both builds), result.
+The pictures not listed (empty weight, link, write, rewrite confirmations, save blocked) are older and are not
+redrawn by this script.
 """
 import glob
 import re
@@ -46,9 +48,9 @@ class Screen:
         self.text(6, 2, "<", "f_support")
         self.text(30, 2, title, "f_support")
 
-    def button(self, x, w, label, color):
+    def button(self, x, w, label, color, role="f_main"):
         self.rect(x, 256, w, 56, C[color], r=14)
-        self.text(x + w / 2, 284, label, "f_main", "c_white", "mm")
+        self.text(x + w / 2, 284, label, role, "c_white", "mm")
 
     def card(self, x, y, n, title, detail, pct, rgb, fill):
         self.rect(x, y, 226, 98, C["c_panel"], C["c_btn"], 14)
@@ -93,6 +95,45 @@ def main(vb):
     if vb:
         s.rect(322, 256, 150, 56, C["c_btn"], r=14)
         s.text(397, 284, "Config", "f_main", "c_white", "mm")
+    return s
+
+
+def spool(vb):
+    s = Screen()
+    s.header("Spool #14   Bambu Lab")
+    s.rect(16, 54, 96, 96, "#E8EFEA", C["c_muted"], 14)
+    s.text(64, 158, "PLA", "f_caption", "c_muted", "ma")
+    s.text(130, 50, "PLA Basic Jade White", "f_main")
+    if vb:
+        s.text(130, 82, "Gross  828 g   stable", "f_support")
+        s.text(130, 109, "Empty spool  250 g (spool)", "f_support")
+        s.text(130, 138, "Net 578 g", "f_value")
+        s.text(130, 172, "Spoolman now 742 g", "f_caption", "c_muted")
+        s.text(130, 196, "Ready to save", "f_caption", "c_warn")
+        s.button(8, 104, "Zero", "c_btn")
+        s.button(120, 124, "Save weight", "c_green", "f_support")
+        s.button(252, 104, "Write tag", "c_btn", "f_support")
+        s.button(364, 108, "Assign", "c_blue")
+    else:
+        s.text(130, 82, "Gross  --", "f_support")
+        s.text(130, 109, "Empty spool  250 g (spool)", "f_support")
+        s.text(130, 138, "742 g left", "f_value")
+        s.text(130, 172, "of 1000 g, from Spoolman", "f_caption", "c_muted")
+        s.button(8, 226, "Write tag", "c_btn", "f_support")
+        s.button(246, 226, "Assign", "c_blue")
+    return s
+
+
+def scale():
+    s = Screen()
+    s.header("Scale")
+    s.text(16, 60, "828 g   stable", "f_value")
+    s.text(16, 98, "Raw 412873", "f_caption", "c_muted")
+    s.d.multiline_text((16 * S, 130 * S), "Zero: nothing on the scale, tap Zero.\nCalibrate: nothing on the scale, tap Empty;\nthen put the known weight on and tap Known.",
+                       font=font(F["f_support"]), fill=C["c_text"], spacing=4 * S)
+    s.button(8, 148, "Zero", "c_btn")
+    s.button(166, 148, "Empty", "c_btn")
+    s.button(324, 148, "Known", "c_btn")
     return s
 
 
@@ -154,6 +195,9 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     main(True).save("vb-01-main.png")
     main(False).save("reader-01-main.png")
+    spool(True).save("vb-02-spool.png")
+    spool(False).save("reader-02-spool.png")
+    scale().save("vb-06-scale.png")
     pick().save("vb-07-pick-slot.png")
     confirm(True).save("vb-15-confirm.png")
     scan().save("vb-16-scan.png")

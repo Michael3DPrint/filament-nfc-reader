@@ -59,6 +59,10 @@ for name in ("confirm", "scan", "write", "result", "ask"):
     t = (common / "pages" / f"{name}.yaml").read_text()
     if "parts/button.yaml" not in t or re.search(r"^  - button:", t, re.M):
         problems.append(f"pages/{name}.yaml: bottom-row buttons must come from parts/button.yaml")
+for name in ("main", "spool", "scale"):
+    t = (common / "pages" / f"{name}.yaml").read_text()
+    if "parts/button.yaml" not in t or re.search(r"^\s+y: 256\b", t, re.M):
+        problems.append(f"pages/{name}.yaml: bottom-row buttons (y 256) must come from parts/button.yaml")
 for name in ("main", "pick"):
     if "parts/slot_card.yaml" not in (common / "pages" / f"{name}.yaml").read_text():
         problems.append(f"pages/{name}.yaml: slot cards must come from parts/slot_card.yaml")

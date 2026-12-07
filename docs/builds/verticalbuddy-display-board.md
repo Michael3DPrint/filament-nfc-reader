@@ -33,6 +33,6 @@ Sources, all in the "ESP32 NFC Build" project: `case-design-notes.md` (owner's n
 
 The case generator's frame is the VerticalBuddy frame shifted by 32 mm in y: `display_ref.py` applies that shift (the body mesh starts at y = 0). The screen plane is inclined 65 degrees from horizontal. The module's local axes: u along the long side, v up the slope, w out of the screen.
 
-## Known mismatch
+## One body source
 
-The owner mesh `Case_Body_assembled.stl` and the generator body differ by about 1.8 cm3 in thin shells, and the mesh has **no** faceplate snap grooves (a probe of the groove volume found solid). The generator is the checked-in source, so VerticalBuddy's `Body_Merged` is built from the generator body. Which of the two the owner printed was not established: if the printed body has no grooves, the Faceplate snaps need `Body_Merged` to be reprinted (it is a new print anyway).
+The generator body (`cad/verticalbuddy/src/ref/build_case.py`) is the only source of the display body, and `Body_Merged` is built from it. The owner's older mesh `Case_Body_assembled.stl` is not in the repository and is no longer a source; it differed from the generator by about 1.8 cm3 in thin shells and had no faceplate snap grooves (a probe of the groove volume found solid). The owner reported the unit assembled and working, without saying which body was printed. A body printed from the old mesh has no grooves, so the Faceplate snaps need a body printed from `Body_Merged`.

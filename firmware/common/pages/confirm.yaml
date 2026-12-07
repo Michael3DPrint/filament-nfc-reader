@@ -23,5 +23,5 @@ widgets:
       text_align: CENTER
       align: CENTER
       y: 18
-  - !include {file: ../parts/button.yaml, vars: {btn_id: confirm_ok, lbl_id: confirm_ok_l, x: 8, w: 224, text: "Confirm", color: "${c_green}", script: ask_load}}
-  - !include {file: ../parts/button.yaml, vars: {btn_id: confirm_cancel, lbl_id: confirm_cancel_l, x: 248, w: 224, text: "Cancel", color: "${c_btn}", script: go_main}}
+  - !include {file: ../parts/button.yaml, vars: {btn_id: confirm_ok, lbl_id: confirm_ok_l, x: 8, w: 224, text: "Confirm", color: "${c_green}", font: "${f_main}", script: ask_load}}
+  - !include {file: ../parts/button.yaml, vars: {btn_id: confirm_cancel, lbl_id: confirm_cancel_l, x: 248, w: 224, text: "Cancel", color: "${c_btn}", font: "${f_main}", script: go_main}}
