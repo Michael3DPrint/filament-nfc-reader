@@ -84,12 +84,13 @@ Each story lists what must be true when it is done. Error cases are part of the 
 ### Risks
 See section 6.
 
-### Open questions
-- Q1: Should a scan while the Spool screen is open switch to the new spool? Proposed yes, with the unsaved weight dropped.
-- Q3: Should the empty weight editor also offer saving to the filament (all spools of that filament)? Proposed no for now: spool only.
-- Q4: answered on 2026-11-29: yes, with an extra confirmation (US-14, decision 12).
-- Q5: Should the Main screen's tap-a-slot flow also wait for Loaded? Proposed no: that flow is used when the spool is often already in the AMS, and US-10 keeps it as it is.
-- Q2: Is 20 untagged spools enough in the Link list? Proposed yes; a longer list needs paging.
+### Settled questions
+Read from the firmware as built (`nfc.yaml`, `scripts-requests.yaml`, `scripts-saves.yaml`); no separate owner answers were recorded for Q1, Q2, Q3 and Q5, so these stand until the owner changes them.
+- Q1: a scan while the Spool screen is open replaces the spool on screen and drops the unsaved weight (the `on_tag` handler looks the tag up on Main, Scan, Spool, Result and Link).
+- Q2: the Link list shows the 20 newest untagged spools (`untagged(arr, 20)`); a longer list would need paging.
+- Q3: the empty weight editor saves to the spool, with an optional second save to the brand's default on the vendor (decision 9); there is no save to the filament.
+- Q4: yes, with an extra confirmation (US-14, decision 12), answered on 2026-11-29.
+- Q5: no. The Main screen's tap-a-slot flow does not wait for Loaded; US-10 keeps it as it was.
 
 ## 2. Wireframes (480 x 320, landscape)
 The rendered mocks in the review are drawn from these.

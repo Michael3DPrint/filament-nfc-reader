@@ -51,12 +51,12 @@ The card today (226 x 98): swatch, SLOT n, a large percent, the short name, a ba
 - **Font roles** (the owner asked for intention): 24 for the one value a screen is about (the weight on Scale, the slot percent no longer), 20 for the main line on a card or screen, 16 for supporting text and headers, 14 for captions and units. Section 3 lists where each is applied.
 - **"The whole type of filament"** is the open question. The printer's own tray report holds the material (`tray_type`, for example `PLA`) and the sub-brand (`tray_sub_brands`, for example `PLA Basic`); it holds no vendor name, as a sample report in the ha-bambulab issue tracker shows. The firmware shows only the sub-brand today. A vendor and name such as "Polymaker PLA Pro" would have to come from the Spoolman spool assigned to that slot, which costs one more request. Bambuddy's reply for that was not checked, so it is Q1.
 
-### Open questions for the owner
-- Q1: Where should the full name come from? Option A: material and sub-brand from the printer, no new request ("PLA  PLA Basic" on two lines), works for any spool. Option B: vendor and filament name from the Spoolman spool assigned to the slot, so a spool loaded with this unit shows "Polymaker PLA Pro" and a spool it does not know falls back to option A. Recommended: B with the A fallback, if Bambuddy returns the assigned spool with the slot (to be checked first).
-- Q2: Do you approve the font roles above?
-- Q3: Do you want the plan below in this order, or a different one?
+### Questions and how they were settled
+The owner approved the plan and its order on 2026-12-05 (Q3). The ledger records that Q1 and Q2 were built as follows; no separate answer text was kept.
+- Q1: option B with the A fallback is what is built: slot cards show the Spoolman vendor and name for the assigned spool, an `AMS data:` line carries the printer's material and sub-brand, and a spool the unit does not know falls back to that line (API calls 10 and 11 in `docs/reference/API.md`).
+- Q2: the font roles in section 3 are applied as substitutions in the shared parts.
+- Q3: the order below.
 
-## 2. Fix plan
 Each step is its own commit with `scripts/check.sh` green. Steps 1 to 3 change no visible behavior.
 
 | Step | Fix | Findings | Size |
@@ -71,7 +71,7 @@ Each step is its own commit with `scripts/check.sh` green. Steps 1 to 3 change n
 
 Risks: steps 3 to 6 move working screens. `esphome config` and the host tests cannot prove the screens still work, so the owner flashes and tries after each of steps 3 to 6. Step 1 changes `secrets.yaml.example` and the setup guide, because the key moves to one place.
 
-## 3. Font roles (proposed)
+## 3. Font roles
 
 | Role | Size | Used for |
 |---|---|---|
@@ -81,4 +81,4 @@ Risks: steps 3 to 6 move working screens. `esphome config` and the host tests ca
 | Caption | 14 | SLOT n, units, small status words |
 
 ## 4. Steps
-Not started. The owner approves Q1 to Q3 first.
+Steps 1 to 6 are built, and step 7 is built except the layout-overlap lint and the Config and Scan mocks (OI-31). None of it has been run on a device by the check; the owner flashes and tries.
