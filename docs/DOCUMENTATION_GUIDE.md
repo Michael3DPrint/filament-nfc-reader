@@ -1,6 +1,6 @@
 # Documentation guide
 
-Each fact belongs in one place, in the form that suits it, and every place that repeats it must change together. This guide says which form and which file to use, what to update when something changes, and how to write. It is for anyone who edits this repository, human or AI.
+One home per fact, in the form that suits it. This guide says which form and file to use, what to update when something changes, and how to write.
 
 ## Which form for which content
 
@@ -13,7 +13,10 @@ Each fact belongs in one place, in the form that suits it, and every place that 
 | Reasoning: why, trade-offs, caveats | Narrative paragraph, with the point first | "How it works" introduction, design documents |
 | Open work and finished work | The open-items list and the ledger, nowhere else | `docs/OPEN_ITEMS.md`, `docs/TASK_LEDGER.md` |
 
-Keep each diagram and picture to one subject: one flow per diagram, one screen per picture, one build per wiring diagram. Split a diagram when its labels overlap at GitHub's page width. Start a Mermaid flowchart with the line `%%{init: {"flowchart": {"useMaxWidth": false}}}%%` unless it is much wider than it is tall, because GitHub otherwise scales the diagram up on a wide window inside a frame of fixed height and cuts off its bottom. A diagram, a table and a list that describe the same thing must agree. The screen-flow diagram and the result-message table are one example.
+- One subject per diagram or picture: one flow, one screen, one build.
+- Split a diagram when its labels overlap at GitHub's page width.
+- Start a Mermaid flowchart with `%%{init: {"flowchart": {"useMaxWidth": false}}}%%` unless it is much wider than tall, or GitHub cuts off its bottom.
+- A diagram, a table and a list that describe the same thing must agree (the screen-flow diagram and the result-message table, for example).
 
 ## Where each kind of content lives
 
@@ -31,7 +34,7 @@ Keep each diagram and picture to one subject: one flow per diagram, one screen p
 | VerticalBuddy assembly: wiring, steps, print settings, what is not verified | `docs/builds/verticalbuddy-assembly.md` |
 | Display module, socket and pocket data with sources | `docs/builds/verticalbuddy-display-board.md` |
 | What the repository contains and in what order to read it | `docs/PROJECT_OVERVIEW.md` |
-| Rules for working here | `CLAUDE.md`, `docs/ENGINEERING_STANDARDS.md` |
+| Rules for working here | `CLAUDE.md` (short rules), `docs/ENGINEERING_STANDARDS.md` (full rules) |
 | A plan for a change, written before the code | `docs/design/NN-name.md` |
 | Open work, finished work | `docs/OPEN_ITEMS.md`, `docs/TASK_LEDGER.md` |
 | The secrets template | `firmware/secrets.yaml.example` |
@@ -79,27 +82,24 @@ After a change:
 Generated files go to their folder (STLs to `cad/verticalbuddy/stl/`, the project to `cad/verticalbuddy/3mf/`), never next to the source, and scripts use paths relative to their own folder. A CAD dimension is a design value, and a CAD claim says it was computed, until the owner records a measured or fitted result. The owner has no calipers: never ask for a caliper measurement.
 
 ## Writing rules
-
-- Open each section and each paragraph with the point the reader needs, and put supporting detail after it.
-- Write full sentences that each carry one complete thought. Avoid runs of very short sentences, and use fragments only in table cells and list items.
-- Do not repeat a fact in two files; give it one home and link to that.
-- Use US spelling, and use one word for one thing (for example "I2C socket" and "Result screen").
-- Name YAML keys, never line numbers. Do not put test counts or commit hashes in any document except the ledger.
-- Say how a claim was established ("measured from the mesh", "read from the source", "the owner said") and what was not checked. Do not use first person in repository documents.
-- Avoid stock phrases and filler, such as "robust", "seamless" or "note that".
-- Do not use an em dash; rewrite the sentence.
-- Read the page aloud before you finish, and fix every place you stumble.
+- Open each section and paragraph with the point the reader needs; support follows.
+- Write full sentences with one complete thought each. Use fragments only in table cells and list items.
+- Give each fact one home and link to it. Use one word for one thing ("I2C socket", "Result screen").
+- US spelling. No first person. No em dash. No filler ("robust", "seamless", "note that").
+- Name YAML keys, never line numbers. Test counts and commit hashes appear only in the ledger.
+- Say how a claim was established ("measured from the mesh", "read from the source", "the owner said") and what was not checked.
+- Read the page aloud before finishing and fix every place you stumble.
 
 ## Enforced by the build
 
-`scripts/check.sh` runs these checks and stops on the first failure. A check that cannot run is a failure.
-- `scripts/check_standards.py`: a finished open item has a ledger row; every design document is in the overview's document map and opens with `Status: DESIGNED` or `Status: BUILT` with no test claim in it; live documents carry no test counts, commit hashes or line citations; source files stay within the line limit; no secret, private network address or em dash in a text file; no Bambu account id in a `.3mf`.
-- `scripts/check_patterns.py` and `scripts/check_layout.py`: screens use the shared colors, fonts, header, button and slot-card parts, and no widget lies off the 480 x 320 screen or overlaps another button partly.
-- `scripts/check_docs.py`: no retired name (`retired_terms` in `standards.json`); no sentence of 70 or more characters in two documents; no flowchart in a BUILT design (the screen flow lives in `docs/guides/USING.md`); every file path or code name a document cites in backticks exists in the repository (outside or historical names are listed with a reason under `doc_token_ok`); every document is in the overview map; `CLAUDE.md` stays under its line limit; a check that examines nothing fails.
+`scripts/check.sh` runs these and stops on the first failure. A check that cannot run is a failure.
+- `scripts/check_standards.py`: ledger row for a finished item; designs in the overview map with a valid `Status:` line; no test counts, hashes or line citations in live documents; 400-line limit; no secret, private network address or em dash; no Bambu account id in a `.3mf`.
+- `scripts/check_docs.py`: no retired name (`retired_terms`); no repeated sentence of 70 or more characters; no flowchart in a BUILT design; every cited file path or code name exists (`doc_token_ok` lists outside or historical names with a reason); every document in the overview map; `CLAUDE.md` under its line limit; a check that examines nothing fails.
+- `scripts/check_patterns.py`, `scripts/check_layout.py`: shared screen parts used; no widget off the screen or partly overlapping a button.
 - `scripts/check_links.py`: every relative link and image resolves.
-- A document cites a line number (a search over the guides).
-- A `/api/v1/` path, a result message or a `CHANGE ME` key in the firmware is missing from `docs/reference/API.md`, `docs/guides/USING.md` or the setup guides; the host tests of the station logic fail; `firmware/secrets.yaml` is tracked.
-- `scripts/vb_sync_check.py`: VerticalBuddy's STLs, attachments and 3MF are out of step with their sources.
-- `esphome config` fails for either unit with dummy secrets.
+- Search over the guides: no line-number citations. Every `/api/v1/` path, result message and `CHANGE ME` key in the firmware is in `docs/reference/API.md`, `docs/guides/USING.md` or the setup guides. `firmware/secrets.yaml` is not tracked.
+- Host tests of the station logic.
+- `scripts/vb_sync_check.py`: VerticalBuddy STLs, attachments and 3MF match their sources.
+- `esphome config` for both units with dummy secrets.
 
-Everything else in this guide is checked in review.
+Everything else here is checked in review.
