@@ -24,7 +24,7 @@ The spool scale and shelf temperature and humidity are the VerticalBuddy option,
 
 ## Case
 
-The printed case has five rigid parts, described in [cad/reader-case](../builds/reader-case.md). The fastener sizes below were measured from the v20 file.
+The printed case has five rigid parts, described in [the case guide](../builds/reader-case.md). The fastener sizes below were measured from the v20 file.
 
 | Qty | Part | Notes |
 |---|---|---|

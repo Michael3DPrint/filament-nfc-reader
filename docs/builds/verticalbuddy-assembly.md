@@ -139,7 +139,7 @@ Rendered from the CAD meshes by `cad/verticalbuddy/src/steps.sh` (center positio
 ## Part D. First power-up
 
 1. Confirm the PN532 still reads a tag, the SHT31 answers at 0x44 and the HX711 value changes when the free end of the cell is pressed, before the spool goes on.
-2. Calibrate the scale on the device, as the VerticalBuddy guide (`README.md` in this folder) describes under Configuration.
+2. Calibrate the scale on the device, as the [VerticalBuddy guide](verticalbuddy.md) describes under Configuration.
 3. Expect the SHT31 to read warm and low on humidity if the case warms. Compare against a reference after a week and apply one offset.
 4. Watch the first print of anything with a bridge or overhang. The owner has since printed it (reported 2026-12-06, without print results).
 
@@ -160,7 +160,7 @@ The owner reported on 2026-12-06 that the build was assembled and tested. The li
 
 ## Print settings (baked into `cad/verticalbuddy/3mf/VerticalBuddy.3mf`)
 
-Open the 3MF in Bambu Studio. It has four plates and no supports anywhere, and it was built on the saved project settings template. It has not been opened in Bambu Studio or sliced, so the plate fit is checked only by extents (largest part 125.8 x 215.0 mm). The filament preset in the file is the owner's saved "Polymaker PLA Pro Black @Bambu Lab X2D 0.4 nozzle". Change the color there if the spool is not black.
+Open the 3MF in Bambu Studio. It has four plates and no supports anywhere, and it was built on the saved project settings template. The owner reported on 2026-12-06 that the build was printed, so it has been opened and sliced; no slicing or plate-fit results were recorded. The repository's own check is by extents only (largest part 125.8 x 215.0 mm). The filament preset in the file is the owner's saved "Polymaker PLA Pro Black @Bambu Lab X2D 0.4 nozzle". Change the color there if the spool is not black.
 
 | Setting | Value | Source |
 |---|---|---|

@@ -121,7 +121,7 @@ station.yaml lambdas -> read the globals only; scale-only branches under if (${h
 1. **Split without changing behavior.** Move the shared body to `firmware/common/station.yaml` and the sensors to `firmware/common/scale-sht31.yaml`, add the globals bridge, and make `firmware/verticalbuddy.yaml`. Check: `esphome config`, and the host syntax compile of the generated code.
 2. **Reader build.** `firmware/filament-selector.yaml` with `has_scale: "false"`, the reader layout and texts (US-15 to US-19). Same checks.
 3. **Checks.** `scripts/check.sh` validates both top files and scans `common/` for messages and API paths.
-4. **Bring VerticalBuddy in.** Check the 3MF files for personal data, then copy the folder into `cad/verticalbuddy/` and its documents into `docs/` (decision 5), merge its status rows and rules, re-point `sync_check.py`, and add it to `scripts/check.sh`.
+4. **Bring VerticalBuddy in.** Check the 3MF files for personal data, then copy the folder into `cad/verticalbuddy/` and its documents into `docs/` (decision 5), merge its status rows and rules, re-point `vb_sync_check.py`, and add it to `scripts/check.sh`.
 5. **Documents.** README (two options, which file to flash, which case to print), both BOMs (findings above, rebuilt `BOM.pdf`), design 05 cross-reference, `docs/PROJECT_OVERVIEW.md`, open items, ledger, mocks into `docs/images/`.
 
 ## 6. Risks and tests
@@ -134,7 +134,7 @@ station.yaml lambdas -> read the globals only; scale-only branches under if (${h
 | Line limit | `common/station.yaml` took the allowlist entry at first. On 2026-11-29 the owner asked for the body to be split; it is now a `packages:` list of files under `firmware/common/`, each under the limit, and the allowlist is empty (see the note at the end). |
 | Device name collision | Different names (decision 4); Q1 settles the board question. |
 | Personal data in the VerticalBuddy 3MF files reaches a public repository | Checked and blanked before the copy (decision 5), as OI-23 did for the reader case. |
-| VerticalBuddy's CAD scripts break after the move | They use paths relative to their own folder; run its install tests and `sync_check.py` in the new place before the commit. |
+| VerticalBuddy's CAD scripts break after the move | They use paths relative to their own folder; run its install tests and `vb_sync_check.py` in the new place before the commit. |
 | The repository grows by about 20 MB of STL, 3MF and renders | Acceptable for a hardware repository; the 18 MB archive stays out (Q2). |
 
 Tests: `scripts/check.sh`, `esphome config` on both files, the host syntax compile of both generated programs. Nothing is flashed; the owner compiles and flashes each unit.
