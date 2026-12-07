@@ -1,8 +1,7 @@
 <p>Spool scale and SHT31 add-on for the filament NFC reader. The full BOM, assembly guide and wiring guide are attached (Bill of Materials, Assembly Guide and Others).</p><h2>Bill of materials</h2><p>Status column: <strong>Have</strong> is part of the existing filament
 reader build, <strong>Ordered</strong> was ordered by the owner, and
 <strong>Buy</strong> is not owned yet. Sizes marked “assumed” come from
-the model and were not checked against a real part. The previous BOM
-(arm design) is in <code>docs/archive/BOM-arm-v1.md</code>.</p>
+the model and were not checked against a real part.</p>
 <h2 id="electronics">Electronics</h2>
 <table>
 <colgroup>
@@ -38,8 +37,9 @@ the model and were not checked against a real part. The previous BOM
 <td>AITRIP 5 kg single-point bar load cell with HX711 board</td>
 <td>Ordered</td>
 <td>Cell body 75 x 12.7 x 12.7 mm (seller table). HX711 board 34 x 20.5
-mm; its two corner holes (about 3.0 mm, read from a photo) take the
-printed pins.</td>
+mm; its two corner holes (about 3.0 mm, read from a photo; the owner
+reported on 2026-12-06 that the board fit the printed pins perfectly)
+take the printed pins.</td>
 </tr>
 <tr class="even">
 <td>1</td>
@@ -482,9 +482,8 @@ reported on 2026-12-06 that VerticalBuddy has been printed, assembled
 and tested, and that it works. No measurements, fit results or changes
 were reported with that, so every number here is still the design value,
 and the items marked <strong>verify</strong> and the Not verified list
-below have no recorded result. The previous instructions (the arm-based
-build) are kept in
-<code>docs/archive/build-instructions-arm-v1.md</code>.</p>
+below have no recorded result. The earlier arm-based instructions were
+removed from the tree and remain in the repository history.</p>
 <p>Order: wiring and soldering on the bench (Part A), print and prepare
 the parts (Part B), assemble (Part C), first power-up (Part D). Wiring
 comes first because the harness is finished and tested before it goes
@@ -749,10 +748,11 @@ grooves in the mesh), so which one was printed is unconfirmed.</li>
 <li>The HX711 board is held only by two printed 2.6 mm pins with slit
 heads. The hole size (about 3.0 mm), spacing (14.7 mm) and 4.4 mm offset
 from the header edge were scaled from one blurry photo against the 34 x
-20.5 mm board size, not measured with calipers. If the board does not
-fit on the pins, adjust <code>HX_HOLES</code>, <code>HX_HOLE_Y</code>
-and <code>HX_PIN_D</code> in <code>build_model.py</code> and reprint (a
-test fit on the first print is enough, no calipers needed).</li>
+20.5 mm board size, not measured. The owner reported on 2026-12-06 that
+the HX711 fit the printed pins perfectly, so the three values stand. If
+another board does not fit, adjust <code>HX_HOLES</code>,
+<code>HX_HOLE_Y</code> and <code>HX_PIN_D</code> in
+<code>cad/verticalbuddy/src/build_model.py</code> and reprint.</li>
 <li>The 0.2 mm clearance between the HX711 board’s front edge and the
 lane wall, and the plates touching the owner body at y = 68.0 with no
 gap (tolerance risk).</li>

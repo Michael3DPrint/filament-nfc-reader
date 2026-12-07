@@ -25,10 +25,10 @@ fails=[]; skips=[]
 def ok(n): print('PASS',n)
 def bad(n,d): fails.append(n); print('FAIL',n,'-',d)
 def skip(n,d): skips.append(n); print('SKIP',n,'-',d)
-texts=[f for f in VBDOCS+glob.glob(P('docs','archive','*.md'))+glob.glob(C('**','*'),recursive=True) if os.path.isfile(f) and f.endswith(('.md','.py','.sh','.txt')) and os.sep+'archive'+os.sep not in f and 'sync_check.py' not in f]
+texts=[f for f in VBDOCS+glob.glob(C('**','*'),recursive=True) if os.path.isfile(f) and f.endswith(('.md','.py','.sh','.txt')) and os.sep+'archive'+os.sep not in f and 'sync_check.py' not in f]
 # 1 single version: no old version names outside the archive
 hits=[(os.path.relpath(f,REPO),i+1) for f in texts for i,l in enumerate(open(f,errors='ignore')) if re.search(r'vb6|_v6\b|VerticalBuddy_v6|out_vb6',l)]
-bad('1 one version only (no vb6/_v6 names outside archive)',hits[:5]) if hits else ok('1 one version only')
+bad('1 one version only (no vb6/_v6 names outside cad/verticalbuddy/archive)',hits[:5]) if hits else ok('1 one version only')
 # 2 no em dashes in documents (owner preference)
 em=[os.path.relpath(f,REPO) for f in texts if '—' in open(f,errors='ignore').read()]
 bad('2 no em dashes',em) if em else ok('2 no em dashes')
@@ -110,7 +110,7 @@ except Exception as e: skip('7 attachment age',e)
 # 8 folder layout: every file is in its relative home
 bad8=[]
 docs_top={'PROJECT_OVERVIEW.md','OPEN_ITEMS.md','TASK_LEDGER.md','ENGINEERING_STANDARDS.md','DOCUMENTATION_GUIDE.md'}
-docs_dirs={'guides','builds','reference','design','archive','images'}
+docs_dirs={'guides','builds','reference','design','images'}
 for e in os.listdir(P('docs')):
     if os.path.isdir(P('docs',e)):
         if e not in docs_dirs: bad8.append('docs/'+e)
@@ -124,7 +124,7 @@ for e in os.listdir(CAD):
 for base,rel in ((P('docs'),lambda f: 'docs/'+os.path.relpath(f,P('docs'))),(CAD,lambda f: 'cad/verticalbuddy/'+os.path.relpath(f,CAD))):
     for f in glob.glob(os.path.join(base,'**','*'),recursive=True):
         r=rel(f)
-        if os.path.isfile(f) and r.endswith(('.png','.jpg','.svg')) and not r.startswith(('docs/images/','docs/reference/','docs/archive/','cad/verticalbuddy/render/','cad/verticalbuddy/archive/','cad/verticalbuddy/src/ref/','cad/verticalbuddy/template/')): bad8.append(r)
+        if os.path.isfile(f) and r.endswith(('.png','.jpg','.svg')) and not r.startswith(('docs/images/','docs/reference/','cad/verticalbuddy/render/','cad/verticalbuddy/archive/','cad/verticalbuddy/src/ref/','cad/verticalbuddy/template/')): bad8.append(r)
         if os.path.isfile(f) and r.endswith(('.stl','.3mf')) and not r.startswith(('cad/verticalbuddy/stl/','cad/verticalbuddy/3mf/','cad/verticalbuddy/archive/','cad/verticalbuddy/src/ref/')): bad8.append(r)
 absp=[os.path.relpath(f,REPO) for f in texts if f.endswith(('.py','.sh')) and re.search(r'/home/claude|/Users/',open(f,errors='ignore').read())]
 bad('8 folder layout: no loose files',bad8[:8]) if bad8 else ok('8 folder layout: no loose files')
