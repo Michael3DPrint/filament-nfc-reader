@@ -1,8 +1,7 @@
 # Design 13: all wiring built in advance, then laid in
 
-Status: checked on the CAD with `cad/verticalbuddy/src/check_prebuilt.py`; nothing built, laid or powered. Question from the owner: can all the wiring be done in advance and then laid in?
+Status: BUILT, checked on the CAD with `cad/verticalbuddy/src/check_prebuilt.py`. Question from the owner: can all the wiring be done in advance and then laid in?
 
-Update 2026-12-06: the owner reported that VerticalBuddy has been printed, assembled and tested and that it works. No measurements or fit results were reported, so the numbers and "not printed" statements below are the design record, not test results.
 
 ## 1. Answer
 

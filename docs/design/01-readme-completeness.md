@@ -1,5 +1,5 @@
 # 01: README completeness (OI-06)
-Status: DESIGNED 2026-11-14 and built the same day, from the owner's request to check whether the README, diagrams and BOM let a newcomer build the unit without outside help, and whether the API side is covered.
+Status: BUILT 2026-11-14, from the owner's request to check whether the README, diagrams and BOM let a newcomer build the unit without outside help, and whether the API side is covered.
 
 In short: the README was accurate but incomplete, so this design adds an API reference page, a screen-flow diagram, first-flash steps and BOM fixes. Section 0 lists the sourced facts the changes rely on, and the later sections give the plan.
 

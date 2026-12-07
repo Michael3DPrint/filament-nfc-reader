@@ -7,6 +7,8 @@ Checks (each can be tuned in `standards.json` next to this script's project root
   3. live documents carry no test counts, commit hashes or `File.ext:123` line citations (status goes stale)
   4. source files stay within the line limit (an allowlist with a reason is allowed)
   5. no obvious secrets (private keys, long literal api keys or tokens) in text files
+  6. every design document (docs/design, including subfolders) opens with `Status: DESIGNED` or `Status: BUILT` and carries no
+     test claim in that line ("not printed", "not flashed", "untested"); a superseded design is deleted, not kept
 Run from the project root:  python3 scripts/check_standards.py
 Language-specific rules (formatter, linter, forbidden constructs) belong in the project's own build.
 
@@ -96,6 +98,21 @@ for p in live:
         for rx, what in STALE:
             if rx.search(line):
                 problems.append(f"{r}:{i} contains {what} (status goes stale; keep it in the ledger or leave it out)")
+
+# 6. design documents have a valid status line and no test claims in it
+DESIGN_STALE = re.compile(r"\bnot (yet )?(printed|flashed|compiled|tried|tested|assembled|built|laid|powered|sliced)\b|\bnothing (has been |is |here )?(printed|built|flashed|modeled|tested|assembled)\b|\buntested\b|\bconcept only\b|\bawaiting approval\b", re.I)
+for p in walk({".md"}):
+    r = rel(p).replace(os.sep, "/")
+    if not r.startswith("docs/design/") or r.endswith("TEMPLATE.md"):
+        continue
+    st = next((l for l in read(p).splitlines() if l.startswith("Status:")), None)
+    if st is None:
+        problems.append(f"{r} has no Status: line")
+        continue
+    if not re.match(r"Status: (DESIGNED|BUILT)\b", st):
+        problems.append(f"{r} Status must start with DESIGNED or BUILT (delete a superseded design instead of marking it)")
+    if DESIGN_STALE.search(st):
+        problems.append(f"{r} Status carries a test claim; test results belong in docs/TASK_LEDGER.md or an open item")
 
 # 4. file length
 for p in walk(set(CFG["source_ext"])):

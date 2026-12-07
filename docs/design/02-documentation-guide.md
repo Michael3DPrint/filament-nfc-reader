@@ -1,5 +1,5 @@
 # 02: Documentation guide and two more checks (OI-19)
-Status: DESIGNED 2026-11-14 and built the same day, from the owner's request to make agents put each kind of content in the right place and update every place that repeats it.
+Status: BUILT 2026-11-14, from the owner's request to make agents put each kind of content in the right place and update every place that repeats it.
 
 In short: a guide says which form (diagram, table, list, narrative) and which file each kind of content uses, and two build checks keep the firmware and the README in step.
 

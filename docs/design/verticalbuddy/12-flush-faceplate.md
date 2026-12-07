@@ -1,8 +1,7 @@
 # Design 12: faceplate flush with the glass, on drop-on pegs
 
-Status: modeled and computed on the CAD; nothing printed. Reverses the part of design 09 section 9 that replaced the faceplate with a small top cap. That replacement was proposed, and the owner did not approve it. The owner asked for a flush faceplate (flush with the display glass, on a second request), with the display dropped onto printed pegs and no heat-set inserts or screws on the screen face.
+Status: BUILT. Reverses the part of design 09 section 9 that replaced the faceplate with a small top cap. That replacement was proposed, and the owner did not approve it. The owner asked for a flush faceplate (flush with the display glass, on a second request), with the display dropped onto printed pegs and no heat-set inserts or screws on the screen face.
 
-Update 2026-12-06: the owner reported that VerticalBuddy has been printed, assembled and tested and that it works. No measurements or fit results were reported, so the numbers and "not printed" statements below are the design record, not test results.
 
 ## 1. What changed
 

@@ -1,5 +1,5 @@
 # 08: Pattern audit and fix plan (OI-31)
-Status: AUDITED 2026-12-05; the owner approved the plan and the order the same day. Steps 1 to 6 and the pattern lint of step 7 are built and pass `scripts/check.sh`; none of it has run on a device. The layout-overlap lint, the Config and Scan mocks of step 7 are open (OI-31).
+Status: DESIGNED 2026-12-05; the owner approved the plan and the order the same day. Steps 1 to 6 and the pattern lint of step 7 are built; the layout-overlap lint and the Config and Scan mocks of step 7 are open (OI-31).
 
 ## 1. Write-up
 

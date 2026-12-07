@@ -28,13 +28,13 @@ Calibrate on the device: tap Scale on the Main screen, tap Empty with nothing on
 
 These pictures are design mocks with sample data, like every screen picture in these guides.
 
-<img src="../../docs/images/screens/vb-01-main.png" width="360" alt="Main screen with shelf climate, four slots, and the Scan spool and Config buttons"> <img src="../../docs/images/screens/vb-02-spool.png" width="360" alt="Spool screen with gross, empty and net weight">
+<img src="../images/screens/vb-01-main.png" width="360" alt="Main screen with shelf climate, four slots, and the Scan spool and Config buttons"> <img src="../images/screens/vb-02-spool.png" width="360" alt="Spool screen with gross, empty and net weight">
 
-<img src="../../docs/images/screens/vb-03-spool-save-blocked.png" width="360" alt="Spool screen with Save blocked: no empty spool weight"> <img src="../../docs/images/screens/vb-06-scale.png" width="360" alt="Scale screen: zero and two-point calibration">
+<img src="../images/screens/vb-03-spool-save-blocked.png" width="360" alt="Spool screen with Save blocked: no empty spool weight"> <img src="../images/screens/vb-06-scale.png" width="360" alt="Scale screen: zero and two-point calibration">
 
-<img src="../../docs/images/screens/vb-09-empty-weight-new-spool.png" width="360" alt="Empty weight screen, New spool"> <img src="../../docs/images/screens/vb-10-empty-weight-type-it.png" width="360" alt="Empty weight screen, Type it">
+<img src="../images/screens/vb-09-empty-weight-new-spool.png" width="360" alt="Empty weight screen, New spool"> <img src="../images/screens/vb-10-empty-weight-type-it.png" width="360" alt="Empty weight screen, Type it">
 
-<img src="../../docs/images/screens/vb-12-load.png" width="360" alt="Insert into AMS screen: take the spool off the scale, insert it, tap Loaded into AMS">
+<img src="../images/screens/vb-12-load.png" width="360" alt="Insert into AMS screen: take the spool off the scale, insert it, tap Loaded into AMS">
 
 ## Troubleshooting
 

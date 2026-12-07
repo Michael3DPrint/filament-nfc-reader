@@ -1,5 +1,5 @@
 # 05: Station UI: environment, weigh, link tag, assign (OI-28)
-Status: BUILT 2026-11-29, not yet compiled for the ESP32 or flashed (see section 7 and OI-28). Design 06 then split the firmware into two builds: this design's screens with the scale and the shelf are `firmware/verticalbuddy.yaml`, and `firmware/filament-selector.yaml` is now the reader without them; both include `firmware/common/station.yaml`, so where this design names `filament-selector.yaml` it means that shared body. Designed 2026-11-29, from the owner's request to redesign the touchscreen so the reader and the VerticalBuddy scale work as one station. Builds on design 04 (scale and SHT31 sensors), which this design assumes is in place.
+Status: BUILT 2026-11-29, from the owner's request to redesign the touchscreen so the reader and the VerticalBuddy scale work as one station. Design 06 then split the firmware into two builds: this design's screens with the scale and the shelf are `firmware/verticalbuddy.yaml`, and `firmware/filament-selector.yaml` is the reader without them; both include `firmware/common/station.yaml`, so where this design names `filament-selector.yaml` it means that shared body. Builds on design 04 (scale and SHT31 sensors).
 
 ## 1. Write-up
 

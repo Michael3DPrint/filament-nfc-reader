@@ -48,6 +48,8 @@ Other files link to the home instead of repeating the fact.
 | A printed file or a print setting | The tables in `docs/builds/reader-case.md`, and the BOM if fastener sizes change |
 | A minimum or tested software version | The software table and tested-versions sentence in `docs/guides/SETUP.md`, and the header of `docs/reference/API.md` |
 | A new feature or a changed behavior | A design document first, listed in the overview's document map |
+| A design finished, replaced or duplicated | Its `Status:` word (DESIGNED to BUILT); a superseded design is deleted in the same commit as its replacement; the overview row |
+| The owner reports a test, print or flash result | The open item, the ledger row, and every document that said it was untested, unprinted or unverified (search for the claim) |
 | Anything finished | A ledger row, and remove it from the open-items list |
 | A fact that could not be verified | Say so next to the claim, and add an open-items row if the owner can settle it |
 
@@ -87,6 +89,7 @@ Generated files go to their folder (STLs to `cad/verticalbuddy/stl/`, the projec
 
 `scripts/check.sh` fails when:
 - a finished open item has no ledger row, or a design document is missing from the overview's document map;
+- a design document has no `Status:` line, starts it with a word other than DESIGNED or BUILT, or puts a test claim in it;
 - a live document carries a stale fact, or a source file passes the line limit;
 - a document cites a line number;
 - a `/api/v1/` path in the firmware is missing from `docs/reference/API.md`;

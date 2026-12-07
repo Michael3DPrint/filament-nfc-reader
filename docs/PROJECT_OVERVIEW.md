@@ -39,12 +39,12 @@ The table lists every document and folder, grouped as the repository is laid out
 | `docs/DOCUMENTATION_GUIDE.md` | where each kind of content goes, what to update on a change, writing rules |
 | `docs/design/01-readme-completeness.md` | sourced facts and plan for finishing the README, diagrams and BOM |
 | `docs/design/02-documentation-guide.md` | plan for the documentation guide and the two documentation checks |
-| `docs/design/03-spool-scale.md` | plan for the HX711 spool scale: weight read after a tag scan, board in the case pillar, load cell external |
 | `docs/design/04-scale-and-sht31-firmware.md` | plan for the scale and SHT31 firmware entries: weight on the Confirm screen, calibration keys, readings to Home Assistant |
 | `docs/design/05-station-ui.md` | plan for the station UI: AMS and shelf climate on Main, Spool screen with weigh and save, tag linking, assign from a scan, on-screen scale calibration |
 | `docs/design/06-reader-and-verticalbuddy-builds.md` | plan for one repository with two options: the reader without the scale and VerticalBuddy with it, sharing one firmware body; VerticalBuddy moves in; BOM check (its paths are superseded by design 09) |
 | `docs/design/07-home-screen.md` | plan for the home screen: AMS slots on top, Scan spool and Config buttons below; the live scale reading moves to the Scale screen |
 | `docs/design/08-pattern-audit-and-fix-plan.md` | audit of repeated code and screen patterns, the slot card redesign and the seven-step fix plan, built (OI-31) |
 | `docs/design/09-repository-layout.md` | the directory layout: docs, firmware, cad and scripts in one place each |
+| `docs/design/10-design-lifecycle-rules.md` | the rules that keep design documents and "not tested" claims in step with reality, and the check that enforces the status line |
 | `docs/OPEN_ITEMS.md` | live status |
 | `docs/TASK_LEDGER.md` | history of finished work |

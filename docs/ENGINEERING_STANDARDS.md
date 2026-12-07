@@ -36,6 +36,8 @@ One device, three outside services (Bambuddy, Spoolman, optional Home Assistant)
 - Follow `docs/DOCUMENTATION_GUIDE.md` for where each kind of content goes, what to update when something changes, and how to write. **[review]**
 - Status lives in `docs/OPEN_ITEMS.md` (live) and `docs/TASK_LEDGER.md` (history) only. Other documents carry no test counts, commit hashes or line numbers; refer to a YAML key instead. **[build]**
 - A finished item has a ledger row. **[build]** Every design doc is listed in the overview's document map. **[build]**
+- A design doc has a lifecycle. Its first `Status:` word is DESIGNED (written, not fully built) or BUILT, and the line carries no test claim such as "not printed" or "not flashed": results go in the ledger or an open item. **[build]** A superseded or duplicate design is deleted in the commit that lands its replacement, and history keeps it. **[review]**
+- A claim that something is untested, unprinted or unverified lives in one "Not verified" list that names the open item which would settle it, so closing the item forces the edit. When the owner reports a result, every document that carried the claim is updated in the same commit. **[review]**
 - Every API path, result message and `CHANGE ME` key in the firmware is in the documentation. **[build]**
 
 ## 6. Testing
@@ -43,4 +45,4 @@ One device, three outside services (Bambuddy, Spoolman, optional Home Assistant)
 - Use recorded, redacted fixtures for contracts with outside services if a mock server is ever added.
 
 ## 7. Definition of done
-`scripts/check.sh` is green; the open-items row is updated; a ledger row is added when an item is finished; the design doc matches what was built; and the report says what was not verified.
+`scripts/check.sh` is green; the open-items row is updated; a ledger row is added when an item is finished; every design the change touches has its status and its claims re-read and matches what was built; and the report says what was not verified.

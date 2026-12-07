@@ -1,5 +1,5 @@
 # 04: Firmware for the VerticalBuddy scale and SHT31 (OI-26)
-Status: DESIGNED 2026-11-29, from the owner's instruction to update the firmware for the VerticalBuddy add-on (design 03 is the earlier, pillar-based draft; the HX711 now sits in the VerticalBuddy base).
+Status: BUILT 2026-11-29, from the owner's instruction to update the firmware for the VerticalBuddy add-on (the HX711 sits in the VerticalBuddy base; an earlier pillar-based draft was removed and stays in the repository history).
 
 ## 1. Write-up
 **Goal.** Read the spool scale and the SHT31 temperature and humidity sensor, show the spool weight on the Confirm screen, and publish all readings to Home Assistant. No new outside calls, and nothing is written to Bambuddy or Spoolman.

@@ -1,5 +1,5 @@
 # 07: Home screen with Scan spool and Config buttons (OI-30)
-Status: BUILT 2026-12-05 (steps 1 to 4), not flashed or tried on the device. Q1 and Q2 answered the same day. Requested by the owner after first use on VerticalBuddy: the next step was not obvious (scale calibrated, but no clear way to start weighing a spool).
+Status: BUILT 2026-12-05 (steps 1 to 4); Q1 and Q2 were answered the same day. Requested by the owner after first use on VerticalBuddy: the next step was not obvious (scale calibrated, but no clear way to start weighing a spool).
 
 ## 1. Write-up
 

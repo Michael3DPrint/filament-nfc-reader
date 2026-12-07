@@ -1,8 +1,7 @@
 # Design 10: the remaining items of VerticalBuddy
 
-Status: designed first, then modeled (section 11). Nothing here is printed or tested on real parts. Basis: design 09 (sections 9, 20, 25 to 33), the v6 CAD in `cad/`, and a ray scan of the owner's body mesh (`Case_Body_assembled.stl`, rays from the rear at y = 100 toward the front, run this session). Open measurements are listed per item and again at the end.
+Status: BUILT (designed first, then modeled, section 11). Basis: design 09 (sections 9, 20, 25 to 33), the v6 CAD in `cad/verticalbuddy/`, and a ray scan of the owner's body mesh (`Case_Body_assembled.stl`, rays from the rear at y = 100 toward the front). Open measurements are listed per item and again at the end.
 
-Update 2026-12-06: the owner reported that VerticalBuddy has been printed, assembled and tested and that it works. No measurements or fit results were reported, so the numbers and "not printed" statements below are the design record, not test results.
 
 ## 1. What is left
 
