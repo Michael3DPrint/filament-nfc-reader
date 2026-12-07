@@ -6,7 +6,8 @@ Checks that every screen uses the shared pieces instead of its own copy:
   2. the three colors station.h repeats equal their substitutions;
   3. every page sets the current screen in on_load, with a name from station_core.h;
   4. nothing asks a page whether it is showing (is_showing); the Screen value is the one source;
-  5. sub-screen headers and bottom-row buttons come from common/parts/.
+  5. sub-screen headers and bottom-row buttons come from common/parts/;
+  6. the Scan screen clears the reader's remembered tag when it opens (design 05, Q6).
 Exits 1 with one line per problem.
 """
 import re
@@ -33,6 +34,10 @@ for f in sorted(common.rglob("*.yaml")):
             problems.append(f"{rel}: text_font names a size, use f_value, f_main, f_support or f_caption")
         if "is_showing" in code:
             problems.append(f"{rel}: asks a page if it is showing, use station::st().screen")
+
+# 6: the screen that waits for a tag forgets the last one, so a tag already on the reader is read.
+if "forget_last_tag" not in (common / "pages" / "scan.yaml").read_text():
+    problems.append("common/pages/scan.yaml: on_load must call station::forget_last_tag (design 05, Q6)")
 
 # station.h repeats three colors; they must match.
 h = (root / "station.h").read_text()

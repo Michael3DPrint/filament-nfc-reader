@@ -91,6 +91,7 @@ Read from the firmware as built (`nfc.yaml`, `scripts-requests.yaml`, `scripts-s
 - Q3: the empty weight editor saves to the spool, with an optional second save to the brand's default on the vendor (decision 9); there is no save to the filament.
 - Q4: yes, with an extra confirmation (US-14, decision 12), answered on 2026-11-29.
 - Q5: no. The Main screen's tap-a-slot flow does not wait for Loaded; US-10 keeps it as it was.
+- Q6: a screen that waits for a tag clears the reader's remembered UID when it opens, so a tag already on the reader is read at once (decision 10 does the same around a write). Only the Scan screen waits for a tag, so it is the one place; the owner reported 2026-12-06 that a spool left on the reader was not read after tapping a slot. Main does not clear it, so a tag left on the reader does not re-trigger the idle Home Assistant tag event.
 
 ## 2. Wireframes (480 x 320, landscape)
 The rendered mocks in the review are drawn from these.

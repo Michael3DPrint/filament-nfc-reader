@@ -1,7 +1,10 @@
 # Waiting for a tag after a slot was tapped.
 id: scan_page
 on_load:
-  - lambda: station::st().screen = station::Screen::SCAN;
+  - lambda: |-
+      station::st().screen = station::Screen::SCAN;
+      // A tag already on the reader counts as new: the reader skips the last UID until it is lifted.
+      station::forget_last_tag(id(pn532_r));
 widgets:
   - obj:
       align: CENTER

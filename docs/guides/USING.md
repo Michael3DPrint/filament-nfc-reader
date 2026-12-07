@@ -29,7 +29,7 @@ Each slot card shows the slot number and the remaining percent on the first line
 
 <img src="../images/screens/vb-16-scan.png" width="360" alt="Scan screen: hold a tag on the reader"> <img src="../images/screens/vb-15-confirm.png" width="360" alt="Confirm screen with the Spoolman remaining weight and the scale reading">
 
-A failed lookup, or an unknown tag after a tapped slot, goes straight to the Result screen. OK on the Result screen returns to Main.
+The Scan screen reads a tag that is already on the reader at once, so the spool can stay where it is after a tap on a slot. A failed lookup, or an unknown tag after a tapped slot, goes straight to the Result screen. OK on the Result screen returns to Main.
 
 Each build's Main screen is pictured in its own guide, while the Link and Result screens below look the same on both. Every screen picture in these guides is a design mock with invented sample data, drawn to the screen's size and colors, not a photo of the device.
 
