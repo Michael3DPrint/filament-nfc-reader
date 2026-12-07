@@ -10,6 +10,8 @@ echo "== firmware patterns (shared colors, fonts, headers, buttons, screens)"
 python3 -I scripts/check_patterns.py
 echo "== screen layout (inside the screen, no partly overlapping buttons)"
 python3 -I scripts/check_layout.py
+echo "== documents: retired names, duplicate sentences, cited names, overview map"
+python3 -I scripts/check_docs.py
 echo "== every relative Markdown link and image resolves"
 python3 -I scripts/check_links.py
 

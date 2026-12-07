@@ -28,7 +28,7 @@ flowchart LR
   R --> E[ESP32-S3 display board<br/>ESPHome + LVGL]
   W[HX711 scale and SHT31<br/>VerticalBuddy only] --> E
   E -- "GET printer status, spool data, brand weights<br/>POST slot assignment<br/>PATCH weight and tag ID" --> B[Bambuddy]
-  E -- "GET spool list (match tag UID)<br/>PATCH empty spool weight<br/>and brand default" --> S[Spoolman]
+  E -- "GET spool list (match tag UID) and spool names<br/>PATCH empty spool weight<br/>and brand default" --> S[Spoolman]
   B --- S
   E -. "optional tag_scanned event" .-> H[Home Assistant]
 ```

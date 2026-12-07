@@ -38,9 +38,7 @@ filament-nfc-reader/
       bom-reader.md  bom-verticalbuddy.md
       wiring-reader.svg  wiring-verticalbuddy.svg
     design/                     one numbered series for the software and UI
-      01-...08-...  09-repository-layout.md
-      verticalbuddy/            the 14 hardware designs, their own series, numbers unchanged
-    archive/                    superseded documents (was hardware/verticalbuddy/docs/archive)
+      one numbered series; the hardware designs were later condensed into 11-verticalbuddy-hardware.md
     images/                     screens/, plus hardware pictures (was hardware/verticalbuddy/docs/images)
   firmware/                     (was esphome/)
     filament-selector.yaml  verticalbuddy.yaml  station.h  station_core.h  secrets.yaml.example
@@ -54,13 +52,13 @@ filament-nfc-reader/
       src/                      the 14 generator and check scripts, steps.sh
       stl/  3mf/  render/  attach/  template/  ref/
   scripts/                      repository tools only
-    check.sh  check_standards.py  check_patterns.py  vb_sync_check.py  mock_screens.py
+    check.sh  check_standards.py  check_patterns.py  check_layout.py  check_links.py  vb_sync_check.py  mock_screens.py
 ```
 
 ### Decisions and why
 1. **`hardware/` is removed.** What it held is either documentation (goes to `docs/builds`, `docs/reference`) or models (goes to `cad/`). The owner asked for documentation in one place and models in their own.
 2. **Model scripts stay with their model** (`cad/<model>/src/`), because they are the source the STL and 3MF files are built from and they locate their files by relative path. `scripts/` then holds only tools that check or draw the repository.
-3. **Hardware designs keep their own numbering** under `docs/design/verticalbuddy/`. Renumbering would break the `VB-nn` and `design 11` references in ledger rows and documents.
+3. **Hardware designs kept their own numbering** when the layout moved. They were later condensed into design 11, so there is one series.
 4. **`esphome/` becomes `firmware/`.** It holds C++ headers and host tests as well as YAML. Alternative rejected: keep `esphome/` (less churn, but the name hides the headers). The ESPHome Builder copy on the owner's machine is unaffected: those files are copied by hand to `/config/esphome/`.
 5. **Status documents stay at `docs/` top level** (`OPEN_ITEMS.md`, `TASK_LEDGER.md`, the standards and the guide), because `CLAUDE.md` and the ledger refer to them by those paths.
 
@@ -106,7 +104,7 @@ Done when: `scripts/check.sh` passes, including the new link check, and a search
 1. Hygiene and a safety net: remove the tracked `.pyc`, add `.gitattributes`, and add a check to `scripts/check.sh` that every relative Markdown link and image resolves (it passes on the current layout, so it can prove the later moves).
 2. Move `esphome/` and `tests/` to `firmware/`; fix includes, `check.sh`, `check_standards.py`, `standards.json` and every document that names the old paths.
 3. Move `hardware/case` and `hardware/verticalbuddy/cad` to `cad/`; fix script paths; rebuild outputs; manifest passes.
-4. Move documentation into `docs/guides`, `builds`, `reference`, `design/verticalbuddy`, `archive` and `images`; fix every link; update the overview's document map and `DOCUMENTATION_GUIDE.md`.
+4. Move documentation into `docs/guides`, `builds`, `reference`, `design/verticalbuddy`, `archive` and `images` (`design/verticalbuddy` and `archive` were removed when the hardware designs were condensed into design 11); fix every link; update the overview's document map and `DOCUMENTATION_GUIDE.md`.
 5. Remove the empty `hardware/` directory; update `CLAUDE.md`, `README.md`, the overview, the documentation guide, the standards documents and `.gitignore`; search for every old path.
 
 Not checked: whether GitHub's rendering of the moved Markdown still resolves relative image paths (checked after step 4 by opening the pages).

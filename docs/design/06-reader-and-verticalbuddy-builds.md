@@ -4,7 +4,7 @@ Status: BUILT 2026-11-29 (steps 1 to 5), from the owner's request that the origi
 ## 1. Write-up
 
 ### Goal
-The plain reader (display board, PN532, printed case in `cad/reader-case`) gets every design 05 feature that does not need the scale or the SHT31: open a spool by scanning it, link and write a new tag, rewrite a linked tag, assign from a scan with the Loaded step, and set a spool's empty weight by typing it. VerticalBuddy keeps everything. Both units live in this repository and build from the same code, so a fix lands on both: one option without the scale (the reader), one with it (VerticalBuddy).
+The plain reader (display board, PN532, printed case in `cad/reader-case`) gets every design 05 feature that does not need the scale or the SHT31: open a spool by scanning it, link and write a new tag, rewrite a linked tag, assign from a scan with the Loaded into AMS step, and set a spool's empty weight by typing it. VerticalBuddy keeps everything. Both units live in this repository and build from the same code, so a fix lands on both: one option without the scale (the reader), one with it (VerticalBuddy).
 
 ### User stories
 
@@ -12,7 +12,7 @@ The plain reader (display board, PN532, printed case in `cad/reader-case`) gets 
 |---|---|---|
 | US-15 | As the owner, I want the reader to open a spool when I scan it with no slot selected, so that it works like VerticalBuddy without a scale. | The Spool screen shows name, material, color, Spoolman's remaining weight and label weight, and the empty spool weight with its source. It has Write tag and Assign. No gross, net, Zero or Save weight. |
 | US-16 | As the owner, I want to link and write a new tag on the reader, so that I can tag spools at either unit. | Same Link list, write, check, retry once and link as design 05 US-8, with the same messages. |
-| US-17 | As the owner, I want Assign on the reader to wait for Loaded, so that both units behave the same. | Pick slot, then Load: "Load the spool into slot N, then tap Loaded." No scale line. Nothing is sent until Loaded. |
+| US-17 | As the owner, I want Assign on the reader to wait for Loaded into AMS, so that both units behave the same. | Pick slot, then Insert into AMS: "Insert the spool into slot N, then tap Loaded into AMS." No scale line. Nothing is sent until Loaded into AMS. |
 | US-18 | As the owner, I want to set a spool's empty weight on the reader by typing it, so that I can fix a record without opening Spoolman. | The Empty weight screen opens straight on Type it (number pad and the brand's catalog choices). New spool, and with it the "Also save as the brand default" box, is not shown, because it needs the scale (design 05 offers the box on New spool only). Same request and messages as design 05 US-12. |
 | US-19 | As the owner, I want the reader's Main screen to use the space the scale bar and shelf reading took, so that the slots are easier to read. | Header shows AMS temperature and humidity only. The four slot cards fill the screen below it. No Scale button. |
 | US-20 | As the owner, I want VerticalBuddy to behave exactly as design 05 says after the split, so that nothing I already have changes. | The VerticalBuddy build validates and its generated code compiles (host syntax check) after the split, and every design 05 screen is still reachable. |
@@ -21,7 +21,7 @@ The plain reader (display board, PN532, printed case in `cad/reader-case`) gets 
 ### Decisions and why
 1. **Two top-level firmware files, one shared body.** `firmware/filament-selector.yaml` (the reader) and `firmware/verticalbuddy.yaml` (VerticalBuddy) hold only their substitutions, device name and a `packages:` list. The shared screens, scripts and NFC handling move to `firmware/common/station.yaml`; the HX711 and SHT31 move to `firmware/common/scale-sht31.yaml`, which only VerticalBuddy includes. ESPHome packages are the supported way to share configuration between devices, and the two C++ headers are already shared. Copying the 2,400-line file was rejected: every later fix would have to be made twice.
 2. **Shared code never names a sensor.** A lambda that mentions `id(scale_g)` does not compile on a unit without the sensor. So the scale package writes its readings into globals that the shared body owns (gross grams, stable flag, raw reading, shelf temperature and humidity), and the shared code reads only those. With no scale package, they stay at "no reading".
-3. **A `has_scale` substitution switches the scale screens off.** `"true"` in `verticalbuddy.yaml`, `"false"` in `filament-selector.yaml`. Lambdas test it (`if (${has_scale})`), so the compiler drops the dead branch. It hides the shelf reading, the scale bar and Scale button, the Spool screen's gross, net, Zero and Save weight, the New spool tab, the Confirm screen's weight line and the Load screen's scale line, and changes the Load text. Widget positions that differ (the taller slot cards) come from substitutions.
+3. **A `has_scale` substitution switches the scale screens off.** `"true"` in `verticalbuddy.yaml`, `"false"` in `filament-selector.yaml`. Lambdas test it (`if (${has_scale})`), so the compiler drops the dead branch. It hides the shelf reading, the scale bar and Scale button, the Spool screen's gross, net, Zero and Save weight, the New spool tab, the Confirm screen's weight line and the Insert into AMS screen's scale line, and changes its text. Widget positions that differ (the taller slot cards) come from substitutions.
 4. **Device names.** The reader keeps `filament-selector`, so the reader already in Home Assistant stays the same device. VerticalBuddy becomes `verticalbuddy`. See Q1: if the one display board moves from the reader case into VerticalBuddy, Home Assistant will see a new device.
 5. **VerticalBuddy moves into this repository** as `cad/verticalbuddy/` and `docs/builds/verticalbuddy*.md` (the layout of design 09), next to the reader's `cad/reader-case/`. The owner asked for one repository with two options on 2026-11-29. The folder is about 38 MB and 212 files today (measured on the owner's Mac), not under git.
    - **Kept as it is inside the folder:** `cad/` (scripts, `stl/`, `3mf/`, `attach/`, `template/`, `ref/`, `render/`) and `docs/` (BOM, build instructions, display board data, images, its design history, now condensed into design 11). Its scripts use paths relative to their own folder, so they keep working after the move; `scripts/vb_sync_check.py` and the paths it checks are re-pointed.
@@ -82,30 +82,8 @@ Spool (reader)
 +------------------------------------------------------------------+
 ```
 
-## 3. Flowchart (reader; VerticalBuddy is design 05 section 3)
-
-```mermaid
-flowchart TD
-  M["Main<br/>AMS climate, 4 slots"] -- "tap a slot" --> S["Scan"]
-  S -- "known tag" --> C["Confirm"] -- "Confirm, one request" --> R["Result"]
-  S -- "unknown tag or failed" --> R
-  M -- "scan, no slot" --> L{"Spoolman lookup"}
-  L -- "known tag" --> SP["Spool<br/>remaining, empty spool"]
-  L -- "unknown tag" --> LK["Link"]
-  L -- "failed" --> R
-  SP -- "tap Empty spool line" --> EW["Empty weight<br/>Type it only"]
-  EW -- "Save, one request" --> SP
-  EW -- "failed" --> R
-  SP -- "Assign" --> PS["Pick slot"] --> LD["Load"]
-  LD -- "Loaded, one request" --> R
-  LD -- "Cancel" --> SP
-  SP -- "Write tag, two confirmations" --> WR["Writing, Checking,<br/>retry once"]
-  LK -- "pick, confirm" --> WR
-  WR --> R
-  R -- "OK" --> M
-  SP -- "back" --> M
-  LK -- "back" --> M
-```
+## 3. Screen flow
+The reader has the same flow as VerticalBuddy without the Scale, Config and weighing steps; see [USING.md](../guides/USING.md) and the reader's guide.
 
 ## 4. Data flow
 Unchanged from design 05 section 4, minus the HX711 and SHT31 lines and the Save weight PATCH on the reader. Inside the firmware:
@@ -144,7 +122,7 @@ Tests: `scripts/check.sh`, `esphome config` on both files, the host syntax compi
 | Check | Result | How |
 |---|---|---|
 | Every story has a step | US-15 to US-19 step 2; US-20 step 1; US-21 step 5; the merge step 4 | Cross-read sections 1 and 5 |
-| Every reader screen has a way back to Main | Yes | Section 3 |
+| Every reader screen has a way back to Main | Yes | USING.md |
 | VerticalBuddy folder size and contents | About 38 MB, 212 files; `cad/verticalbuddy/archive` 18 MB, each 3MF about 5 MB; not a git repository | Listed on the owner's Mac, 2026-11-29 |
 | BOM findings sourced | Both BOMs, `docs/builds/verticalbuddy-assembly.md` (VerticalBuddy), design 05 decision 10 | Read 2026-11-29 |
 | Split does not change VerticalBuddy | The merged configuration of `firmware/verticalbuddy.yaml` (`esphome config --show`) differs from the single file before the split only in the intended places: the bridge globals, the widget ids added for the reader layout, the `${has_scale}` guards and the sensor reads moved to `common/scale-sht31.yaml`. Packages merged the `globals:` and `script:` lists from both files. | Diff of the two validated configurations, 2026-11-29 |

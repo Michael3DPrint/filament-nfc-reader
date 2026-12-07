@@ -15,7 +15,7 @@ A section that does not apply (a hardware or repository design has no screen) sa
 - Lambdas: keep decisions (tag-UID normalization, response parsing) in small, separately readable blocks. Pure logic that can move out of the YAML into a testable header should. **[review]**
 
 ## 2. Architecture
-One device, three outside services (Bambuddy, Spoolman, optional Home Assistant). The device makes five writes to them, each sent once after a button press on a screen that shows what will change: the slot assignment (Confirm or Loaded), the spool weight and the tag link (Bambuddy), and the spool's empty weight and the brand's default empty weight (Spoolman). Writing an NFC tag is a sixth, local write, made only after a confirmation (two for a tag that is already linked) and checked by reading the tag back. Design 05 records why each was added; the owner asked for them on 2026-11-29.
+One device, three outside services (Bambuddy, Spoolman, optional Home Assistant). The device makes five writes to them, each sent once after a button press on a screen that shows what will change: the slot assignment (Confirm or Loaded into AMS), the spool weight and the tag link (Bambuddy), and the spool's empty weight and the brand's default empty weight (Spoolman). Writing an NFC tag is a sixth, local write, made only after a confirmation (two for a tag that is already linked) and checked by reading the tag back. Design 05 records why each was added; the owner asked for them on 2026-11-29.
 
 ## 3. Resilience and operations
 - Every network call has a timeout. Retry only idempotent reads, bounded, with backoff. **Never retry a write to Bambuddy or Spoolman.** The tag write is the one exception: it is retried once, because the read-back proves whether the first attempt worked and a second write to the same tag repeats the same bytes.
@@ -25,7 +25,7 @@ One device, three outside services (Bambuddy, Spoolman, optional Home Assistant)
 
 ## 4. Security and privacy
 - Secrets only in `firmware/secrets.yaml` (git-ignored), referenced with `!secret`. **[build: check_standards.py, check.sh]**
-- Server addresses, WiFi names and serial numbers of the owner's setup never appear in the repository; use `YOUR-...-HOST` placeholders. A private network address in a text file fails the build (the documented example `192.168.1.50` is allowed); WiFi names and serial numbers are caught in review. **[build, review]**
+- Server addresses, WiFi names and serial numbers of the owner's setup never appear in the repository; use `YOUR-...-HOST` placeholders. A private network address in a text file fails the build (the documented example `192.168.1.50` is allowed); WiFi names and serial numbers are caught in review. The owner's own pii-guard commit hook (allowlist `.pii-guard-allow`) is not part of this repository and was not checked here. **[build, review]**
 - Plain HTTP on a trusted LAN only; do not expose the services to the internet. **[review]**
 - Writes to the owner's systems are never sent as a "test": use `esphome config` or a local mock server and ask the owner to flash and try.
 - Print-project files (`.3mf`) carry no Bambu account id; the build fails on a non-empty `DesignerUserId` or user id field. **[build]**
@@ -38,6 +38,7 @@ One device, three outside services (Bambuddy, Spoolman, optional Home Assistant)
 - A design doc has a lifecycle. Its first `Status:` word is DESIGNED (written, not fully built) or BUILT, and the line carries no test claim such as "not printed" or "not flashed": results go in the ledger or an open item. **[build]** A superseded or duplicate design is deleted in the commit that lands its replacement, and history keeps it. **[review]**
 - A claim that something is untested, unprinted or unverified lives in one "Not verified" list that names the open item which would settle it, so closing the item forces the edit. When the owner reports a result, every document that carried the claim is updated in the same commit. **[review]**
 - Every API path, result message and `CHANGE ME` key in the firmware is in the documentation. **[build]**
+- One name for each thing, one home for each fact. A name the firmware retired is listed under `retired_terms` in `standards.json` and fails the build if a document uses it; a sentence of 70 or more characters repeated in two documents fails; a BUILT design carries no flowchart (the flow lives in `docs/guides/USING.md`); a file path or code name a document cites must exist, or be listed under `doc_token_ok` with a reason. When a name changes, add the old one to `retired_terms` in the same change. **[build: check_docs.py]**
 - No em dash in any text file (the owner's writing preference). **[build]**
 
 ## 6. Testing

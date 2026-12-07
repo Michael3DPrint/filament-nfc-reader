@@ -9,5 +9,45 @@
   ],
   "line_limit_allowlist": {
     "firmware/station_core.h": "The tested logic header is one file so that a builder copies two headers into the ESPHome Builder folder; a split would add a third file to that step (owner's flashing procedure, docs/guides/SETUP.md)."
+  },
+  "retired_terms": [
+    {
+      "pattern": "\\bLoad screens?\\b",
+      "use": "Insert into AMS"
+    },
+    {
+      "pattern": "\\bLoaded\\b(?! into AMS)",
+      "use": "Loaded into AMS"
+    }
+  ],
+  "claude_md_max_lines": 60,
+  "duplicate_ok": [],
+  "doc_token_ok_prefixes": [
+    "backend/",
+    "spoolman/",
+    "api/v1/",
+    "database/"
+  ],
+  "doc_token_ok": {
+    "docs/design/NN-name.md": "placeholder in the design rule",
+    "firmware/secrets.yaml": "the owner's private file, git-ignored by design",
+    "secrets.yaml": "the owner's private file, git-ignored by design",
+    "can_manage_inventory": "Bambuddy source field name, outside this repository",
+    "can_read_status": "Bambuddy source field name, outside this repository",
+    "spoolman_inventory.py": "Bambuddy source file, outside this repository",
+    "allow_archived": "Spoolman query parameter, outside this repository",
+    "get_mifare_ultralight_buffer_size": "ESPHome source function, outside this repository",
+    "inventory_changed": "Bambuddy source name, outside this repository",
+    "pn532.h": "ESPHome source file, outside this repository",
+    "disabled_by_default": "ESPHome option named in a rejected alternative",
+    "style_definitions": "LVGL option named in an audit finding, deliberately not used",
+    "scale_enabled": "removed key named in the design that removed it",
+    "grams_from_raw": "removed function named in design 12",
+    "save_block_reason": "removed function named in design 12",
+    "Case_Body_assembled.stl": "the owner's retired mesh, no longer in the repository (display board guide)",
+    "filament_nfc_v20_rigid_parts.3mf": "file the reader case script generates; not committed",
+    "case-design-notes.md": "owner's notes in the Claude project, not in the repository",
+    "working-build-notes.md": "owner's notes in the Claude project, not in the repository",
+    "docs/BOM.md": "old path named in the layout move (design 09)"
   }
 }

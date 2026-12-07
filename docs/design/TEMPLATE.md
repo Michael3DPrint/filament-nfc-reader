@@ -10,7 +10,7 @@ Goal, decisions and why, alternatives rejected, risks, open questions.
 (ASCII)
 ```
 
-## 3. Flowchart (include error and empty paths)
+## 3. Flowchart (include error and empty paths; when the design is BUILT, replace it with a link to docs/guides/USING.md)
 ```
 (ASCII)
 ```

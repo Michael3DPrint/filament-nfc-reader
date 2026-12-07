@@ -22,7 +22,7 @@ Each point says where it was read. "Vendor page" is the display board's product 
 - Latest stable releases on 2026-11-14: ESPHome 2026.10.2 (PyPI), Bambuddy v1.3.1, Spoolman v0.27.1 (GitHub releases).
 
 **Read from the firmware, not from any outside source**
-- Poll every 5 s for status and every 1 s for NFC, 10 s HTTP timeout, 65536-byte buffer for status and for the spool list, 4096 bytes for the assignment reply. Source: `firmware/filament-selector.yaml`.
+- Poll every 5 s for status and every 1 s for NFC, 10 s HTTP timeout, 65536-byte buffer for status and for the spool list, 4096 bytes for the assignment reply. Source: the firmware as of 2026-11-14 (since split into `firmware/common/`).
 - The lookup skips archived spools, takes the first spool whose `extra.tag` matches, and shows these messages: "Lookup failed: HTTP <code>", "Lookup failed: no connection to Spoolman", "Lookup failed: bad reply", "Unknown tag" plus the UID, "Assigned to slot N", "Assign failed: HTTP <code>", "Assign failed: no connection to Bambuddy". Source: same file.
 
 **Not found, so not to be claimed**
@@ -61,47 +61,10 @@ Each point says where it was read. "Vendor page" is the display board's product 
 - Soldering is required for this build, so the iron and solder move to the BOM's required list.
 
 ## 2. Wireframe (README outline after the change)
-```
-Filament Selector
-  what it does (4 steps)                      unchanged
-  How it works
-     architecture diagram                     unchanged
-     screen flow diagram                      NEW
-  What you need  hardware / wiring / software unchanged (wiring and versions done)
-  Setup (7 steps)                            step 5 points to the numbered flash steps
-  What to change and where                    unchanged
-  Tagging a spool                             + request body, how to find the spool id
-  Good to know + link to docs/reference/API.md          NEW  (short list; the tables live in docs/reference/API.md)
-  Flashing notes                              reworked into numbered first-flash steps
-  Without Home Assistant                      unchanged
-  Troubleshooting                             + 2 rows
-  Limitations                                 unchanged
-```
+Superseded as built: the README was later cut to a short overview that links to the guides (designs 06 and 09), so the outline that was planned here no longer applies. The setup, tagging and flashing steps are in [SETUP.md](../guides/SETUP.md), the screens in [USING.md](../guides/USING.md).
 
-## 3. Flowchart: screen flow (to be drawn in the README, including error paths)
-```
-Main (4 slot cards, refresh every 5 s)
-  | tap a slot
-  v
-Scan ("Hold a spool tag on the reader") --Cancel--> Main
-  | tag read
-  v
-GET Spoolman /api/v1/spool
-  |-- no connection ------------> Result "Lookup failed: no connection to Spoolman"
-  |-- HTTP not 200 -------------> Result "Lookup failed: HTTP <code>"
-  |-- reply not JSON array -----> Result "Lookup failed: bad reply"
-  |-- no spool has this tag ----> Result "Unknown tag" + UID   (archived spools do not count)
-  v found (first match)
-Confirm ("Assign spool #N (material) to slot S?", color swatch) --Cancel--> Main
-  | Confirm
-  v
-POST Bambuddy .../slot-assignments   (one attempt, no retry)
-  |-- no connection ------------> Result "Assign failed: no connection to Bambuddy"
-  |-- HTTP 2xx -----------------> Result "Assigned to slot S"
-  |-- other HTTP ---------------> Result "Assign failed: HTTP <code>"
-Result --OK--> Main (and an immediate status refresh)
-Idle scan (no slot selected): log the UID; send tag_scanned to Home Assistant if enabled
-```
+## 3. Screen flow
+The screen flow is built; its diagrams live in [USING.md](../guides/USING.md).
 
 ## 4. Data flow
 ```
@@ -124,4 +87,4 @@ Confirm -> ESP32 -> POST Bambuddy slot-assignments -> Bambuddy checks the spool 
 | `docs/reference/API.md` drifts from the firmware | New check in `scripts/check.sh`: every `/api/v1/...` path in the YAML is in `docs/reference/API.md` |
 | A claim is wrong because a source was misread | Each API row cites the upstream route in the ledger row; owner flashes and tries the flow |
 | Flash steps untested on hardware | Written as the vendor's procedure with its source named; the ledger row says it was not run here |
-| Mermaid fails to render | Render check by eye on GitHub preview; ASCII version stays in this design doc |
+| Mermaid fails to render | Render check by eye on GitHub preview |

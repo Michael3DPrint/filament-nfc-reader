@@ -35,6 +35,8 @@ pn532_i2c:
                   lambda: |-
                     using station::Screen;
                     const Screen s = station::st().screen;
+                    // The question screens (Insert into AMS, write and rewrite) ignore tags: a spool being loaded is not replaced.
+                    if (s == Screen::ASK) return false;
                     return id(selected_slot) > 0 || s == Screen::MAIN || s == Screen::SCAN ||
                            s == Screen::SPOOL || s == Screen::RESULT || s == Screen::LINK;
                 then:

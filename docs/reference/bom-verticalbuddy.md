@@ -9,7 +9,7 @@ This is the full list for building VerticalBuddy from scratch. It shares the dis
 | 1 | LCDWiki ES3C40P 4.0" ESP32-S3 display board | Data in `docs/builds/verticalbuddy-display-board.md`. |
 | 1 | PN532 NFC module V3, I2C mode | Switch 1 ON, switch 2 OFF. |
 | 1 | AITRIP 5 kg single-point bar load cell with HX711 board | Cell body 75 x 12.7 x 12.7 mm (seller table). HX711 board 34 x 20.5 mm; its two corner holes (about 3.0 mm, read from a photo; the author's board fit the printed pins) take the printed pins. |
-| 1 | GY-SHT31-D temperature and humidity breakout | Shares the PN532 I2C bus (address 0x44 against 0x24). Board size, hole and pads are assumed in the CAD. |
+| 1 | GY-SHT31-D temperature and humidity breakout | Shares the PN532 I2C bus (address 0x44 against 0x24). |
 | 1 | USB-C cable and 5 V supply | Cable exits the +x side of the body. |
 | 1 per spool | NTAG215 sticker (NTAG213 fits with nothing to spare) | On the flange face, about 80 mm from the spool center. Write tag needs an NTAG21x tag or a Mifare Classic 1K with the default key; Bambu factory tags cannot be written. The record is about 144 bytes (calculated, not tried on a tag): an NTAG213 holds exactly that, an NTAG215 holds 504. |
 

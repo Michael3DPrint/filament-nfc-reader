@@ -29,8 +29,6 @@ To set the PN532 to I2C mode, put switch 1 ON and switch 2 OFF, then power-cycle
 
 The reader build has no scale, so its Main screen has no shelf reading and no Config button (Scan spool takes the full width), its Spool screen shows the remaining weight Spoolman holds for the spool, and its Empty weight screen offers only Type it. Everything else works as described in [USING.md](../guides/USING.md).
 
-These pictures are design mocks with sample data, like every screen picture in these guides.
-
 <img src="../images/screens/reader-01-main.png" width="360" alt="Reader Main screen: AMS climate, four slots and the Scan spool button"> <img src="../images/screens/reader-02-spool.png" width="360" alt="Reader Spool screen: remaining weight from Spoolman">
 
 <img src="../images/screens/reader-03-empty-weight-type-it.png" width="360" alt="Reader Empty weight screen: Type it only"> <img src="../images/screens/reader-04-load.png" width="360" alt="Reader Insert into AMS screen">

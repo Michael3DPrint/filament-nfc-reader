@@ -47,15 +47,15 @@ Twist each bundle loosely (about one twist per 15 mm). A bundle of four 28 AWG s
 
 1. Solder the four wires to the card's 4-pin header pads. Keep joints flat and short. The pocket takes the card up to 6 mm thick at the header.
 2. The wires leave from the front, bottom corner of the card. Dress them straight toward the front.
-3. SDA and SCL cross at the board end: on this build the card was only detected with them swapped (2026-11-14). The green wire (card SDA pad) goes to the board's SCL pin and the white wire (card SCL pad) to the board's SDA pin. Confirm with the I2C scan (A8).
-4. Board end, I2C socket P4 (1.25 mm, BOM and vendor wiki): pin 1 = 3V3, 2 = GND, 3 = SCL, 4 = SDA. Red to pin 1, black to pin 2, green (from the card SDA pad) to pin 3, white (from the card SCL pad) to pin 4.
+3. SDA goes to SDA and SCL to SCL, as wired on the owner's build (reported 2026-12-06). Confirm with the I2C scan (A8).
+4. Board end, I2C socket P4 (1.25 mm, BOM and vendor wiki): pin 1 = 3V3, 2 = GND, 3 = SCL, 4 = SDA. Red to pin 1, black to pin 2, white (from the card SCL pad) to pin 3, green (from the card SDA pad) to pin 4.
 
 ### A6. SHT31 splice
 
 1. About 60 mm from the card end of the PN532 bundle (the point where the bundle reaches the start of the lane), strip a 3 mm window on each wire, staggering the four windows by 5 mm. **Verify** the distance on the real harness: it is the modeled path from the card's wire exit to the lane start (about 57 to 60 mm), not a measured one.
 2. Solder each SHT31 spur wire to the PN532 wire of the same color: red to 3V3, black to GND, green to the wire from the card SDA pad, white to the wire from the card SCL pad. Heat shrink each splice separately.
 3. SHT31 end: solder the four spur wires to the board's VIN, GND, SDA and SCL pads. Pad order and which edge carries them were assumed (pads on the +x end of the board); read the board's silkscreen. Leave ADDR and ALERT open (address 0x44).
-4. The SDA and SCL crossing on this build is unexplained: it is not known whether the card's pad labels or the P4 labels are the swapped ones. The splice above follows the card's pad labels. If the I2C scan (A8) finds the PN532 but not the SHT31, swap the SDA and SCL wires at the SHT31 pads.
+4. The splice follows the card's pad labels. If the I2C scan (A8) finds the PN532 but not the SHT31, swap the SDA and SCL wires at the SHT31 pads.
 
 ### A7. HX711 end and cell
 
@@ -74,7 +74,7 @@ Twist each bundle loosely (about one twist per 15 mm). A bundle of four 28 AWG s
 
 ## Part B. Print and prepare the parts
 
-1. Print from `cad/verticalbuddy/stl/` (or the four-plate `cad/verticalbuddy/3mf/VerticalBuddy.3mf`, which is not opened in Bambu Studio):
+1. Print from `cad/verticalbuddy/stl/` (or the four-plate `cad/verticalbuddy/3mf/VerticalBuddy.3mf`, which this repository checks by extents only, see Print settings):
    - `Body_Merged`: the display body from the repo's `build_case.py`, trimmed at y = 68.0 and fused with the base, with the four screen pegs and the snap grooves. It prints as one part, floor down. `Base.stl` is already inside it, so do not print that separately. The owner mesh `Case_Body_assembled.stl` has no snap grooves and is not used (see `docs/builds/verticalbuddy-display-board.md`).
    - `Cap_Front` and `Cap_Rear`, each on its side (the x axis up).
    - `Side_Plate_R` and `Side_Plate_L`, outer face down.
@@ -164,7 +164,7 @@ The owner reported on 2026-12-06 that the build was assembled and tested. The li
 
 ## Print settings (baked into `cad/verticalbuddy/3mf/VerticalBuddy.3mf`)
 
-Open the 3MF in Bambu Studio. It has four plates and no supports anywhere, and it was built on the saved project settings template. The owner reported on 2026-12-06 that the build was printed, so it has been opened and sliced; no slicing or plate-fit results were recorded. The repository's own check is by extents only (largest part 125.8 x 215.0 mm). The filament preset in the file is the owner's saved "Polymaker PLA Pro Black @Bambu Lab X2D 0.4 nozzle". Change the color there if the spool is not black.
+Open the 3MF in Bambu Studio. It has four plates and no supports anywhere, and it was built on the saved project settings template. The owner reported on 2026-12-06 that the build was printed, from this file or from the two-plate copy beside it (`VerticalBuddy-condensed.3mf`); which was not recorded, and no slicing or plate-fit results were recorded. The repository's own check is by extents only (largest part 125.8 x 215.0 mm). The filament preset in the file is the owner's saved "Polymaker PLA Pro Black @Bambu Lab X2D 0.4 nozzle". Change the color there if the spool is not black.
 
 | Setting | Value | Source |
 |---|---|---|

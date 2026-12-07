@@ -51,7 +51,7 @@ Other files link to the home instead of repeating the fact.
 | A printed file or a print setting | The tables in `docs/builds/reader-case.md`, and the BOM if fastener sizes change |
 | A minimum or tested software version | The software table and tested-versions sentence in `docs/guides/SETUP.md`, and the header of `docs/reference/API.md` |
 | A new feature or a changed behavior | A design document first, listed in the overview's document map |
-| A design finished, replaced or duplicated | Its `Status:` word (DESIGNED to BUILT); a superseded design is deleted in the same commit as its replacement; the overview row |
+| A design finished, replaced or duplicated | Its `Status:` word (DESIGNED to BUILT); its flowchart is replaced by a link to `docs/guides/USING.md`; a superseded design is deleted in the same commit as its replacement; the overview row |
 | The owner reports a test, print or flash result | The open item, the ledger row, and every document that said it was untested, unprinted or unverified (search for the claim) |
 | Anything finished | A ledger row, and remove it from the open-items list |
 | A rule or a check | The rule in `docs/ENGINEERING_STANDARDS.md`, its summary in `CLAUDE.md`, the list under "Enforced by the build" in this guide, and the check script itself, in one commit |
@@ -95,6 +95,7 @@ Generated files go to their folder (STLs to `cad/verticalbuddy/stl/`, the projec
 `scripts/check.sh` runs these checks and stops on the first failure. A check that cannot run is a failure.
 - `scripts/check_standards.py`: a finished open item has a ledger row; every design document is in the overview's document map and opens with `Status: DESIGNED` or `Status: BUILT` with no test claim in it; live documents carry no test counts, commit hashes or line citations; source files stay within the line limit; no secret, private network address or em dash in a text file; no Bambu account id in a `.3mf`.
 - `scripts/check_patterns.py` and `scripts/check_layout.py`: screens use the shared colors, fonts, header, button and slot-card parts, and no widget lies off the 480 x 320 screen or overlaps another button partly.
+- `scripts/check_docs.py`: no retired name (`retired_terms` in `standards.json`); no sentence of 70 or more characters in two documents; no flowchart in a BUILT design (the screen flow lives in `docs/guides/USING.md`); every file path or code name a document cites in backticks exists in the repository (outside or historical names are listed with a reason under `doc_token_ok`); every document is in the overview map; `CLAUDE.md` stays under its line limit; a check that examines nothing fails.
 - `scripts/check_links.py`: every relative link and image resolves.
 - A document cites a line number (a search over the guides).
 - A `/api/v1/` path, a result message or a `CHANGE ME` key in the firmware is missing from `docs/reference/API.md`, `docs/guides/USING.md` or the setup guides; the host tests of the station logic fail; `firmware/secrets.yaml` is tracked.

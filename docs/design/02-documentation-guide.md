@@ -33,9 +33,10 @@ change made
 
 ## 4. Data flow
 ```
-firmware/filament-selector.yaml --paths--> docs/reference/API.md
-                               --messages, CHANGE ME keys--> README.md
-scripts/check.sh reads all three and fails on a mismatch
+firmware/ --paths--> docs/reference/API.md
+          --messages--> docs/guides/USING.md
+          --CHANGE ME keys--> docs/guides/SETUP.md (or the VerticalBuddy guide)
+scripts/check.sh reads the firmware and the documents and fails on a mismatch
 ```
 
 ## 5. Steps

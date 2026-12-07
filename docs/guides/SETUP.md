@@ -52,7 +52,7 @@ The first two tables name values in `firmware/secrets.yaml` or in your build's u
 |---|---|---|
 | `assign_path` and `assign_id_field` | unit file | The defaults assign a Spoolman spool. If your spools live in Bambuddy's own inventory, use `/api/v1/inventory/assignments` and `spool_id`, and change the tag lookup too, because it searches Spoolman. |
 | `ams[0]` in the status parser | `common/scripts-requests.yaml` | The parser reads the first AMS unit. Change the index to read a different unit. |
-| `root["ams_id"] = 0` in the assignment request | `common/scripts-requests.yaml` | Must match the unit chosen in the `ams[0]` row. Slots are `tray_id` 0 to 3. |
+| `root["ams_id"] = 0` in the assignment request, and `ams != 0` in `slot_spool_ids` | `common/scripts-requests.yaml`, `station_core.h` | Both must match the unit chosen in the `ams[0]` row. Slots are `tray_id` 0 to 3. |
 | `rotation: 90` | `common/screens.yaml` | Use `270` if the screen is upside down. |
 | `invert_colors: true` | `common/hardware.yaml` | Remove it if black and white are swapped on your panel. |
 | `max_response_buffer_size` (status and spool lookup) | `common/scripts-requests.yaml` | 65536 bytes fits roughly 80 spools by the author's estimate. Raise it if you have more. |
@@ -68,7 +68,7 @@ The easy way is on the device: with no slot selected, hold the new tag on the re
 
 By hand:
 
-1. Scan the tag with the unit idle and read its UID from the ESPHome log, for example `Tag UID: 04-A1-B2-C3-D4-E5-F6`.
+1. Scan the tag with the unit idle and read its UID from the ESPHome log line `scanned UID 04A1B2C3D4E5F6` (the example UID is already in the form Spoolman needs).
 2. Store the UID on the spool without separators, for example `04A1B2C3D4E5F6`. You can edit the `tag` field in Spoolman yourself, or use Bambuddy's tag endpoint (request and example in [API.md](../reference/API.md#calls-you-make-once-by-hand)).
 3. If Spoolman has no `tag` field, add a text extra field named `tag` for spools in Spoolman's settings.
 
@@ -94,7 +94,7 @@ The Builder web page lists and edits YAML files only. It cannot upload the two C
 
 1. In Home Assistant, open **Settings, Add-ons, Add-on store**, install **File editor**, start it and turn on **Show in sidebar**.
 2. Open File editor, click the folder icon at the top left, and open `/config/esphome/`. Click the **+** in the file list to create `station.h`, paste in the contents of `firmware/station.h` from this repository, and save. Do the same for `station_core.h`.
-3. If you use the split firmware, create the `common/` and `pages/` folders the same way and copy the files under `firmware/common/` into them, keeping the names. A single merged YAML file needs only the two `.h` files.
+3. Create the `common/` folder the same way, with its `pages/` and `parts/` subfolders, and copy the files under `firmware/common/` into them, keeping the names.
 4. Create `secrets.yaml` in `/config/esphome/` from `firmware/secrets.yaml.example`, then open the Builder, choose the unit file and press **Install**.
 
 The File editor can create and edit files in `/config` but cannot upload binary files; these are all text. If you use the Samba share add-on instead, copy the same files into the `config` share's `esphome` folder from Finder or Explorer. The names must match exactly because the YAML lists them under `includes:`. This procedure was not run end to end; the add-on menus are described from the add-on's documented behavior.

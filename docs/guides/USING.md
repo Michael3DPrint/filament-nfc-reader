@@ -29,7 +29,7 @@ Each slot card shows the slot number and the remaining percent on the first line
 
 <img src="../images/screens/vb-16-scan.png" width="360" alt="Scan screen: hold a tag on the reader"> <img src="../images/screens/vb-15-confirm.png" width="360" alt="Confirm screen with the Spoolman remaining weight and the scale reading">
 
-The Scan screen reads a tag that is already on the reader at once, so the spool can stay where it is after a tap on a slot. A failed lookup, or an unknown tag after a tapped slot, goes straight to the Result screen. OK on the Result screen returns to Main.
+The Insert into AMS screen ignores tags, so a spool on the reader cannot replace the one being loaded. The Scan screen reads a tag that is already on the reader at once, so the spool can stay where it is after a tap on a slot. A failed lookup, or an unknown tag after a tapped slot, goes straight to the Result screen. OK on the Result screen returns to Main.
 
 Each build's Main screen is pictured in its own guide, while the Link and Result screens below look the same on both. Every screen picture in these guides is a design mock with invented sample data, drawn to the screen's size and colors, not a photo of the device.
 
@@ -46,7 +46,7 @@ The Spool screen shows one spool and offers four actions:
 flowchart LR
   SP["Spool"]
   SP -- "Save weight<br/>(VerticalBuddy)" --> R["Result"]
-  SP -- "Set empty weight" --> EW["Empty weight<br/>type it, or New spool<br/>on VerticalBuddy"]
+  SP -- "Set empty weight,<br/>or tap the Empty spool line" --> EW["Empty weight<br/>type it, or New spool<br/>on VerticalBuddy"]
   EW -. "Save, back to Spool" .-> SP
   SP -- "Assign" --> PS["Pick slot"]
   PS --> LD["Insert into AMS<br/>insert the spool, tap Loaded into AMS"]
@@ -55,7 +55,7 @@ flowchart LR
   WR --> R
 ```
 
-The Spool, Empty weight and Load screens differ between the builds and are shown in each build's guide. Pick slot is the same on both:
+The Spool, Empty weight and Insert into AMS screens differ between the builds and are shown in each build's guide. Pick slot is the same on both:
 
 <img src="../images/screens/vb-07-pick-slot.png" width="360" alt="Pick slot screen">
 
@@ -66,6 +66,19 @@ The unit writes the spool's data to the tag in the OpenTag3D format, the same by
 <img src="../images/screens/vb-13-rewrite-confirm-1.png" width="360" alt="First confirmation: what is on the tag and what will be written"> <img src="../images/screens/vb-14-rewrite-confirm-2.png" width="360" alt="Second confirmation: Rewrite on the other side">
 
 <img src="../images/screens/vb-11-writing.png" width="360" alt="Writing, then Checking: the tag stays in the holder">
+
+```mermaid
+%%{init: {"flowchart": {"useMaxWidth": false}}}%%
+flowchart TD
+  C["Confirm the write<br/>new tag: once, rewrite: twice"] -- "Write" --> W["Writing, then Checking<br/>the tag stays in the holder"]
+  W -- "read-back matches" --> OK["Written"]
+  W -- "differs or no reply" --> RT["First write failed, rewriting"] --> W2["Write and check once more"]
+  W2 -- "matches" --> OK
+  W2 -- "differs again" --> F["Result: Write failed twice,<br/>nothing linked"]
+  W -- "another tag read" --> F2["Result: A different tag was written,<br/>nothing linked"]
+  OK -- "new tag" --> LN["Link the tag ID in Bambuddy<br/>one request"] --> R["Result"]
+  OK -- "rewrite" --> R
+```
 
 ## Result messages
 

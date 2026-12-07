@@ -1,5 +1,5 @@
 # 05: Station UI: environment, weigh, link tag, assign (OI-28)
-Status: BUILT 2026-11-29, from the owner's request to redesign the touchscreen so the reader and the VerticalBuddy scale work as one station. Design 06 then split the firmware into two builds: this design's screens with the scale and the shelf are `firmware/verticalbuddy.yaml`, and `firmware/filament-selector.yaml` is the reader without them; both include `firmware/common/station.yaml`, so where this design names `filament-selector.yaml` it means that shared body. Builds on design 04 (scale and SHT31 sensors).
+Status: BUILT 2026-11-29, from the owner's request to redesign the touchscreen so the reader and the VerticalBuddy scale work as one station. Design 06 then split the firmware into two builds: this design's screens with the scale and the shelf are `firmware/verticalbuddy.yaml`, and `firmware/filament-selector.yaml` is the reader without them; both include `firmware/common/station.yaml`, so where this design names `filament-selector.yaml` it means that shared body. Builds on the scale and SHT31 sensors in `firmware/common/scale-sht31.yaml`.
 
 ## 1. Write-up
 
@@ -19,7 +19,7 @@ Each story lists what must be true when it is done. Error cases are part of the 
 | US-6 | As the owner, I want to save the measured remaining weight to Spoolman, so that inventory matches the real spool. | Save is enabled only when the scale is calibrated, the reading is stable, an empty spool weight exists on the spool, filament or vendor, and the gross weight is not below that empty weight ("Lighter than the empty spool: zero the scale with nothing on it", added during the build so a scale zeroed with a spool on it cannot save a negative net). The screen shows gross, empty weight and net before Save. One request, no retry. Success shows the new remaining weight; failure shows the HTTP code. |
 | US-7 | As the owner, I want to be told why a save is blocked, so that I can fix the record. | No empty spool weight anywhere: "No empty spool weight" with a Set empty weight button (US-12). Reading not stable: Save stays grey with "Settling". Scale not calibrated: "Calibrate the scale first". |
 | US-8 | As the owner, I want to write and link an unknown tag to a spool from the screen, the same way the mybambuddy app does, so that I can tag new spools at the bench and the tag itself says what is on the spool. | An unknown tag opens the Link screen with the newest untagged, unarchived spools (up to 20); if the tag already carries an OpenTag3D record, the screen shows what it says. Tapping a spool asks for confirmation; the tag stays in the holder while the screen shows Writing, then Checking. If the check fails, the screen says "First write failed, rewriting" and tries once more. Only a tag that reads back with the same record is linked, with one request. Messages: "Written" then "Tag written and linked to <spool>", "Tag written, but linking failed: <reason>" (for example "Tag already on spool #N"), "Write failed twice; nothing linked" (with "tag too small or locked?" as the hint). |
-| US-9 | As the owner, I want to assign the spool I just scanned to a slot, then take it off the scale, load it and tap Loaded, so that the slot is only assigned once the spool is really in the AMS. | The Spool screen has Assign; it opens a slot picker; the next screen names the spool and slot and says "Take the spool off the scale, load it into slot N, then tap Loaded", with the live scale reading. Nothing is sent until Loaded; Loaded sends the existing assignment request once; Cancel sends nothing. |
+| US-9 | As the owner, I want to assign the spool I just scanned to a slot, then take it off the scale, load it and tap Loaded into AMS, so that the slot is only assigned once the spool is really in the AMS. | The Spool screen has Assign; it opens a slot picker; the next screen names the spool and slot and says "Take the spool off the scale, load it into slot N, then tap Loaded into AMS", with the live scale reading. Nothing is sent until Loaded into AMS; Loaded into AMS sends the existing assignment request once; Cancel sends nothing. |
 | US-14 | As the owner, I want to rewrite the tag of a spool that is already linked, for example after correcting its color, with an extra confirmation, so that I do not wipe a good tag by accident. | The Spool screen has Write tag. The first confirmation shows what the tag says now and what will be written. A second confirmation says the tag is erased first and is left blank if the write fails; its Rewrite button sits on the opposite side from the first screen's button, so a double tap cannot pass both. The read-back must show the spool's own tag UID; no link request is sent, because the tag is already linked. |
 | US-10 | As the owner, I want the existing tap-a-slot-then-scan flow to keep working, so that nothing I rely on breaks. | Main screen slot tap, scan, Confirm and assign behave as today, including the weight line. |
 | US-12 | As the owner, I want to tell the unit that a new spool holds 1 kg and have it work out the empty spool weight, so that a blocked save can be fixed at the bench without weighing an empty spool or opening Spoolman. | A blocked Spool screen shows Set empty weight; tapping the Empty spool line on any Spool screen opens the same editor. The editor opens on New spool: it shows the gross weight, a label weight (prefilled from Spoolman, else 1,000 g, with 500, 750, 1,000 and 2,000 g choices) and the result, empty = gross - label. Save is enabled only when the reading is stable and the result is between 0 and 1,000 g; otherwise it says why. A second tab, Type it, takes the empty weight in whole grams on a number pad for a spool that is not full. Either way it saves to this spool only and sends one request. Success returns to the Spool screen with the new value shown with the source "spool"; failure shows the HTTP code and changes nothing on screen. |
@@ -33,7 +33,7 @@ Each story lists what must be true when it is done. Error cases are part of the 
 3. **The unit checks the empty spool weight itself.** Bambuddy's weight route falls back to 250 g when no empty weight is stored, and Spoolman's own `measure` falls back to 0 (both read from source). Either would save a wrong number silently. The firmware reads the same three fields from the Spoolman spool record it already fetched and blocks Save when all three are missing (US-7).
 4. **Scale words.** "Zero" means taring the scale. "Empty spool weight" means the spool core weight in Spoolman. The word "tare" is not used on screen, because it means both.
 5. **Calibration moves from substitutions to flash.** The raw empty and raw known readings become globals with `restore_value`, set from the Scale screen. `scale_known_g` stays a substitution, because it is the weight the owner owns. `scale_raw_empty` and `scale_raw_known` stay as first-boot defaults, and `scale_enabled` is removed: the scale counts as calibrated once the stored pair differs.
-6. **Stable reading.** Stable means the last 5 smoothed readings span 2 g or less. The scale sensor publishes one smoothed value per second (design 04: a read every 500 ms, sent every second reading), so the window is about 5 s. A proposal adapted from VerticalBuddy design 02, to tune on the device.
+6. **Stable reading.** Stable means the last 5 smoothed readings span 2 g or less. The scale sensor publishes one smoothed value per second (`scale-sht31.yaml`: a read every 500 ms, sent every second reading), so the window is about 5 s. A proposal adapted from VerticalBuddy design 02, to tune on the device.
 7. **Untagged-spool list.** Taken from the same `GET <spoolman>/api/v1/spool` reply as the tag lookup, filtered on the device to spools with no `extra.tag`, highest id first, first 20 kept. Newest first, because a spool being tagged was usually just added. Archived spools are excluded by Spoolman's default. Changed during the build from a separate `?sort=id:desc&limit=60` request: the lookup already holds the whole list, so a second request would add a call and a failure point without adding data.
 
 8. **Empty spool weight is written to Spoolman directly, on the spool only.** `PATCH <spoolman>/api/v1/spool/{id}`, which applies only the fields sent (`model_dump(exclude_unset=True)`, read from Spoolman 0.27.1 source), so the `extra` fields, including the tag, are untouched.
@@ -70,7 +70,7 @@ Each story lists what must be true when it is done. Error cases are part of the 
      - A failed write on NTAG leaves the tag blank, because the blanking happens first. That matters only for a rewrite (US-14), and the second confirmation says so.
    - **Size:** the record is 126 bytes (3 header, 21 type, 102 payload). ESPHome adds the NDEF wrapper (2 bytes) and terminator (1 byte) and rounds to 16 bytes, giving 144 (calculated from `get_mifare_ultralight_buffer_size`), exactly the user memory of an NTAG213, so NTAG213 fits with nothing to spare; NTAG215 and Mifare Classic 1K fit easily. A tag that is too small is refused after it has been blanked, and shows up as a failed read-back.
    - **Formatting changes Mifare Classic tags:** writing re-keys their sectors to the NDEF keys. That is what the Android format call does too. Bambu factory RFID tags use their own keys and should never be offered: the Link screen is reached only from a tag no spool knows.
-11. **Assigning waits for Loaded.** Spool screen, Assign, Pick slot, then one Load screen that also serves as the confirmation: it names the spool and the slot, shows the live scale reading, and has Loaded and Cancel. Only Loaded sends the assignment (`POST .../slot-assignments`, unchanged). The owner asked for this order on 2026-11-29: take the spool off the scale, put it in the AMS, then tap Loaded. The Main screen's tap-a-slot flow (US-10) is unchanged.
+11. **Assigning waits for Loaded into AMS.** Spool screen, Assign, Pick slot, then one Insert into AMS screen that also serves as the confirmation: it names the spool and the slot, shows the live scale reading, and has Loaded into AMS and Cancel. Only Loaded into AMS sends the assignment (`POST .../slot-assignments`, unchanged). The owner asked for this order on 2026-11-29: take the spool off the scale, put it in the AMS, then tap Loaded into AMS. The Main screen's tap-a-slot flow (US-10) is unchanged.
 12. **Rewriting a linked tag takes two confirmations (US-14).** A wrong rewrite can blank a good tag, so the bar is higher than for a blank tag. The second confirmation's button is placed away from the first's, and the read-back must show the spool's own UID.
 
 ### Alternatives rejected
@@ -90,8 +90,9 @@ Read from the firmware as built (`nfc.yaml`, `scripts-requests.yaml`, `scripts-s
 - Q2: the Link list shows the 20 newest untagged spools (`untagged(arr, 20)`); a longer list would need paging.
 - Q3: the empty weight editor saves to the spool, with an optional second save to the brand's default on the vendor (decision 9); there is no save to the filament.
 - Q4: yes, with an extra confirmation (US-14, decision 12), answered on 2026-11-29.
-- Q5: no. The Main screen's tap-a-slot flow does not wait for Loaded; US-10 keeps it as it was.
+- Q5: no. The Main screen's tap-a-slot flow does not wait for Loaded into AMS; US-10 keeps it as it was.
 - Q6: a screen that waits for a tag clears the reader's remembered UID when it opens, so a tag already on the reader is read at once (decision 10 does the same around a write). Only the Scan screen waits for a tag, so it is the one place; the owner reported 2026-12-06 that a spool left on the reader was not read after tapping a slot. Main does not clear it, so a tag left on the reader does not re-trigger the idle Home Assistant tag event.
+- Q7: the question screens (Insert into AMS and the write and rewrite confirmations) ignore tag reads. Before 2026-12-06 a tag presented while a slot was selected looked the tag up and replaced the spool being loaded. The owner chose that a tag on these screens does nothing; tapping Loaded into AMS is the only action.
 
 ## 2. Wireframes (480 x 320, landscape)
 The rendered mocks in the review are drawn from these.
@@ -121,12 +122,12 @@ Spool (after an idle scan)
 | [ Zero ]   [ Save weight ]   [ Write tag ]   [ Assign ]          |
 +------------------------------------------------------------------+
 
-Load (after Assign and Pick slot; nothing is sent yet)
+Insert into AMS (after Assign and Pick slot; nothing is sent yet)
 +------------------------------------------------------------------+
 |  Spool #12 PolyLite PLA Galaxy Black  ->  AMS slot 3             |
 |  Take the spool off the scale, load it into slot 3,              |
-|  then tap Loaded.                Scale  0 g                      |
-|  [ Cancel ]                                   [ Loaded ]         |
+|  then tap Loaded into AMS.       Scale  0 g                      |
+|  [ Cancel ]                            [ Loaded into AMS ]       |
 +------------------------------------------------------------------+
 
 Rewrite, second confirmation (button on the opposite side)
@@ -184,49 +185,8 @@ Scale
 
 Pick slot, Scan, Confirm and Result keep their current layout. Pick slot is four buttons in the card positions.
 
-## 3. Screen map and flowchart (including error and empty paths)
-
-```mermaid
-flowchart TD
-  M["Main<br/>AMS + shelf climate, 4 slots, scale bar"]
-  M -- "tap slot" --> S["Scan<br/>Assigning to slot N"]
-  M -- "Scale" --> SC["Scale<br/>Zero, calibrate"]
-  M -- "idle scan" --> L{"Spoolman lookup"}
-  S -- "tag read" --> L2{"Spoolman lookup"}
-  L -- "known tag" --> SP["Spool<br/>weights, Save, Assign"]
-  L -- "unknown tag" --> LK["Link<br/>untagged spools"]
-  L -- "lookup failed" --> R["Result"]
-  L2 -- "known tag" --> C["Confirm<br/>slot assignment"]
-  L2 -- "unknown tag or failed" --> R
-  SP -- "Save weight" --> W{"Empty weight known<br/>and reading stable?"}
-  W -- "no empty weight" --> EW["Empty weight editor<br/>New spool: gross - label<br/>or Type it; this spool only"]
-  W -- "not stable" --> SP
-  SP -- "tap Empty spool line" --> EW
-  EW -- "Save, one request" --> SP
-  EW -- "failed" --> R
-  W -- "yes, one request" --> R
-  SP -- "Assign" --> PS["Pick slot"] --> LD["Load<br/>off the scale, into slot N"]
-  LD -- "Loaded, one request" --> R
-  LD -- "Cancel, nothing sent" --> SP
-  SP -- "Write tag" --> RW1["Rewrite? now vs new"] --> RW2["Erased first, may be left blank"]
-  RW2 -- "Rewrite" --> WR2["Writing, then Checking<br/>tag stays in the holder"]
-  WR2 -- "matches, same UID: Written" --> R
-  WR2 -- "differs or no reply:<br/>First write failed, rewriting" --> WR2R["Write and check once more"]
-  WR2R -- "matches" --> R
-  WR2R -- "differs again: Write failed twice" --> R
-  LK -- "tap spool" --> LC["Confirm write and link"]
-  LC -- "Write" --> WR["Writing, then Checking<br/>tag stays in the holder"]
-  WR -- "matches: Written" --> LN{"Link UID in Bambuddy<br/>one request"}
-  WR -- "differs or no reply:<br/>First write failed, rewriting" --> WRR["Write and check once more"]
-  WRR -- "matches" --> LN
-  WRR -- "differs again: Write failed twice" --> R
-  LN --> R
-  C -- "OK, one request" --> R
-  R -- "OK" --> M
-  SC -- "back" --> M
-  SP -- "back" --> M
-  LK -- "back" --> M
-```
+## 3. Screen flow
+The screen flow is built, so its diagrams live in one place: [USING.md](../guides/USING.md) (screens and the tag write) and the tables of results and messages there. Every screen has a way back: a Cancel or OK button, or the header bar.
 
 ## 4. Data flow
 
@@ -247,7 +207,7 @@ Link    -> the lookup's GET <spoolman>/api/v1/spool reply -> untagged list (no s
         -> OpenTag3D v1 payload -> clear last UID -> PN532 format + write -> clear last UID -> read back and compare
         -> PATCH <bambuddy>/api/v1/spoolman/inventory/spools/{id}/tag {"tag_uid": UID} -> Spoolman extra.tag
 Rewrite -> same payload and read-back as Link, UID must equal the spool's extra.tag; no PATCH
-Assign  -> Pick slot -> Load screen -> Loaded -> POST <bambuddy>/api/v1/spoolman/inventory/slot-assignments (unchanged)
+Assign  -> Pick slot -> Insert into AMS screen -> Loaded into AMS -> POST <bambuddy>/api/v1/spoolman/inventory/slot-assignments (unchanged)
 ```
 
 ## 5. Steps (each its own commit, check green between, each flashable on its own)
@@ -256,7 +216,7 @@ Assign  -> Pick slot -> Load screen -> Loaded -> POST <bambuddy>/api/v1/spoolman
 3. **Spool screen, read only.** Idle scan opens it with weights and the empty spool weight source. Unknown tags go to Result until step 5.
 4. **Save weight and empty weight.** The weight PATCH with the blocks in US-6 and US-7, the empty weight editor with its Spoolman PATCH (US-12), the vendor default toggle and the catalog hints (US-13).
 5. **Write and link tag.** The untagged list, the OpenTag3D encoder and read-back check (the encoder as a small C++ header so its bytes can be compared with the app's test vectors), and the tag PATCH. Also Write tag on the Spool screen with its two confirmations (US-14).
-6. **Assign from Spool.** Pick slot, then the Load screen; Loaded sends the assignment.
+6. **Assign from Spool.** Pick slot, then the Insert into AMS screen; Loaded into AMS sends the assignment.
 7. **Documents.** README flow, message table, `CHANGE ME` table, `docs/reference/API.md`, the standards amendment, open items and ledger. Each step also updates the documents it touches so `scripts/check.sh` stays green.
 
 ## 6. Risks and tests
@@ -283,9 +243,9 @@ Tests:
 | Check | Result | How |
 |---|---|---|
 | Every story has a screen and a step | US-1 to US-3 step 1; US-4 step 2; US-5 step 3; US-6, US-7, US-12, US-13 step 4 (plus the owner's one-time vendor setup); US-8 and US-14 step 5; US-9 step 6; US-10 unchanged; US-11 every step | Cross-read sections 1, 3 and 5 |
-| Every screen has a way back to Main | Yes: back arrows, Cancel or OK | Section 3 |
+| Every screen has a way back to Main | Yes: back arrows, Cancel or OK | Section 3 and USING.md |
 | API fields exist | `weight_grams` (0 to 100000), `tag_uid` (8 to 30 hex, not all zeros), 409 `tag_already_linked`; Spoolman `sort`, `limit`, `allow_archived` (default false), spool `spool_weight`, `filament.spool_weight`, `filament.vendor.empty_spool_weight`, `remaining_weight` | Read in Bambuddy 1.3.2 and Spoolman 0.27.1 source on 2026-11-29; not sent to a live server |
-| Pins | No new pins; GPIO14 and GPIO21 (HX711) and I2C 0x44 (SHT31) come from design 04 | Firmware and design 04 |
+| Pins | No new pins; GPIO14 and GPIO21 (HX711) and I2C 0x44 (SHT31) come from the firmware and design 11 | Firmware and design 11 |
 | I2C addresses | 0x24 PN532, 0x38 touch, 0x44 SHT31: no clash | Firmware |
 | Permission | Both new Bambuddy routes need inventory update; the Spoolman PATCH sends no key, like the existing Spoolman read, which the existing key already has for assignments | Bambuddy source |
 | Gap found and fixed | The first draft let Bambuddy resolve the empty spool weight; its 250 g fallback would save a wrong number silently. Decision 3 now blocks it on the device. | Source read |

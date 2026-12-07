@@ -1,6 +1,6 @@
 # VerticalBuddy
 
-VerticalBuddy is the option with the spool scale and the shelf temperature and humidity sensor: the same display board and PN532 as the reader, in a printed body that holds one spool upright on a load cell. Flash `firmware/verticalbuddy.yaml` from the repository root. Nothing here has been printed, assembled or flashed (see the VB rows in the repository's `docs/OPEN_ITEMS.md`). The services, the shared configuration, flashing and troubleshooting are in [SETUP.md](../guides/SETUP.md), and the screens both builds share in [USING.md](../guides/USING.md).
+VerticalBuddy is the option with the spool scale and the shelf temperature and humidity sensor: the same display board and PN532 as the reader, in a printed body that holds one spool upright on a load cell. Flash `firmware/verticalbuddy.yaml` from the repository root. The owner reported on 2026-12-06 that it was printed, assembled and tested, with no measurements recorded (see the ledger row in the repository's `docs/TASK_LEDGER.md`). The services, the shared configuration, flashing and troubleshooting are in [SETUP.md](../guides/SETUP.md), and the screens both builds share in [USING.md](../guides/USING.md).
 
 ## Parts, build and wiring
 
@@ -16,7 +16,7 @@ The keys every build needs (server addresses, printer, API key) are in [SETUP.md
 |---|---|
 | `scale_known_g` | The weight in grams of the known object you calibrate with. |
 
-Calibrate on the device: tap Scale on the Main screen, tap Empty with nothing on the scale, put the known weight on, then tap Known. The two readings are kept in flash and survive a reflash. `scale_raw_empty` and `scale_raw_known` are only first-boot defaults; leave them at `"0"`. Tap Zero to zero the scale with nothing on it. The weight, temperature and humidity are also published to Home Assistant as sensors.
+Calibrate on the device: tap Config on the Main screen, tap Empty with nothing on the scale, put the known weight on, then tap Known. The two readings are kept in flash and survive a reflash. `scale_raw_empty` and `scale_raw_known` are only first-boot defaults; leave them at `"0"`. Tap Zero to zero the scale with nothing on it. The weight, temperature and humidity are also published to Home Assistant as sensors.
 
 ## On the screen
 
@@ -25,8 +25,6 @@ Calibrate on the device: tap Scale on the Main screen, tap Empty with nothing on
 - Save weight sends the gross weight on the scale. Bambuddy subtracts the spool's empty weight and passes the remaining filament to Spoolman.
 - New spool on the Empty weight screen also sets the spool's starting weight to the label weight and marks it unused, because a new spool is full.
 - After a tapped slot, the Confirm screen adds a `Spoolman: <n> g left` line below the slot question, and `On scale: <n> g` when a spool is on the scale. Confirm leads to the Insert into AMS screen.
-
-These pictures are design mocks with sample data, like every screen picture in these guides.
 
 <img src="../images/screens/vb-01-main.png" width="360" alt="Main screen with shelf climate, four slots, and the Scan spool and Config buttons"> <img src="../images/screens/vb-02-spool.png" width="360" alt="Spool screen with gross, empty and net weight">
 
@@ -40,7 +38,7 @@ These pictures are design mocks with sample data, like every screen picture in t
 
 | Symptom | Likely cause and fix |
 |---|---|
-| The SHT31 is not found, or the PN532 stops answering after the SHT31 is added | Check that the SHT31 SDA and SCL are on the same two bus wires as the PN532. If the scan finds the PN532 but not the SHT31, swap the SHT31's SDA and SCL at its pads (the case notes record an unexplained crossing on one board). Not verified on the device. |
+| The SHT31 is not found, or the PN532 stops answering after the SHT31 is added | Check that the SHT31 SDA and SCL are on the same two bus wires as the PN532. If the scan finds the PN532 but not the SHT31, swap the SHT31's SDA and SCL at its pads. Not verified on the device. |
 | The weight is wrong or does not change | Check the HX711 wiring against the diagram and calibrate again on the Scale screen (Empty, then Known). |
 
 ## Folders

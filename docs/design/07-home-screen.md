@@ -77,27 +77,15 @@ Scan spool
 +------------------------------------------------------------------+
 ```
 
-## 3. Flowchart
-```mermaid
-%%{init: {"flowchart": {"useMaxWidth": false}}}%%
-flowchart TD
-  M["Main"] -- "tap a slot" --> A["Scan: Assigning to slot N (unchanged)"]
-  M -- "Scan spool" --> S["Scan spool"]
-  M -- "Config (VerticalBuddy)" --> C["Scale screen"]
-  M -- "tag scanned, nothing selected" --> L["Lookup"]
-  S -- "tag scanned" --> L
-  S -- "Back" --> M
-  L -- "found" --> SP["Spool screen"]
-  L -- "unknown or failed" --> R["Result message"]
-  C -- "Back" --> M
-```
+## 3. Screen flow
+Main has Scan spool and Config below the slots. Scan spool opens the Scan screen with no slot selected, and a tag read there goes to the lookup as an idle scan does; see [USING.md](../guides/USING.md) for the flow.
 
 ## 4. Data flow
 No new calls. Scan spool sets the same state an idle scan uses (`selected_slot` = 0) and shows the Scan screen; the `lookup` script then runs as it does now.
 
 ## 5. Steps (each its own commit, check green between)
 1. Shorten the four slot cards and add the two buttons to `pages/main.yaml`; hide Config and widen Scan spool when `has_scale` is `"false"`.
-2. Add the Scan spool screen and its Back button; route a recognized tag to the Spool screen.
+2. Add the Scan spool screen and its Cancel button; route a recognized tag to the Spool screen.
 3. Point Config at the Scale screen; remove the bottom bar and Scale button from Main.
 4. Add the "Next:" line (US-26): `next_step` in `firmware/station_core.h`, used by `show_spool`, with host tests.
 5. Update the screen mocks `vb-01-main` and `reader-01-main` in `docs/images/screens/`, the screen-flow diagram and behavior text in `docs/guides/USING.md`, and `docs/design/05-station-ui.md` US-3.

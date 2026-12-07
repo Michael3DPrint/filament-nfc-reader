@@ -13,6 +13,7 @@ Read from the repository on 2026-12-06, after the owner reported that everything
 
 ### Decisions
 1. A design's first `Status:` word is `DESIGNED` (written, not fully built) or `BUILT`. There is no "superseded" state: a superseded or duplicate design is deleted in the commit that lands its replacement, and git history keeps it.
+   The same applies to the flow: when a screen design is BUILT, its flowchart is replaced in the design by a link to the user guide, which holds the one current screen flow.
 2. The status line carries no test claim. Results go in the ledger or an open item.
 3. A claim that something is untested, unprinted or unverified lives in a "Not verified" list that names the open item which would settle it. When the owner reports a result, the open item, the ledger row and every document that carried the claim change in one commit (search for the claim).
 4. The definition of done adds: every design the change touches has its status and claims re-read.
