@@ -13,13 +13,15 @@ namespace station {
 
 // ---------- Text ----------
 
+inline bool is_hex(char c) { return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'F'); }
+
 // Keeps 0-9 and A-F, upper-cased. Spoolman stores the tag as a JSON string, e.g. "\"04A1B2\"".
 inline std::string clean_hex(const char *in) {
   std::string out;
   if (in == nullptr) return out;
   for (const char *p = in; *p; p++) {
     char c = (char) toupper((unsigned char) *p);
-    if ((c >= '0' && c <= '9') || (c >= 'A' && c <= 'F')) out += c;
+    if (is_hex(c)) out += c;
   }
   return out;
 }
@@ -29,8 +31,7 @@ inline bool valid_tag_uid(const std::string &uid) {
   if (uid.size() < 8 || uid.size() > 30) return false;
   bool nonzero = false;
   for (char c : uid) {
-    bool hex = (c >= '0' && c <= '9') || (c >= 'A' && c <= 'F');
-    if (!hex) return false;
+    if (!is_hex(c)) return false;
     if (c != '0') nonzero = true;
   }
   return nonzero;
@@ -45,7 +46,7 @@ inline std::vector<uint32_t> utf8_decode(const std::string &s) {
     int n = c < 0x80 ? 0 : (c >> 5) == 0x6 ? 1 : (c >> 4) == 0xE ? 2 : (c >> 3) == 0x1E ? 3 : -1;
     if (n == 0) { out.push_back(c); i++; continue; }
     if (n < 0 || i + n >= s.size()) { out.push_back(0xFFFD); i++; continue; }
-    uint32_t cp = n == 0 ? c : n == 1 ? (c & 0x1F) : n == 2 ? (c & 0x0F) : (c & 0x07);
+    uint32_t cp = n == 1 ? (c & 0x1F) : n == 2 ? (c & 0x0F) : (c & 0x07);
     bool ok = true;
     for (int k = 1; k <= n; k++) {
       uint8_t d = (uint8_t) s[i + k];
@@ -85,8 +86,8 @@ inline std::string sanitize(const std::string &text, size_t max_len) {
     cps.push_back(cp);
   }
   size_t a = 0, b = cps.size();
-  while (a < b && (cps[a] <= 0x20 || is_ws(cps[a]))) a++;
-  while (b > a && (cps[b - 1] <= 0x20 || is_ws(cps[b - 1]))) b--;
+  while (a < b && is_ws(cps[a])) a++;
+  while (b > a && is_ws(cps[b - 1])) b--;
   std::string out;
   size_t units = 0;
   for (size_t i = a; i < b && units < max_len; i++) {
@@ -191,9 +192,7 @@ template<typename J> Ot3d ot3d_from_bambuddy(J sp) {
   d.color_name = (const char *) (sp["color_name"] | "");
   std::string hex = (const char *) (sp["rgba"] | "");
   d.rgba = hex.size() == 6 ? hex + "FF" : hex;
-  d.diameter_um = 1750;
   d.weight_g = sp["label_weight"].template is<int>() ? sp["label_weight"].template as<int>() : 1000;
-  d.temp_c = 0;
   return d;
 }
 
@@ -240,7 +239,6 @@ inline const char *save_block_reason(bool cal, bool stable, float gross, float e
   return "";
 }
 
-// The line under the Spool screen's weight rows: what to do next, from the reason Save is blocked (design 07).
 // The screen on show, set by each page's on_load. Code asks this one value instead of asking each page.
 enum class Screen { NONE, MAIN, SCAN, CONFIRM, ASK, RESULT, SPOOL, PICK, LINK, WRITE, EMPTY, SCALE };
 // What the two-button question screen is asking (the `ask_action` value).
@@ -263,6 +261,7 @@ inline std::string wrap_array(const std::string &body) {
   return wrapped;
 }
 
+// The line under the Spool screen's weight rows: what to do next, from the reason Save is blocked (design 07).
 inline std::string next_step(const std::string &why) {
   if (why.empty()) return "Next: tap Save weight";
   if (why == "Calibrate the scale first") return "Next: tap Back, then Config, and calibrate the scale";
@@ -319,10 +318,8 @@ inline std::string full_name(const Spool &s) {
 
 // The small grey line under the title: what the printer's AMS reports for the slot.
 inline std::string ams_data_text(const std::string &type, const std::string &sub) {
-  if (!type.empty() && !sub.empty()) return "AMS data: " + type + ", " + sub;
-  if (!type.empty()) return "AMS data: " + type;
-  if (!sub.empty()) return "AMS data: " + sub;
-  return "AMS data: none";
+  if (type.empty() && sub.empty()) return "AMS data: none";
+  return "AMS data: " + type + (!type.empty() && !sub.empty() ? ", " : "") + sub;
 }
 
 // Bambuddy's list of slot assignments (GET .../spoolman/inventory/slot-assignments/all) to the
