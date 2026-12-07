@@ -5,7 +5,7 @@
 import numpy as np, trimesh
 from manifold3d import Manifold
 import build_model as B, build_display as D, display_ref as R, assembly_model as A
-from build_vb4 import mbox, to_man, to_tri
+from vb_base import mbox, to_man, to_tri
 C = R.C; rows = []
 def report(tag, what, ok, note=''):
     rows.append(ok); print(f"[{'INFO' if ok is None else 'PASS' if ok else 'FAIL'}] {tag}: {what}  {note}")

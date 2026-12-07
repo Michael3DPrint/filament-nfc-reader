@@ -4,7 +4,7 @@ A collision = boolean overlap volume above 0.5 mm3. Usage: install_test.py"""
 import sys, numpy as np, trimesh
 from manifold3d import Manifold
 import build_model as B, assembly_model as A
-from build_vb4 import mbox, xcyl, to_tri, to_man
+from vb_base import mbox, xcyl, to_tri, to_man
 P, paths = B.build_all(); S = B.S
 parts, _, _ = A.load('center')
 def box(x0,x1,y0,y1,z0,z1): return mbox(x0,x1,y0,y1,z0,z1)
@@ -49,7 +49,7 @@ print('=== 1. Printed parts against the owner body mesh (assembled pose) ===')
 body = to_man(parts['Case body'])
 for k in ('Base', 'Side_Plate_R', 'Side_Plate_L', 'Cap_Front'):
     v = vol(P[k] ^ body)
-    report('1', f'{k} x untrimmed Case body overlap (old shelf z 0 to 4 reaches y 110.6; resolved by trimming the body below)', None, f'{v/1000:.2f} cm3')
+    report('1', f'{k} x reference body overlap (the reference is the fused Body_Merged, so the Base overlap is the base itself; the checks below trim it at y = 68.0)', None, f'{v/1000:.2f} cm3')
 trim = body ^ box(-80, 80, -1, B.YB, -1, 100)
 for k in ('Base', 'Side_Plate_R', 'Side_Plate_L', 'Cap_Front', 'Cap_Rear'):
     v = vol(P[k] ^ trim); report('1', f'{k} x body trimmed at y = {B.YB}', v < 0.5, f'{v/1000:.3f} cm3')

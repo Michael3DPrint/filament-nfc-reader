@@ -2,7 +2,7 @@
 import numpy as np, trimesh
 from manifold3d import Manifold
 import build_model as B, build_display as D, display_ref as R, assembly_model as A
-from build_vb4 import mbox, xcyl, to_man
+from vb_base import mbox, xcyl, to_man
 C = R.C
 rows = []
 def report(step, what, ok, note=''):
@@ -78,7 +78,7 @@ for L, nm in ((20, 'M3x20'), (22, 'M3x22'), (25, 'M3x25')):
 top_over = 138.2 - 100.0
 report('10c', 'plate material above the insert holes at x = 0', (138.2 - np.sqrt(100**2 - 5.2**2) - 26.2 - 7.0) >= 4.0, f'{138.2 - np.sqrt(100**2 - 5.2**2) - 26.2 - 7.0:.1f} mm')
 print('=== 10d. NFC cover (design 11): closes the card pocket and the wire groove, flush with the inner face ===')
-from build_vb4 import mbox as _mb
+from vb_base import mbox as _mb
 cover = P['Plate_Cover']; plateR = P['Side_Plate_R']
 S_ = B.S
 card_pcb = _mb(S_+1.2, S_+2.8, B.YC-B.NW/2, B.YC+B.NW/2, B.NZ-B.NH/2, B.NZ+B.NH/2)

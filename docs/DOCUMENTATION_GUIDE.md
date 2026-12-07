@@ -69,7 +69,7 @@ VerticalBuddy's printed parts and its Bambu Studio project are built from script
 After a change:
 1. A CAD change: re-run the install tests, regenerate the STLs, then the images, then the 3MF.
 2. A document change: rebuild the attachments with `python3 cad/verticalbuddy/src/build_attachments.py` (needs pandoc and wkhtmltopdf), then the 3MF with `python3 cad/verticalbuddy/src/make3mf.py` (needs trimesh and numpy).
-3. A render change: `cad/verticalbuddy/src/export_scene.py`, `cad/verticalbuddy/src/make_screen_ui.py`, then `cad/verticalbuddy/src/render_scene.py` (needs bpy), and copy `assembled.png` to `docs/images/verticalbuddy/s7_assembled.png`.
+3. A change to the stage images: `bash cad/verticalbuddy/src/steps.sh` (needs trimesh, numpy and manifold3d; run `python3 cad/verticalbuddy/src/check.py` and `harness.py` first, they write `out/wire_paths.npy` and `out/harness_path.npy`), then copy `out/steps/*.png` to `docs/images/verticalbuddy/`. A change to the finished-build render: `cad/verticalbuddy/src/export_scene.py`, `cad/verticalbuddy/src/make_screen_ui.py`, then `cad/verticalbuddy/src/render_scene.py` (needs bpy), and copy `assembled.png` to `docs/images/verticalbuddy/s7_assembled.png`.
 4. Record the rebuild with `python3 scripts/vb_sync_check.py write`, then run it without `write` and read every line. A SKIP is not a pass; fix the failure, not the checker.
 
 Generated files go to their folder (STLs to `cad/verticalbuddy/stl/`, the project to `cad/verticalbuddy/3mf/`), never next to the source, and scripts use paths relative to their own folder. Nothing in VerticalBuddy has been printed, so a CAD claim says it was computed. The owner has no calipers: never ask for a caliper measurement.

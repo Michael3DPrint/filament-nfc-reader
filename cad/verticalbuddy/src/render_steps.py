@@ -25,14 +25,16 @@ import build_model as B
 PP,WP=B.build_all()
 ZC=138.2
 chassis=PP['Base']; sideL=PP['Side_Plate_L']; sideR=PP['Side_Plate_R']
-plate=mbox(-35.5,35.5,120.0,190.0,26.2,100.0)-xcyl(100.0,-40,40,155.0,ZC)
-body=parts['Case body']
+plate=trimesh.load('stl/Sensing_Plate.stl')   # the designed plate, world frame
+body=parts['Case body']   # stl/Body_Merged.stl: body, base and screen pegs fused
 cell=parts['Load cell'].copy(); cell.apply_translation([0,-27.5,0])
 hx=trimesh.creation.box(bounds=[[-35.5,76.6,5.0],[-14.9,110.6,8.0]])
 bolts=[];spac=[]
 for yy in (94.8,105.2): bolts.append(cylz(0,yy,7.0,10.5,5.5))
-for yy in (149.8,160.2): spac.append(cylz(0,yy,23.2,26.2,9.0)); bolts.append(cylz(0,yy,7.0,10.5,5.5))
-keep={'Case body':trimesh.util.concatenate([man2tri(chassis),body]),'Plate':man2tri(plate),'Load cell':cell,'HX711':hx,
+ring=trimesh.load('stl/Spacer_Ring.stl')
+for yy in (149.8,160.2):
+    r_=ring.copy(); r_.apply_translation([0,yy,23.2]); spac.append(r_); bolts.append(cylz(0,yy,7.0,10.5,5.5))
+keep={'Case body':body,'Plate':plate,'Load cell':cell,'HX711':hx,
       'Rear bolts':trimesh.util.concatenate(bolts),'Spacer':trimesh.util.concatenate(spac),'Side plate L':man2tri(sideL)}
 if not os.environ.get('NOR'): keep['Side plate R']=man2tri(sideR)
 if os.environ.get('NOL'): del keep['Side plate L']
@@ -43,6 +45,14 @@ if os.environ.get('CUT'):
 S_,YC_,NW_,NH_,NZ_=36.5,155.0,42.7,40.4,B.NZ
 card=mbox(S_+1.2,S_+2.8,YC_-NW_/2,YC_+NW_/2,NZ_-NH_/2,NZ_+NH_/2)+mbox(S_+2.8,S_+5.2,YC_-NW_/2+2.2,YC_+NW_/2-2.2,NZ_-NH_/2+2.2,NZ_+NH_/2-2.2)+mbox(S_+2.8,S_+7.2,YC_-NW_/2+1.5,YC_-NW_/2+12,NZ_-NH_/2+1.5,NZ_-NH_/2+12.5)
 keep['PN532']=man2tri(card)
+import display_ref as R, build_display as BD
+_M=R.C.L2W(); _T=np.eye(4); _T[:3,:3]=_M[:,:3]; _T[:3,3]=_M[:,3]+np.array([0,R.YSHIFT,0])
+def _lbox(u0,u1,v0,v1,w0,w1):
+    b=trimesh.creation.box(bounds=[[u0,v0,w0],[u1,v1,w1]]); b.apply_transform(_T); return b
+_c=R.C; _w1=_c.PCB_BACK_W+_c.PCB_T
+keep['Display']=trimesh.util.concatenate([_lbox(-_c.PCB_L/2,_c.PCB_L/2,_c.V0-_c.PCB_W/2,_c.V0+_c.PCB_W/2,_c.PCB_BACK_W,_w1),
+    _lbox(-94.57/2,94.57/2,_c.V0-60.88/2,_c.V0+60.88/2,_w1,_c.LENS_W)])
+keep['Faceplate']=BD.to_tri(BD.faceplate_world())
 shb=mbox(B.SHT_B0[0],B.SHT_B0[0]+B.SHT_BD[0],B.SHT_B0[1],B.SHT_B0[1]+B.SHT_BD[1],B.SHT_SEAT,B.SHT_SEAT+1.6)+mbox(17.0,22.0,202.5,207.5,B.SHT_SEAT+1.6,B.SHT_SEAT+2.8)
 keep['SHT31']=man2tri(shb)
 if not os.environ.get('NOCAP'):
@@ -55,7 +65,7 @@ if os.environ.get('NOPLATE'): keep.pop('Plate',None); keep.pop('Spacer',None)
 for h in [x for x in os.environ.get('HIDE','').split(',') if x]: keep.pop(h,None)
 parts=keep
 print('base',round(chassis.volume()/1000,0))
-COL.update({'Case body':'#e8863a','Plate':'#3f7fd8','Spacer':'#c8ccd2','Side plate L':'#9fb6d6','Side plate R':'#9fb6d6','PN532':'#d94a4a','Cap F':'#e8a23a','Cap R':'#e8a23a','Wire NFC':'#ffd400','Wire HX':'#9b30d9','Wire CELL':'#ffffff','Wire SHT':'#2dd4d4','SHT31':'#d94ad9'})
+COL.update({'Display':'#20262d','Faceplate':'#aab2bd','Case body':'#e8863a','Plate':'#3f7fd8','Spacer':'#c8ccd2','Side plate L':'#9fb6d6','Side plate R':'#9fb6d6','PN532':'#d94a4a','Cap F':'#e8a23a','Cap R':'#e8a23a','Wire NFC':'#ffd400','Wire HX':'#9b30d9','Wire CELL':'#ffffff','Wire SHT':'#2dd4d4','SHT31':'#d94ad9'})
 a, e = np.radians(az), np.radians(el)
 c = np.array([np.sin(a)*np.cos(e), -np.cos(a)*np.cos(e), np.sin(e)])     # toward the camera
 r = np.array([np.cos(a), np.sin(a), 0.0]); u = np.array([-np.sin(a)*np.sin(e), np.cos(a)*np.sin(e), np.cos(e)])

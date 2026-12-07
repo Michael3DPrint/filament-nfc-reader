@@ -115,7 +115,7 @@ for e in os.listdir(P('docs')):
     if os.path.isdir(P('docs',e)):
         if e not in docs_dirs: bad8.append('docs/'+e)
     elif e not in docs_top and e!='.DS_Store': bad8.append('docs/'+e)
-cadd={'src','stl','3mf','attach','template','render','logs','__pycache__'}
+cadd={'src','stl','3mf','attach','template','render','logs','out','__pycache__'}   # out/ is git-ignored scratch for the check and render scripts
 for e in os.listdir(CAD):
     full=C(e)
     if os.path.isdir(full):
@@ -124,6 +124,7 @@ for e in os.listdir(CAD):
 for base,rel in ((P('docs'),lambda f: 'docs/'+os.path.relpath(f,P('docs'))),(CAD,lambda f: 'cad/verticalbuddy/'+os.path.relpath(f,CAD))):
     for f in glob.glob(os.path.join(base,'**','*'),recursive=True):
         r=rel(f)
+        if r.startswith('cad/verticalbuddy/out/'): continue
         if os.path.isfile(f) and r.endswith(('.png','.jpg','.svg')) and not r.startswith(('docs/images/','docs/reference/','cad/verticalbuddy/render/','cad/verticalbuddy/archive/','cad/verticalbuddy/src/ref/','cad/verticalbuddy/template/')): bad8.append(r)
         if os.path.isfile(f) and r.endswith(('.stl','.3mf')) and not r.startswith(('cad/verticalbuddy/stl/','cad/verticalbuddy/3mf/','cad/verticalbuddy/archive/','cad/verticalbuddy/src/ref/')): bad8.append(r)
 absp=[os.path.relpath(f,REPO) for f in texts if f.endswith(('.py','.sh')) and re.search(r'/home/claude|/Users/',open(f,errors='ignore').read())]

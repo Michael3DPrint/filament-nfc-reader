@@ -3,7 +3,7 @@
 import numpy as np, trimesh, scipy.sparse as sp
 from scipy.sparse.csgraph import connected_components
 import build_model as B, assembly_model as A
-from build_vb4 import mbox, xcyl, to_tri, to_man
+from vb_base import mbox, xcyl, to_tri, to_man
 P, paths = B.build_all()
 S, T = B.S, B.T
 parts, _, _ = A.load('center')

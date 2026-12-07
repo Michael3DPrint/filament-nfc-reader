@@ -7,7 +7,7 @@ import shapely.geometry as sg
 from shapely.ops import unary_union
 import trimesh.creation as tc
 from manifold3d import Manifold
-from build_vb4 import (to_man, to_tri, mbox, xcyl, prism_yz, prism_xz, xcylz, saddle, arc_z,
+from vb_base import (to_man, to_tri, mbox, xcyl, prism_yz, prism_xz, xcylz, saddle, arc_z,
                        ZC, YC, R_SLOT, S, T, HT, SKIN, CELL_Y, NZ, NW, NH, NPLAY, NPOCK_D, INS_D, INS_L, SCREW_D, CB_D, CB_DEPTH)
 
 CB_DEPTH = 3.2                  # counterbore depth: an ISO 4762 M3 head is 3.0 mm, the earlier 2.6 mm left it 0.4 mm proud (found by the independent replay)
@@ -172,7 +172,7 @@ LIP, BARB_H, ARM_W, SLOT_W = 0.4, 0.5, 1.2, 0.8   # snap hooks (design 11): seat
 def barb_spans():
     cy0, cy1, cz0, cz1 = cover_box()
     return [(cy0+2.0, cy0+6.0), (cy1-6.0, cy1-2.0)]
-from build_vb4 import prism_xz
+from vb_base import prism_xz
 def barb(y0, y1, e, up):
     """Barb on the cover edge z = e (up = +z side): x from S+LIP to S+COVER_T, ramp on the back face (the one that enters first)."""
     d = 1.0 if up else -1.0

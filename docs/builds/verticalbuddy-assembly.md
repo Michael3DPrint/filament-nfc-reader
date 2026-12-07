@@ -106,7 +106,7 @@ Twist each bundle loosely (about one twist per 15 mm). A bundle of four 28 AWG s
 
 ## Illustrated steps
 
-Rendered from the CAD meshes by `cad/verticalbuddy/src/steps.sh` (center position). These are six stages, not the 13 steps of Part C: the plates are fitted at step 3 and the caps at step 10, and the images show the caps first only so the interior stays visible. The renders predate the screen pegs, the faceplate, the display and the designed sensing plate (open item VB-16), and there is none for steps 12 and 13. The sensing plate, spacers, cell, boards and wires are simplified stand-ins, not final geometry.
+Rendered from the CAD meshes by `cad/verticalbuddy/src/steps.sh` (center position). These are seven stages, not the 13 steps of Part C: the plates are fitted at step 3 and the caps at step 10, and the images show the caps first only so the interior stays visible. Stage 1 shows the screen pegs on the fused body. The sensing plate, spacer rings, side plates, caps and faceplate are the generator's parts; the load cell, bolts, boards, display and wires are simplified stand-ins (a bar, cylinders, boxes and 1.8 mm tubes), not their real shapes.
 
 ![Stage 1: Body_Merged on the bench, open top.](../images/verticalbuddy/s1_base.png)
 
@@ -128,9 +128,13 @@ Rendered from the CAD meshes by `cad/verticalbuddy/src/steps.sh` (center positio
 
 *Stage 5: side plates and the PN532 card.*
 
-![Stage 6: sensing plate on spacers (the plate is a placeholder shape, not a designed part).](../images/verticalbuddy/s6_final.png)
+![Stage 6: the sensing plate on its two spacer rings.](../images/verticalbuddy/s6_final.png)
 
-*Stage 6: sensing plate on spacers (the plate is a placeholder shape, not a designed part).*
+*Stage 6: the sensing plate on its two spacer rings.*
+
+![Stage 7: display on its four pegs and the faceplate.](../images/verticalbuddy/s7_display.png)
+
+*Stage 7: display on its four pegs and the faceplate.*
 
 ![Finished build: computed render with the display, faceplate, spool and all printed parts.](../images/verticalbuddy/s7_assembled.png)
 

@@ -4,7 +4,7 @@ from scipy import ndimage
 import build_model as B, build_display as D, display_ref as R
 C = R.C
 P, _ = B.build_all()
-trim = R.body ^ __import__('build_vb4').mbox(-80, 80, -1, B.YB, -1, 100)
+trim = R.body ^ __import__('vb_base').mbox(-80, 80, -1, B.YB, -1, 100)
 solid = trim + P['Base'] + P['Side_Plate_R'] + P['Side_Plate_L'] + P['Cap_Front'] + D.pegs_world()
 tm = D.to_tri(solid)
 STEP = 2.0; X0, X1, Y0, Y1, Z0, Z1 = -26.0, 26.0, 14.0, 78.0, 0.0, 90.0
