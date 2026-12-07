@@ -1,6 +1,6 @@
 # VerticalBuddy build instructions (open-top base, saddle caps, SHT31, sensing plate, screen pegs)
 
-Status: these steps were replayed on the CAD meshes by `cad/verticalbuddy/src/install_test.py` and `cad/verticalbuddy/src/install_test_display.py` and by separate agent runs whose findings were applied (design 09 sections 31 and 32, design 10). Display board facts are in `docs/builds/verticalbuddy-display-board.md`. Nothing here has been printed or assembled for real. Items marked **verify** were not checked against a real part. The previous instructions (the arm-based build) are kept in `docs/archive/build-instructions-arm-v1.md`.
+Status: these steps were replayed on the CAD meshes by `cad/verticalbuddy/src/install_test.py` and `cad/verticalbuddy/src/install_test_display.py` and by separate agent runs whose findings were applied (design 09 sections 31 and 32, design 10). Display board facts are in `docs/builds/verticalbuddy-display-board.md`. The owner reported on 2026-12-06 that VerticalBuddy has been printed, assembled and tested, and that it works. No measurements, fit results or changes were reported with that, so every number here is still the design value, and the items marked **verify** and the Not verified list below have no recorded result. The previous instructions (the arm-based build) are kept in `docs/archive/build-instructions-arm-v1.md`.
 
 Order: wiring and soldering on the bench (Part A), print and prepare the parts (Part B), assemble (Part C), first power-up (Part D). Wiring comes first because the harness is finished and tested before it goes in, and nothing is soldered after a part is installed (owner's rule, design 05). The pre-built harness was checked against the CAD for length, for later parts dropping onto it and for the display run (design 13).
 
@@ -141,9 +141,11 @@ Rendered from the CAD meshes by `cad/verticalbuddy/src/steps.sh` (center positio
 1. Confirm the PN532 still reads a tag, the SHT31 answers at 0x44 and the HX711 value changes when the free end of the cell is pressed, before the spool goes on.
 2. Calibrate the scale on the device, as the VerticalBuddy guide (`README.md` in this folder) describes under Configuration.
 3. Expect the SHT31 to read warm and low on humidity if the case warms. Compare against a reference after a week and apply one offset.
-4. Watch the first print of anything with a bridge or overhang. Nothing here was tested on a real print.
+4. Watch the first print of anything with a bridge or overhang. The owner has since printed it (reported 2026-12-06, without print results).
 
 ## Not verified
+
+The owner reported on 2026-12-06 that the build was assembled and tested. The list below has no recorded measurements, so each item stays here until the owner gives a result.
 
 - Screen flushness: the faceplate face and the glass front are both at w = -0.2, 0.2 mm below the pocket rim (design 12, `LENS_W`), so the faceplate is flush with the glass and 0.2 mm recessed from the rim. The printed owner body differs from the generator by about 0.1 mm at the top, and no printed part was measured.
 - The cell's M3 holes: design 09 section 15 says an M3 bolt slides in loosely, and the real thread may be larger. At the free end a 5.5 mm head with no washer may pull into the hole.
@@ -164,11 +166,11 @@ Open the 3MF in Bambu Studio. It has four plates and no supports anywhere, and i
 |---|---|---|
 | Printer, process, plate | Bambu Lab X2D 0.4 nozzle, 0.20mm Standard @BBL X2D, Supertack plate at 45 C | taken from the owner's saved FilamentNFC_Full_Print project (Studio 2.9.2) |
 | Nozzle, flow | 220 C for every layer, maximum volumetric speed 15 mm3/s | Polymaker PLA Pro: 210 to 230 C nozzle, 30 to 60 C bed, top 15 mm3/s; Polymaker's wiki advises 220 to 230 C at 15 mm3/s (data sheet and wiki, read 2026-11-29; the 220 to 230 C advice is on the PolyLite PLA Pro page and is applied here by analogy). The saved project had 200 C and 12 mm3/s. |
-| Plate 1, Body | Body_Merged: 4 walls, 30% infill, 5 top and 4 bottom layers | chosen here for the heat-set inserts and the spool load path; not tested |
+| Plate 1, Body | Body_Merged: 4 walls, 30% infill, 5 top and 4 bottom layers | chosen here for the heat-set inserts and the spool load path; design value; the owner reports the build works, with no print results recorded |
 | Plate 2, Caps | Cap_Front, Cap_Rear (printed on their sides): 4 walls, 30% infill | same |
 | Plate 3, Side plates | Side_Plate_R, Side_Plate_L (outer face down): 4 walls, 30% infill | same |
 | Plate 4, Plate, rings, faceplate, cover | Sensing_Plate: 4 walls, 40% infill, 6 top layers, 0.12 mm layers with top ironing (design 10). Spacer_Ring, Faceplate and Plate_Cover: 3 walls, 100% infill | same |
 
 The 3MF also carries this BOM, the assembly guide and the wiring guide as PDFs (Project tab: Bill of Materials, Assembly Guide, Others). `cad/verticalbuddy/src/build_attachments.py` builds them from `docs/` into `cad/verticalbuddy/attach/`, and `cad/verticalbuddy/src/make3mf.py` packs them into the 3MF, so run both after a change to those documents. That the Project tab shows the attachments was not checked in Bambu Studio.
 
-The values are starting points for the first print, not tested results. The caps stand 72 mm tall on a small footprint, because that is the only orientation without supports, so they get a 5 mm brim. The body is a large flat part, so use the auto brim already in the project and keep the door closed.
+The values are the design values for the first print; the owner reports the build works, but no results were recorded. The caps stand 72 mm tall on a small footprint, because that is the only orientation without supports, so they get a 5 mm brim. The body is a large flat part, so use the auto brim already in the project and keep the door closed.

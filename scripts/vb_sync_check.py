@@ -36,10 +36,10 @@ bad('2 no em dashes',em) if em else ok('2 no em dashes')
 docs=VBDOCS
 cnt=[os.path.relpath(f,REPO) for f in docs if re.search(r'\b\d+ (pass|fail)\b|\bline \d+\b|\bcommit [0-9a-f]{7}',open(f).read())]
 bad('3 no test counts, line numbers or hashes in docs',cnt) if cnt else ok('3 no test counts, line numbers or hashes in docs')
-# 4 every OPEN_ITEMS id used elsewhere exists
-oi=open(os.path.join(REPO,'docs','OPEN_ITEMS.md')).read(); ids=set(re.findall(r'\bVB-\d+',oi))
+# 4 every VB id used elsewhere is in OPEN_ITEMS (open) or TASK_LEDGER (finished)
+oi=open(os.path.join(REPO,'docs','OPEN_ITEMS.md')).read()+open(os.path.join(REPO,'docs','TASK_LEDGER.md')).read(); ids=set(re.findall(r'\bVB-\d+',oi))
 used={m for f in docs+[os.path.join(REPO,'docs','TASK_LEDGER.md')] for m in re.findall(r'\bVB-\d+',open(f).read())}
-miss=sorted(used-ids); bad('4 referenced VB ids exist in OPEN_ITEMS',miss) if miss else ok('4 referenced VB ids exist in OPEN_ITEMS')
+miss=sorted(used-ids); bad('4 referenced VB ids exist in OPEN_ITEMS or TASK_LEDGER',miss) if miss else ok('4 referenced VB ids exist in OPEN_ITEMS or TASK_LEDGER')
 # 5 3MF structure and names match the STL set
 t=C('3mf','VerticalBuddy.3mf')
 if not os.path.exists(t): bad('5 3MF exists','missing')

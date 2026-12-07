@@ -477,10 +477,13 @@ and label each end.</li>
 <code>cad/verticalbuddy/src/install_test_display.py</code> and by
 separate agent runs whose findings were applied (design 09 sections 31
 and 32, design 10). Display board facts are in
-<code>docs/builds/verticalbuddy-display-board.md</code>. Nothing here
-has been printed or assembled for real. Items marked
-<strong>verify</strong> were not checked against a real part. The
-previous instructions (the arm-based build) are kept in
+<code>docs/builds/verticalbuddy-display-board.md</code>. The owner
+reported on 2026-12-06 that VerticalBuddy has been printed, assembled
+and tested, and that it works. No measurements, fit results or changes
+were reported with that, so every number here is still the design value,
+and the items marked <strong>verify</strong> and the Not verified list
+below have no recorded result. The previous instructions (the arm-based
+build) are kept in
 <code>docs/archive/build-instructions-arm-v1.md</code>.</p>
 <p>Order: wiring and soldering on the bench (Part A), print and prepare
 the parts (Part B), assemble (Part C), first power-up (Part D). Wiring
@@ -707,10 +710,14 @@ the spool goes on.</li>
 Configuration.</li>
 <li>Expect the SHT31 to read warm and low on humidity if the case warms.
 Compare against a reference after a week and apply one offset.</li>
-<li>Watch the first print of anything with a bridge or overhang. Nothing
-here was tested on a real print.</li>
+<li>Watch the first print of anything with a bridge or overhang. The
+owner has since printed it (reported 2026-12-06, without print
+results).</li>
 </ol>
 <h2 id="not-verified">Not verified</h2>
+<p>The owner reported on 2026-12-06 that the build was assembled and
+tested. The list below has no recorded measurements, so each item stays
+here until the owner gives a result.</p>
 <ul>
 <li>Screen flushness: the faceplate face and the glass front are both at
 w = -0.2, 0.2 mm below the pocket rim (design 12, <code>LENS_W</code>),
@@ -794,8 +801,9 @@ and 12 mm3/s.</td>
 <tr class="odd">
 <td>Plate 1, Body</td>
 <td>Body_Merged: 4 walls, 30% infill, 5 top and 4 bottom layers</td>
-<td>chosen here for the heat-set inserts and the spool load path; not
-tested</td>
+<td>chosen here for the heat-set inserts and the spool load path; design
+value; the owner reports the build works, with no print results
+recorded</td>
 </tr>
 <tr class="even">
 <td>Plate 2, Caps</td>
@@ -825,8 +833,9 @@ guide as PDFs (Project tab: Bill of Materials, Assembly Guide, Others).
 <code>cad/verticalbuddy/src/make3mf.py</code> packs them into the 3MF,
 so run both after a change to those documents. That the Project tab
 shows the attachments was not checked in Bambu Studio.</p>
-<p>The values are starting points for the first print, not tested
-results. The caps stand 72 mm tall on a small footprint, because that is
-the only orientation without supports, so they get a 5 mm brim. The body
-is a large flat part, so use the auto brim already in the project and
-keep the door closed.</p>
+<p>The values are the design values for the first print; the owner
+reports the build works, but no results were recorded. The caps stand 72
+mm tall on a small footprint, because that is the only orientation
+without supports, so they get a 5 mm brim. The body is a large flat
+part, so use the auto brim already in the project and keep the door
+closed.</p>
