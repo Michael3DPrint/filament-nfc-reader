@@ -64,7 +64,7 @@ script:
       - lambda: |-
           if (id(cal_step) != 1 || std::isnan(id(sc_raw))) return;
           float k = id(sc_raw);
-          if (!station::calibrated(id(sc_empty_raw_tmp), k)) {
+          if (!station::Calibration{0, id(sc_empty_raw_tmp), k}.ok()) {
             lv_label_set_text(id(sc_hint), "Known reading equals the empty one. Is the weight on the scale? Tap Empty to start again.");
             id(cal_step) = 0;
             return;

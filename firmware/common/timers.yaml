@@ -27,7 +27,7 @@ interval:
           if (station::st().screen == station::Screen::SPOOL) id(show_spool).execute();
           if (station::st().screen == station::Screen::EMPTY) id(ew_refresh).execute();
           if (station::st().screen == station::Screen::SCALE) id(show_scale).execute();
-          if (${has_scale} && station::st().screen == station::Screen::ASK && id(ask_action) == station::ASK_LOAD) {
+          if (${has_scale} && station::st().screen == station::Screen::ASK && id(ask_action) == (int) station::Ask::LOAD) {
             std::string n = "Scale  " + grams(g);
             lv_label_set_text(id(ask_note), n.c_str());
           }

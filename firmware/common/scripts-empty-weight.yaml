@@ -8,7 +8,7 @@ script:
           const Spool &s = station::st().cur;
           id(ew_tab) = ${has_scale} ? 0 : 1;   // New spool needs the scale (design 06, US-18)
           id(typed).clear();
-          id(label_g) = label_default(s);
+          id(label_g) = s.label_default();
           const int w[4] = {500, 750, 1000, 2000};
           int sel = -1;
           for (int i = 0; i < 4; i++) if (w[i] == id(label_g)) sel = i;
@@ -33,15 +33,13 @@ script:
           set_hidden(id(ew_type), tab_new);
           lv_obj_set_style_bg_color(id(ew_tab_new), lv_color_hex(tab_new ? ${c_blue} : ${c_btn}), 0);
           lv_obj_set_style_bg_color(id(ew_tab_type), lv_color_hex(tab_new ? ${c_btn} : ${c_blue}), 0);
-          bool cal = calibrated(id(cal_raw_empty), id(cal_raw_known));
           float g = id(sc_gross);
-          bool st = id(scale_stable);
-          std::string gl = "Gross on scale   " + (cal ? grams(g) : std::string("--"));
-          if (cal && !std::isnan(g)) gl += st ? "   stable" : "   settling";
+          Reading rd{Calibration{0, id(cal_raw_empty), id(cal_raw_known)}.ok(), g, id(scale_stable)};
+          std::string gl = "Gross on scale   " + rd.gross_text();
           lv_label_set_text(id(ew_gross), gl.c_str());
           // New spool: empty = gross - label.
           int label = id(label_g);
-          NewSpoolCheck c = new_spool_check(cal, st, g, label);
+          NewSpoolCheck c = new_spool_check(rd, label);
           if (c == NewSpoolCheck::OK) {
             int e = (int) lroundf(g) - label;
             std::string r = "Empty spool weight   " + std::to_string(e) + " g   (" + grams(g) + " - " + grams(label) + ")";

@@ -56,23 +56,23 @@ script:
   - id: ask_left
     then:
       - lambda: |-
-          switch (id(ask_action)) {
-            case station::ASK_LINK: id(start_write).execute(); break;                       // Write
-            case station::ASK_REWRITE_SECOND: id(start_write).execute(); break;             // Rewrite
-            case station::ASK_LOAD: id(selected_slot) = 0; id(open_spool).execute(); break; // Cancel load
+          switch ((station::Ask) id(ask_action)) {
+            case station::Ask::LINK: id(start_write).execute(); break;                       // Write
+            case station::Ask::REWRITE_SECOND: id(start_write).execute(); break;             // Rewrite
+            case station::Ask::LOAD: id(selected_slot) = 0; id(open_spool).execute(); break; // Cancel load
             default: id(open_spool).execute(); break;                                        // Cancel rewrite
           }
   - id: ask_right
     then:
       - lambda: |-
-          switch (id(ask_action)) {
-            case station::ASK_LINK: id(link_go).execute(); break;   // Cancel link
-            case station::ASK_REWRITE_FIRST:                        // Continue to the second confirmation
-              id(ask).execute(station::ASK_REWRITE_SECOND, "", "The tag is erased before it is written.\nIf the write fails, it is left blank.\n\n"
+          switch ((station::Ask) id(ask_action)) {
+            case station::Ask::LINK: id(link_go).execute(); break;   // Cancel link
+            case station::Ask::REWRITE_FIRST:                        // Continue to the second confirmation
+              id(ask).execute((int) station::Ask::REWRITE_SECOND, "", "The tag is erased before it is written.\nIf the write fails, it is left blank.\n\n"
                               "The spool stays linked; only the data on the tag changes.",
                               "Rewrite", ${c_red}, "Cancel", ${c_btn});
               break;
-            case station::ASK_LOAD:                                 // Loaded
+            case station::Ask::LOAD:                                 // Loaded
               id(found_spool_id) = station::st().cur.id;
               id(assign).execute();
               break;
@@ -111,13 +111,12 @@ script:
           lv_label_set_text(id(sp_name), s.name.empty() ? "(no name)" : s.name.c_str());
           lv_label_set_text(id(sp_mat), s.material.c_str());
           lv_obj_set_style_bg_color(id(sp_swatch), lv_color_hex(rgb_of(s.color_hex)), 0);
-          bool cal = calibrated(id(cal_raw_empty), id(cal_raw_known));
           float g = id(sc_gross);
-          bool st = id(scale_stable);
+          Reading rd{Calibration{0, id(cal_raw_empty), id(cal_raw_known)}.ok(), g, id(scale_stable)};
+          bool cal = rd.cal;
           const char *src = "";
-          float e = empty_weight(s, &src);
-          std::string gross = "Gross  " + (cal ? grams(g) : std::string("--"));
-          if (cal && !std::isnan(g)) gross += st ? "   stable" : "   settling";
+          float e = s.empty_weight(&src);
+          std::string gross = "Gross  " + rd.gross_text();
           lv_label_set_text(id(sp_gross), gross.c_str());
           std::string el = std::isnan(e) ? "Empty spool  unknown" : "Empty spool  " + grams(e) + " (" + src + ")";
           lv_label_set_text(id(sp_empty_lbl), el.c_str());
@@ -125,18 +124,18 @@ script:
           lv_label_set_text(id(sp_net), net.c_str());
           std::string now = "Spoolman now " + grams(s.remaining);
           lv_label_set_text(id(sp_now), now.c_str());
-          std::string why = save_block_reason(cal, st, g, e);
+          SaveBlock why = save_block(rd, e);
           std::string nxt = next_step(why);
           lv_label_set_text(id(sp_block), nxt.c_str());
           if (!${has_scale}) {
             // Reader (design 06, US-15): what Spoolman says is left, no gross or net.
             std::string left = grams(s.remaining) + " left";
             lv_label_set_text(id(sp_net), left.c_str());
-            std::string of = "of " + grams((float) label_default(s)) + ", from Spoolman";
+            std::string of = "of " + grams((float) s.label_default()) + ", from Spoolman";
             lv_label_set_text(id(sp_now), of.c_str());
           }
           set_hidden(id(sp_setempty), !((cal || !${has_scale}) && std::isnan(e)));
-          set_enabled(id(sp_save), why.empty(), ${c_green});
+          set_enabled(id(sp_save), why == SaveBlock::OK, ${c_green});
           set_hidden(id(sp_write), s.tag.empty());
   - id: open_spool
     then:
@@ -166,13 +165,13 @@ script:
           std::string b = "Spool #" + std::to_string(station::st().cur.id) + "  " + station::st().cur.name + "\n\n" +
               (${has_scale} ? "Take the spool off the scale and insert it into slot " : "Insert the spool into slot ") + n +
               ".\nThen tap Loaded into AMS. Nothing is sent until you do.";
-          id(ask).execute(station::ASK_LOAD, t, b, "Cancel", ${c_btn}, "Loaded into AMS", ${c_green});
+          id(ask).execute((int) station::Ask::LOAD, t, b, "Cancel", ${c_btn}, "Loaded into AMS", ${c_green});
   # ----- Scale screen -----
   - id: show_scale
     then:
       - lambda: |-
           using namespace station;
-          bool cal = calibrated(id(cal_raw_empty), id(cal_raw_known));
+          bool cal = Calibration{0, id(cal_raw_empty), id(cal_raw_known)}.ok();
           float g = id(sc_gross);
           std::string big = cal ? grams(g) + (id(scale_stable) ? "   stable" : "   settling") : "Not calibrated";
           lv_label_set_text(id(sc_big), big.c_str());

@@ -221,28 +221,68 @@ inline std::string grams(float g) {
 
 // ---------- Scale (decision 5) ----------
 
-// Calibrated once the stored empty and known readings differ.
-inline bool calibrated(float raw_empty, float raw_known) { return fabsf(raw_known - raw_empty) >= 1.0f; }
+// The two calibration readings and the zero point, taken from the ESPHome globals.
+struct Calibration {
+  float zero, empty, known;
+  // Calibrated once the stored empty and known readings differ.
+  bool ok() const { return fabsf(known - empty) >= 1.0f; }
+  // Grams from a smoothed raw reading: (raw - zero) scaled by the two calibration points. NAN when not calibrated.
+  float grams(float raw, float known_g) const {
+    if (!ok() || std::isnan(raw)) return NAN;
+    return (raw - zero) * known_g / (known - empty);
+  }
+};
 
-// Grams from a smoothed raw reading: (raw - zero) scaled by the two calibration points. NAN when not calibrated.
-inline float grams_from_raw(float raw, float raw_zero, float raw_empty, float raw_known, float known_g) {
-  if (!calibrated(raw_empty, raw_known) || std::isnan(raw)) return NAN;
-  return (raw - raw_zero) * known_g / (raw_known - raw_empty);
-}
+// What the scale shows now: calibrated, grams (NAN when none), and whether the reading is stable.
+struct Reading {
+  bool cal;
+  float gross;
+  bool stable;
+  // "1,236 g   stable", "--" when not calibrated.
+  std::string gross_text() const {
+    std::string t = cal ? grams(gross) : std::string("--");
+    if (cal && !std::isnan(gross)) t += stable ? "   stable" : "   settling";
+    return t;
+  }
+};
+
+// Why Save weight is blocked, in the order the checks run.
+enum class SaveBlock { OK, NOT_CALIBRATED, NO_EMPTY_WEIGHT, SETTLING, LIGHTER_THAN_EMPTY };
 
 // Save weight needs a calibrated, stable reading, a known empty weight, and a gross no lighter than that.
-inline const char *save_block_reason(bool cal, bool stable, float gross, float empty) {
-  if (!cal || std::isnan(gross)) return "Calibrate the scale first";
-  if (std::isnan(empty)) return "No empty spool weight";
-  if (!stable) return "Settling";
-  if (gross < empty) return "Lighter than the empty spool: zero the scale with nothing on it";
-  return "";
+inline SaveBlock save_block(const Reading &r, float empty) {
+  if (!r.cal || std::isnan(r.gross)) return SaveBlock::NOT_CALIBRATED;
+  if (std::isnan(empty)) return SaveBlock::NO_EMPTY_WEIGHT;
+  if (!r.stable) return SaveBlock::SETTLING;
+  if (r.gross < empty) return SaveBlock::LIGHTER_THAN_EMPTY;
+  return SaveBlock::OK;
+}
+
+inline const char *save_block_text(SaveBlock b) {
+  switch (b) {
+    case SaveBlock::NOT_CALIBRATED: return "Calibrate the scale first";
+    case SaveBlock::NO_EMPTY_WEIGHT: return "No empty spool weight";
+    case SaveBlock::SETTLING: return "Settling";
+    case SaveBlock::LIGHTER_THAN_EMPTY: return "Lighter than the empty spool: zero the scale with nothing on it";
+    default: return "";
+  }
+}
+
+// The line under the Spool screen's weight rows: what to do next (design 07).
+inline std::string next_step(SaveBlock b) {
+  switch (b) {
+    case SaveBlock::NOT_CALIBRATED: return "Next: tap Back, then Config, and calibrate the scale";
+    case SaveBlock::NO_EMPTY_WEIGHT: return "Next: tap Set empty weight";
+    case SaveBlock::SETTLING: return "Next: wait until the reading is stable";
+    case SaveBlock::LIGHTER_THAN_EMPTY: return "Next: take the spool off, tap Zero, then put it back";
+    default: return "Next: tap Save weight";
+  }
 }
 
 // The screen on show, set by each page's on_load. Code asks this one value instead of asking each page.
 enum class Screen { NONE, MAIN, SCAN, CONFIRM, ASK, RESULT, SPOOL, PICK, LINK, WRITE, EMPTY, SCALE };
 // What the two-button question screen is asking (the `ask_action` value).
-enum Ask { ASK_NONE = 0, ASK_LINK = 1, ASK_REWRITE_FIRST = 2, ASK_REWRITE_SECOND = 3, ASK_LOAD = 4 };
+enum class Ask : int { NONE = 0, LINK = 1, REWRITE_FIRST = 2, REWRITE_SECOND = 3, LOAD = 4 };
 
 // One rule for "the server accepted it": any 2xx. One wording for "it did not".
 inline bool http_ok(int code) { return code >= 200 && code < 300; }
@@ -261,16 +301,6 @@ inline std::string wrap_array(const std::string &body) {
   return wrapped;
 }
 
-// The line under the Spool screen's weight rows: what to do next, from the reason Save is blocked (design 07).
-inline std::string next_step(const std::string &why) {
-  if (why.empty()) return "Next: tap Save weight";
-  if (why == "Calibrate the scale first") return "Next: tap Back, then Config, and calibrate the scale";
-  if (why == "No empty spool weight") return "Next: tap Set empty weight";
-  if (why == "Settling") return "Next: wait until the reading is stable";
-  if (why.rfind("Lighter than the empty spool", 0) == 0) return "Next: take the spool off, tap Zero, then put it back";
-  return "Next: " + why;
-}
-
 // ---------- Spools (Spoolman records) ----------
 
 struct Spool {
@@ -280,6 +310,31 @@ struct Spool {
   float spool_weight = NAN, fil_spool_weight = NAN, vendor_weight = NAN;
   float remaining = NAN, initial = NAN, fil_weight = NAN;
   bool archived = false;
+
+  // The title for a slot: the Spoolman vendor and filament name, without repeating the vendor.
+  std::string full_name() const {
+    if (vendor.empty() && name.empty()) return id > 0 ? "Spool #" + std::to_string(id) : "";
+    if (vendor.empty()) return name;
+    if (name.empty()) return vendor;
+    if (name.compare(0, vendor.size(), vendor) == 0) return name;
+    return vendor + " " + name;
+  }
+
+  // Decision 3: spool, then filament, then vendor. NAN when none is stored (Save is blocked).
+  float empty_weight(const char **src = nullptr) const {
+    if (!std::isnan(spool_weight)) { if (src) *src = "spool"; return spool_weight; }
+    if (!std::isnan(fil_spool_weight)) { if (src) *src = "filament"; return fil_spool_weight; }
+    if (!std::isnan(vendor_weight)) { if (src) *src = "brand"; return vendor_weight; }
+    if (src) *src = "";
+    return NAN;
+  }
+
+  // Decision 8: the label weight starts at the spool's initial weight, then the filament's, then 1,000 g.
+  int label_default() const {
+    if (!std::isnan(initial) && initial > 0) return (int) lroundf(initial);
+    if (!std::isnan(fil_weight) && fil_weight > 0) return (int) lroundf(fil_weight);
+    return 1000;
+  }
 };
 
 template<typename J> float num_or_nan(J v) { return v.template is<float>() ? v.template as<float>() : NAN; }
@@ -307,15 +362,6 @@ template<typename J> Spool spool_from_json(J sp) {
 }
 
 // ---- AMS slot names (design 08) ----
-// The title for a slot: the Spoolman vendor and filament name, without repeating the vendor.
-inline std::string full_name(const Spool &s) {
-  if (s.vendor.empty() && s.name.empty()) return s.id > 0 ? "Spool #" + std::to_string(s.id) : "";
-  if (s.vendor.empty()) return s.name;
-  if (s.name.empty()) return s.vendor;
-  if (s.name.compare(0, s.vendor.size(), s.vendor) == 0) return s.name;
-  return s.vendor + " " + s.name;
-}
-
 // The small grey line under the title: what the printer's AMS reports for the slot.
 inline std::string ams_data_text(const std::string &type, const std::string &sub) {
   if (type.empty() && sub.empty()) return "AMS data: none";
@@ -336,22 +382,6 @@ template<typename A> void slot_spool_ids(A arr, int printer_id, int out[4]) {
     int sid = a["spoolman_spool_id"] | (a["spool_id"] | 0);
     if (sid > 0) out[tray] = sid;
   }
-}
-
-// Decision 3: spool, then filament, then vendor. NAN when none is stored (Save is blocked).
-inline float empty_weight(const Spool &s, const char **src = nullptr) {
-  if (!std::isnan(s.spool_weight)) { if (src) *src = "spool"; return s.spool_weight; }
-  if (!std::isnan(s.fil_spool_weight)) { if (src) *src = "filament"; return s.fil_spool_weight; }
-  if (!std::isnan(s.vendor_weight)) { if (src) *src = "brand"; return s.vendor_weight; }
-  if (src) *src = "";
-  return NAN;
-}
-
-// Decision 8: the label weight starts at the spool's initial weight, then the filament's, then 1,000 g.
-inline int label_default(const Spool &s) {
-  if (!std::isnan(s.initial) && s.initial > 0) return (int) lroundf(s.initial);
-  if (!std::isnan(s.fil_weight) && s.fil_weight > 0) return (int) lroundf(s.fil_weight);
-  return 1000;
 }
 
 // The match for a scanned UID in a Spoolman spool list; id 0 when none. Archived spools are skipped.
@@ -396,11 +426,11 @@ template<typename A> std::vector<CatalogHint> catalog_hints(A arr, const std::st
 
 enum class NewSpoolCheck { OK, NOT_CALIBRATED, SETTLING, LIGHTER_THAN_LABEL, OUT_OF_RANGE };
 
-inline NewSpoolCheck new_spool_check(bool calibrated, bool stable, float gross, int label) {
-  if (!calibrated || std::isnan(gross)) return NewSpoolCheck::NOT_CALIBRATED;
-  if (!stable) return NewSpoolCheck::SETTLING;
-  if (gross < label) return NewSpoolCheck::LIGHTER_THAN_LABEL;
-  float e = gross - label;
+inline NewSpoolCheck new_spool_check(const Reading &r, int label) {
+  if (!r.cal || std::isnan(r.gross)) return NewSpoolCheck::NOT_CALIBRATED;
+  if (!r.stable) return NewSpoolCheck::SETTLING;
+  if (r.gross < label) return NewSpoolCheck::LIGHTER_THAN_LABEL;
+  float e = r.gross - label;
   if (e < 0 || e > 1000) return NewSpoolCheck::OUT_OF_RANGE;
   return NewSpoolCheck::OK;
 }

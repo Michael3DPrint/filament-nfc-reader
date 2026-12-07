@@ -18,7 +18,7 @@ sensor:
           send_every: 2
     on_value:
       - lambda: |-
-          float g = station::grams_from_raw(x, id(zero_raw), id(cal_raw_empty), id(cal_raw_known), ${scale_known_g});
+          float g = station::Calibration{id(zero_raw), id(cal_raw_empty), id(cal_raw_known)}.grams(x, ${scale_known_g});
           id(sc_raw) = x;
           id(sc_gross) = g;
           id(scale_g).publish_state(g);

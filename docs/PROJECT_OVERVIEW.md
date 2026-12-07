@@ -45,6 +45,7 @@ The table lists every document and folder, grouped as the repository is laid out
 | `docs/design/07-home-screen.md` | plan for the home screen: AMS slots on top, Scan spool and Config buttons below; the live scale reading moves to the Scale screen |
 | `docs/design/08-pattern-audit-and-fix-plan.md` | audit of repeated code and screen patterns, the slot card redesign and the seven-step fix plan, built (OI-31) |
 | `docs/design/09-repository-layout.md` | the directory layout: docs, firmware, cad and scripts in one place each |
+| `docs/design/12-station-core-structure.md` | how `firmware/station_core.h` is organized: which rules are members of `Spool`, the scale reading and calibration types, and the reason enum |
 | `docs/design/10-design-lifecycle-rules.md` | the rules that keep design documents and "not tested" claims in step with reality, and the check that enforces the status line |
 | `docs/OPEN_ITEMS.md` | live status |
 | `docs/TASK_LEDGER.md` | history of finished work |

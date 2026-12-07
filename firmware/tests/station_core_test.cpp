@@ -7,7 +7,7 @@
 
 using namespace station;
 static int fails = 0;
-#define CHECK(c) do { if (!(c)) { printf("FAIL %s:%d  %s\n", __FILE__, __LINE__, #c); fails++; } } while (0)
+#define CHECK(...) do { if (!(__VA_ARGS__)) { printf("FAIL %s:%d  %s\n", __FILE__, __LINE__, #__VA_ARGS__); fails++; } } while (0)
 
 static std::string hex(const std::string &b) {
   std::string s; char t[3];
@@ -87,19 +87,19 @@ static void spools() {
   Spool s = find_by_tag(arr, "04A1B2C3D4E5F6");
   CHECK(s.id == 12 && s.vendor == "Polymaker" && s.vendor_id == 2 && s.color_hex == "1a1a2e");
   const char *src = nullptr;
-  CHECK(empty_weight(s, &src) == 212.0f && std::string(src) == "filament");
-  CHECK(label_default(s) == 1000);
+  CHECK(s.empty_weight(&src) == 212.0f && std::string(src) == "filament");
+  CHECK(s.label_default() == 1000);
   CHECK(find_by_tag(arr, "DEADBEEF").id == 0);  // archived
   CHECK(find_by_tag(arr, "00").id == 0);
 
   Spool sunlu = spool_from_json(arr[1]);
-  CHECK(std::isnan(empty_weight(sunlu, &src)) && std::string(src).empty());
-  CHECK(sunlu.color_hex == "FFFFFF" && label_default(sunlu) == 1000);
+  CHECK(std::isnan(sunlu.empty_weight(&src)) && std::string(src).empty());
+  CHECK(sunlu.color_hex == "FFFFFF" && sunlu.label_default() == 1000);
   Spool petg = spool_from_json(arr[2]);
-  CHECK(empty_weight(petg, &src) == 165.0f && std::string(src) == "spool");
-  CHECK(label_default(petg) == 750);
+  CHECK(petg.empty_weight(&src) == 165.0f && std::string(src) == "spool");
+  CHECK(petg.label_default() == 750);
   Spool brand = s; brand.fil_spool_weight = NAN;
-  CHECK(empty_weight(brand, &src) == 137.0f && std::string(src) == "brand");
+  CHECK(brand.empty_weight(&src) == 137.0f && std::string(src) == "brand");
 
   auto u = untagged(arr);
   CHECK(u.size() == 2 && u[0].id == 43 && u[1].id == 41);
@@ -129,12 +129,12 @@ static void bambuddy_tag_data() {
 }
 
 static void rules_and_bodies() {
-  CHECK(new_spool_check(false, true, 1200, 1000) == NewSpoolCheck::NOT_CALIBRATED);
-  CHECK(new_spool_check(true, false, 1200, 1000) == NewSpoolCheck::SETTLING);
-  CHECK(new_spool_check(true, true, 990, 1000) == NewSpoolCheck::LIGHTER_THAN_LABEL);
-  CHECK(new_spool_check(true, true, 2100, 1000) == NewSpoolCheck::OUT_OF_RANGE);
-  CHECK(new_spool_check(true, true, 1236, 1000) == NewSpoolCheck::OK);
-  CHECK(new_spool_check(true, true, 1000, 1000) == NewSpoolCheck::OK);
+  CHECK(new_spool_check(Reading{false, 1200, true}, 1000) == NewSpoolCheck::NOT_CALIBRATED);
+  CHECK(new_spool_check(Reading{true, 1200, false}, 1000) == NewSpoolCheck::SETTLING);
+  CHECK(new_spool_check(Reading{true, 990, true}, 1000) == NewSpoolCheck::LIGHTER_THAN_LABEL);
+  CHECK(new_spool_check(Reading{true, 2100, true}, 1000) == NewSpoolCheck::OUT_OF_RANGE);
+  CHECK(new_spool_check(Reading{true, 1236, true}, 1000) == NewSpoolCheck::OK);
+  CHECK(new_spool_check(Reading{true, 1000, true}, 1000) == NewSpoolCheck::OK);
 
   CHECK(body_weight(1011.6f) == "{\"weight_grams\":1012}");
   CHECK(body_new_spool(236, 1000) == "{\"spool_weight\":236,\"initial_weight\":1000,\"used_weight\":0}");
@@ -142,15 +142,25 @@ static void rules_and_bodies() {
   CHECK(body_vendor_weight(236) == "{\"empty_spool_weight\":236}");
   CHECK(body_tag("04A1B2C3") == "{\"tag_uid\":\"04A1B2C3\"}");
 
-  CHECK(!calibrated(0, 0) && !calibrated(100, 100.5f) && calibrated(8000, 108000));
-  CHECK(std::isnan(grams_from_raw(5000, 0, 0, 0, 1000)));
-  CHECK(fabsf(grams_from_raw(58000, 8000, 8000, 108000, 1000) - 500) < 0.01f);
-  CHECK(fabsf(grams_from_raw(58000, 9000, 8000, 108000, 1000) - 490) < 0.01f);  // zeroed later
-  CHECK(std::string(save_block_reason(false, true, 900, 200)) == "Calibrate the scale first");
-  CHECK(std::string(save_block_reason(true, true, 900, NAN)) == "No empty spool weight");
-  CHECK(std::string(save_block_reason(true, false, 900, 200)) == "Settling");
-  CHECK(std::string(save_block_reason(true, true, 100, 200)).rfind("Lighter than the empty spool", 0) == 0);
-  CHECK(std::string(save_block_reason(true, true, 900, 200)).empty());
+  CHECK(!Calibration{0, 0, 0}.ok() && !Calibration{0, 100, 100.5f}.ok() && Calibration{0, 8000, 108000}.ok());
+  CHECK(std::isnan(Calibration{0, 0, 0}.grams(5000, 1000)));
+  CHECK(fabsf(Calibration{8000, 8000, 108000}.grams(58000, 1000) - 500) < 0.01f);
+  CHECK(fabsf(Calibration{9000, 8000, 108000}.grams(58000, 1000) - 490) < 0.01f);  // zeroed later
+  CHECK(save_block(Reading{false, 900, true}, 200) == SaveBlock::NOT_CALIBRATED);
+  CHECK(save_block(Reading{true, NAN, true}, 200) == SaveBlock::NOT_CALIBRATED);
+  CHECK(save_block(Reading{true, 900, true}, NAN) == SaveBlock::NO_EMPTY_WEIGHT);
+  CHECK(save_block(Reading{true, 900, false}, 200) == SaveBlock::SETTLING);
+  CHECK(save_block(Reading{true, 100, true}, 200) == SaveBlock::LIGHTER_THAN_EMPTY);
+  CHECK(save_block(Reading{true, 900, true}, 200) == SaveBlock::OK);
+  CHECK(std::string(save_block_text(SaveBlock::NOT_CALIBRATED)) == "Calibrate the scale first");
+  CHECK(std::string(save_block_text(SaveBlock::NO_EMPTY_WEIGHT)) == "No empty spool weight");
+  CHECK(std::string(save_block_text(SaveBlock::SETTLING)) == "Settling");
+  CHECK(std::string(save_block_text(SaveBlock::LIGHTER_THAN_EMPTY)).rfind("Lighter than the empty spool", 0) == 0);
+  CHECK(std::string(save_block_text(SaveBlock::OK)).empty());
+  CHECK(Reading{true, 1236, true}.gross_text() == "1,236 g   stable");
+  CHECK(Reading{true, 1236, false}.gross_text() == "1,236 g   settling");
+  CHECK(Reading{true, NAN, false}.gross_text() == "--");
+  CHECK(Reading{false, 1236, true}.gross_text() == "--");
   CHECK(http_ok(200) && http_ok(201) && http_ok(204) && http_ok(299));
   CHECK(!http_ok(199) && !http_ok(300) && !http_ok(404) && !http_ok(-1) && !http_ok(0));
   CHECK(fail_text("Save failed", 403) == "Save failed: HTTP 403");
@@ -162,11 +172,11 @@ static void rules_and_bodies() {
     CHECK(w.size() == big.size() + 6);
     CHECK(w.capacity() < big.size() * 2);
   }
-  CHECK(next_step("") == "Next: tap Save weight");
-  CHECK(next_step("Calibrate the scale first").rfind("Next: tap Back, then Config", 0) == 0);
-  CHECK(next_step("No empty spool weight") == "Next: tap Set empty weight");
-  CHECK(next_step("Settling") == "Next: wait until the reading is stable");
-  CHECK(next_step(save_block_reason(true, true, 100, 200)).rfind("Next: take the spool off", 0) == 0);
+  CHECK(next_step(SaveBlock::OK) == "Next: tap Save weight");
+  CHECK(next_step(SaveBlock::NOT_CALIBRATED).rfind("Next: tap Back, then Config", 0) == 0);
+  CHECK(next_step(SaveBlock::NO_EMPTY_WEIGHT) == "Next: tap Set empty weight");
+  CHECK(next_step(SaveBlock::SETTLING) == "Next: wait until the reading is stable");
+  CHECK(next_step(SaveBlock::LIGHTER_THAN_EMPTY).rfind("Next: take the spool off", 0) == 0);
   CHECK(valid_tag_uid("8948E0E6") && valid_tag_uid("04A1B2C3D4E5F6"));
   CHECK(!valid_tag_uid("0000000000") && !valid_tag_uid("ABC") && !valid_tag_uid("04a1b2c3"));
   CHECK(clean_hex("\"04:a1-b2\"") == "04A1B2");
@@ -239,11 +249,11 @@ static void write_job() {
 
 static void slot_names() {
   Spool a; a.id = 14; a.vendor = "Bambu Lab"; a.name = "PLA Basic Black";
-  CHECK(full_name(a) == "Bambu Lab PLA Basic Black");
-  a.name = "Bambu Lab PLA Basic"; CHECK(full_name(a) == "Bambu Lab PLA Basic");
-  a.vendor = ""; CHECK(full_name(a) == "Bambu Lab PLA Basic");
-  a.vendor = "Polymaker"; a.name = ""; CHECK(full_name(a) == "Polymaker");
-  a.vendor = ""; CHECK(full_name(a) == "Spool #14");
+  CHECK(a.full_name() == "Bambu Lab PLA Basic Black");
+  a.name = "Bambu Lab PLA Basic"; CHECK(a.full_name() == "Bambu Lab PLA Basic");
+  a.vendor = ""; CHECK(a.full_name() == "Bambu Lab PLA Basic");
+  a.vendor = "Polymaker"; a.name = ""; CHECK(a.full_name() == "Polymaker");
+  a.vendor = ""; CHECK(a.full_name() == "Spool #14");
   CHECK(ams_data_text("PLA", "PLA Basic") == "AMS data: PLA, PLA Basic");
   CHECK(ams_data_text("PLA", "") == "AMS data: PLA");
   CHECK(ams_data_text("", "PLA Basic") == "AMS data: PLA Basic");

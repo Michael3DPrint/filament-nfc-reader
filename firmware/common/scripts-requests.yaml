@@ -140,7 +140,7 @@ script:
                         std::string title = "Spool #" + std::to_string(id(fetch_id));
                         if (http_ok(response->status_code)) {
                           json::parse_json(body, [&](JsonObject root) -> bool {
-                            std::string t = full_name(spool_from_json(root));
+                            std::string t = spool_from_json(root).full_name();
                             if (!t.empty()) title = t;
                             return true;
                           });
@@ -321,12 +321,12 @@ script:
                     }
                     std::string b = "Write OpenTag3D to tag " + id(scan_uid) + "\nand link it to #" + std::to_string(s.id) +
                                     " " + s.name + "?\n\n" + id(pending_summary);
-                    id(ask).execute(station::ASK_LINK, "Write and link this tag?", b, "Write", ${c_green}, "Cancel", ${c_btn});
+                    id(ask).execute((int) station::Ask::LINK, "Write and link this tag?", b, "Write", ${c_green}, "Cancel", ${c_btn});
                   } else {
                     Ot3d now;
                     std::string was = ot3d_decode(id(scan_record), now) ? ot3d_summary(now) : "No OpenTag3D data";
                     std::string b = "On the tag now\n" + was + "\n\nWill be written\n" + id(pending_summary);
-                    id(ask).execute(station::ASK_REWRITE_FIRST, "Rewrite the tag on spool #" + std::to_string(station::st().cur.id) + "?", b,
+                    id(ask).execute((int) station::Ask::REWRITE_FIRST, "Rewrite the tag on spool #" + std::to_string(station::st().cur.id) + "?", b,
                                     "Cancel", ${c_btn}, "Continue", ${c_blue});
                   }
           on_error:

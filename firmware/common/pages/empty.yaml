@@ -108,7 +108,7 @@ widgets:
                   using namespace station;
                   float g = id(sc_gross);
                   int label = id(label_g);
-                  if (new_spool_check(calibrated(id(cal_raw_empty), id(cal_raw_known)), id(scale_stable), g, label) != NewSpoolCheck::OK) return;
+                  if (new_spool_check(Reading{Calibration{0, id(cal_raw_empty), id(cal_raw_known)}.ok(), g, id(scale_stable)}, label) != NewSpoolCheck::OK) return;
                   id(ew_value) = (int) lroundf(g) - label;
                   id(ew_label) = label;
                   id(ew_body) = body_new_spool(id(ew_value), label);
