@@ -47,7 +47,7 @@ These pictures are design mocks with sample data, like every screen picture in t
 
 | Folder | Holds |
 |---|---|
-| `docs/` | BOM, build instructions, display board data. `design/` has VerticalBuddy's design history (01 to 15), `images/` the illustrated steps |
+| `docs/` | BOM, build instructions, display board data. `design/` has VerticalBuddy's design record (05, 09, 10, 12 to 15), `images/` the illustrated steps |
 | `cad/` | CAD scripts (`build_model.py` and the tests), `stl/` printable parts, `3mf/` the Bambu Studio project built by `make3mf.py` (`VerticalBuddy-condensed.3mf` beside it is a two-plate copy saved in Bambu Studio; no script builds or checks it), `attach/` PDFs embedded in the 3MF, `template/` project settings used by `make3mf.py`, `ref/` reference meshes, `render/` renders |
 
 Open items and history live in the repository's `docs/OPEN_ITEMS.md` and `docs/TASK_LEDGER.md` (IDs starting with VB-). The rules for keeping the CAD, documents, attachments and 3MF in step are in the repository's `docs/DOCUMENTATION_GUIDE.md`, and `python3 scripts/vb_sync_check.py` checks them.

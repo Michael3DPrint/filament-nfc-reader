@@ -1,9 +1,9 @@
 {
- "3mf": "6b5fd03e208b3c671aa42216d3234222893a3fe1612c912f5b72d7be31cf3d39",
+ "3mf": "286b66422f4855ead927e9feb3aaf55599ab59324680c5e04ee60cd803db1438",
  "attach": {
-  "Assembly.pdf": "e327d3a28c1a70793af4ce59f74f647e8dab364e4d41dcc56beb88c13cf54b09",
-  "BOM.pdf": "1f5a38d3525143ae40e5fa3c6ab6d75bc985533552046897755c4ffb39a622a9",
-  "Wiring.pdf": "839e2f19262d2cf8cfc18e29a23bd713b20b01ba93a26ba9959b481624c4505c"
+  "Assembly.pdf": "c9729b88eea96514d5ad8fc464ca26c0a3bcf13f2de97d0542ea21dd0200a4c0",
+  "BOM.pdf": "86df0ccfb49e1af55e43deb050bb363a1c94a63ce4f7af50acda4b18e69a3ae3",
+  "Wiring.pdf": "7f16e91580a17003aca10835e6fccbb96950b65c22f2cd049999556f24140fa6"
  },
  "docs": {
   "docs/builds/verticalbuddy-assembly.md": "aea487232efeece800e776da9169121957165ec51cf5bfc9aeb3f1039c1db3c0",

@@ -2,6 +2,8 @@
 
 Status: checked on the CAD with `cad/verticalbuddy/src/check_prebuilt.py`; nothing built, laid or powered. Question from the owner: can all the wiring be done in advance and then laid in?
 
+Update 2026-12-06: the owner reported that VerticalBuddy has been printed, assembled and tested and that it works. No measurements or fit results were reported, so the numbers and "not printed" statements below are the design record, not test results.
+
 ## 1. Answer
 
 Yes on the CAD, with limits listed in section 4. Every joint (card pads, SHT31 splice and pads, HX711 pads, cell pigtail, the two MX1.25 pigtails) is made on the bench in Part A, tested in A8, and nothing is soldered after a part is installed. The assembly then only drops, presses and plugs.

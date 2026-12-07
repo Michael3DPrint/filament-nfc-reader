@@ -2,6 +2,8 @@
 
 Status: decided on 2026-11-29, one fixed spool position (V2 in section 3). Concept only. Nothing is modeled yet. The owner first said the screen casing stays as is, then added two changes (section 9): the screen sits flush with the plastic, and pegs replace the four display screws. Everything behind the body (arm, platform, cell mount, covers) can change.
 
+Update 2026-12-06: the owner reported that VerticalBuddy has been printed, assembled and tested and that it works. No measurements or fit results were reported, so the numbers and "not printed" statements below are the design record, not test results.
+
 How each claim was established: **counted** from the current part list, **measured** from `Case_Body_assembled.stl` or the current STL files, **computed** from `params.scad`, or **proposed** (a design choice that has not been modeled or checked). Nothing here has been printed.
 
 ## 1. Where the part count comes from

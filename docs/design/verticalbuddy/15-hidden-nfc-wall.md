@@ -2,6 +2,8 @@
 
 Status: modeled and computed on the CAD; nothing printed or sliced.
 
+Update 2026-12-06: the owner reported that VerticalBuddy has been printed, assembled and tested and that it works. No measurements or fit results were reported, so the numbers and "not printed" statements below are the design record, not test results.
+
 ## 1. Why
 
 The side plates were lightened shells. The inner face showed an open hollow with ribs and bosses, the card pocket and the wire groove. The owner wants to keep the full-height walls but not see the NFC board.

@@ -2,6 +2,8 @@
 
 Status: built in the model, checked in CAD, not yet printed. The owner's requirement: the card, the HX711 and all wires are soldered together before installation and then dropped in as one unit, with no soldering after the parts are in the case.
 
+Update 2026-12-06: the owner reported that VerticalBuddy has been printed, assembled and tested and that it works. No measurements or fit results were reported, so the numbers and "not printed" statements below are the design record, not test results.
+
 ## 1. What the current model gets wrong for this
 
 Read from `lib.scad` and the full-assembly check, not from a printed part.

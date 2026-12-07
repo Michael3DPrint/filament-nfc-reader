@@ -2,6 +2,8 @@
 
 Status: modeled and computed on the CAD; nothing printed or laid. Closes the three gaps listed in design 13.
 
+Update 2026-12-06: the owner reported that VerticalBuddy has been printed, assembled and tested and that it works. No measurements or fit results were reported, so the numbers and "not printed" statements below are the design record, not test results.
+
 ## 1. Gaps and fixes
 
 | Gap (design 13) | Fix | Where |

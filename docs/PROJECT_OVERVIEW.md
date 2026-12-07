@@ -24,7 +24,7 @@ The table lists every document and folder, grouped as the repository is laid out
 | `docs/builds/verticalbuddy-assembly.md` | VerticalBuddy assembly steps and print settings |
 | `docs/builds/verticalbuddy-display-board.md` | the display board's sockets, pins and dimensions that VerticalBuddy depends on |
 | `docs/reference/bom-verticalbuddy.md` | parts list for VerticalBuddy |
-| `docs/design/verticalbuddy/` | VerticalBuddy's hardware design history, its own numbered series (`01` to `15`; `02` has two files) |
+| `docs/design/verticalbuddy/` | VerticalBuddy's hardware design record, its own numbered series: the harness rule (`05`), the decisions and computed checks behind the current build (`09`, `10`), and the later refinements (`12` to `15`). The earlier drafts, the arm-era designs and the firmware design that duplicated design 04 were removed and stay in the repository history |
 | `docs/images/verticalbuddy/` | stage pictures and the render used by the assembly guide and the 3MF |
 | `docs/reference/API.md` | every outside call the firmware and setup make, with behavior notes |
 | `docs/reference/wiring-reader.svg` | PN532 to display board wiring (reader) |
